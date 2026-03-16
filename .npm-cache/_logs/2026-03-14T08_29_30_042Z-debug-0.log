@@ -1,0 +1,67 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.9.0
+2 info using node@v24.14.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\Gürkan\Desktop\oven-timer\.npmrc
+5 silly config load:file:C:\Users\G�rkan\.npmrc
+6 silly config load:file:C:\Users\G�rkan\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install react-dom@19.0.0 react-native-web@~0.20.0 @expo/metro-runtime@~5.0.5
+8 verbose argv "install" "react-dom@19.0.0" "react-native-web@~0.20.0" "@expo/metro-runtime@~5.0.5" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_30_042Z-
+10 verbose logfile C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_30_042Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 silly idealTree buildDeps
+14 silly fetch manifest react-dom@19.0.0
+15 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+16 http cache https://registry.npmjs.org/react-dom 111ms (cache hit)
+17 silly packumentCache full:https://registry.npmjs.org/react-dom set size:8685222 disposed:false
+18 silly fetch manifest react@18.3.1
+19 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+20 http cache https://registry.npmjs.org/react 19ms (cache hit)
+21 silly packumentCache full:https://registry.npmjs.org/react set size:6543561 disposed:false
+22 silly fetch manifest react@^19.0.0
+23 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+24 http cache https://registry.npmjs.org/react 15ms (cache hit)
+25 silly packumentCache full:https://registry.npmjs.org/react set size:6543561 disposed:false
+26 verbose stack Error: unable to resolve dependency tree
+26 verbose stack     at #failPeerConflict (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:1402:25)
+26 verbose stack     at #loadPeerSet (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:1368:33)
+26 verbose stack     at async #buildDepStep (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:916:11)
+26 verbose stack     at async Arborist.buildIdealTree (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:170:7)
+26 verbose stack     at async Promise.all (index 1)
+26 verbose stack     at async Arborist.reify (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:110:5)
+26 verbose stack     at async Install.exec (C:\Program Files\nodejs\node_modules\npm\lib\commands\install.js:151:5)
+26 verbose stack     at async Npm.exec (C:\Program Files\nodejs\node_modules\npm\lib\npm.js:208:9)
+26 verbose stack     at async module.exports (C:\Program Files\nodejs\node_modules\npm\lib\cli\entry.js:67:5)
+27 error code ERESOLVE
+28 error ERESOLVE unable to resolve dependency tree
+29 error
+30 error While resolving: oven-timer@1.0.0
+30 error Found: react@18.3.1
+30 error node_modules/react
+30 error   react@"18.3.1" from the root project
+30 error
+30 error Could not resolve dependency:
+30 error peer react@"^19.0.0" from react-dom@19.0.0
+30 error node_modules/react-dom
+30 error   react-dom@"19.0.0" from the root project
+30 error
+30 error Fix the upstream dependency conflict, or retry
+30 error this command with --force or --legacy-peer-deps
+30 error to accept an incorrect (and potentially broken) dependency resolution.
+31 error
+31 error
+31 error For a full report see:
+31 error C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_30_042Z-eresolve-report.txt
+32 silly unfinished npm timer reify 1773476970403
+33 silly unfinished npm timer reify:loadTrees 1773476970404
+34 silly unfinished npm timer idealTree:buildDeps 1773476970624
+35 silly unfinished npm timer idealTree:#root 1773476970624
+36 verbose cwd C:\Users\Gürkan\Desktop\oven-timer
+37 verbose os Windows_NT 10.0.26200
+38 verbose node v24.14.0
+39 verbose npm  v11.9.0
+40 verbose exit 1
+41 verbose code 1
+42 error A complete log of this run can be found in: C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_30_042Z-debug-0.log

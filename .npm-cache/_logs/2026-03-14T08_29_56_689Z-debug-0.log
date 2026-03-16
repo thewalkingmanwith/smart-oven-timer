@@ -1,0 +1,116 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.9.0
+2 info using node@v24.14.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\Gürkan\Desktop\oven-timer\.npmrc
+5 silly config load:file:C:\Users\G�rkan\.npmrc
+6 silly config load:file:C:\Users\G�rkan\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_56_689Z-
+10 verbose logfile C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_56_689Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 silly idealTree buildDeps
+14 silly fetch manifest @expo/metro-runtime@~5.0.5
+15 silly packumentCache full:https://registry.npmjs.org/@expo%2fmetro-runtime cache-miss
+16 http cache https://registry.npmjs.org/@expo%2fmetro-runtime 104ms (cache hit)
+17 silly packumentCache full:https://registry.npmjs.org/@expo%2fmetro-runtime set size:585431 disposed:false
+18 silly fetch manifest react-native@0.79.6
+19 silly packumentCache full:https://registry.npmjs.org/react-native cache-miss
+20 http cache https://registry.npmjs.org/react-native 27ms (cache hit)
+21 silly packumentCache full:https://registry.npmjs.org/react-native set size:14967071 disposed:false
+22 silly fetch manifest @types/react@^19.0.0
+23 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+24 http cache https://registry.npmjs.org/@types%2freact 9ms (cache hit)
+25 silly packumentCache full:https://registry.npmjs.org/@types%2freact set size:2588986 disposed:false
+26 silly fetch manifest react@19.0.0
+27 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+28 http cache https://registry.npmjs.org/react 15ms (cache hit)
+29 silly packumentCache full:https://registry.npmjs.org/react set size:6543561 disposed:false
+30 silly fetch manifest expo-av@~15.1.7
+31 silly packumentCache full:https://registry.npmjs.org/expo-av cache-miss
+32 http cache https://registry.npmjs.org/expo-av 6ms (cache hit)
+33 silly packumentCache full:https://registry.npmjs.org/expo-av set size:661759 disposed:false
+34 silly fetch manifest expo@~53.0.0
+35 silly packumentCache full:https://registry.npmjs.org/expo cache-miss
+36 http cache https://registry.npmjs.org/expo 10ms (cache hit)
+37 silly packumentCache full:https://registry.npmjs.org/expo set size:3558458 disposed:false
+38 silly fetch manifest @expo/dom-webview@*
+39 silly packumentCache full:https://registry.npmjs.org/@expo%2fdom-webview cache-miss
+40 http cache https://registry.npmjs.org/@expo%2fdom-webview 9ms (cache hit)
+41 silly packumentCache full:https://registry.npmjs.org/@expo%2fdom-webview set size:321826 disposed:false
+42 silly fetch manifest react-native-webview@*
+43 silly packumentCache full:https://registry.npmjs.org/react-native-webview cache-miss
+44 http cache https://registry.npmjs.org/react-native-webview 7ms (cache hit)
+45 silly packumentCache full:https://registry.npmjs.org/react-native-webview set size:1355349 disposed:false
+46 silly fetch manifest react-native-web@~0.20.0
+47 silly packumentCache full:https://registry.npmjs.org/react-native-web cache-miss
+48 http cache https://registry.npmjs.org/react-native-web 5ms (cache hit)
+49 silly packumentCache full:https://registry.npmjs.org/react-native-web set size:1090363 disposed:false
+50 silly fetch manifest react-dom@19.0.0
+51 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+52 http cache https://registry.npmjs.org/react-dom 19ms (cache hit)
+53 silly packumentCache full:https://registry.npmjs.org/react-dom set size:8685222 disposed:false
+54 silly fetch manifest expo-linear-gradient@~14.1.5
+55 silly packumentCache full:https://registry.npmjs.org/expo-linear-gradient cache-miss
+56 http cache https://registry.npmjs.org/expo-linear-gradient 5ms (cache hit)
+57 silly packumentCache full:https://registry.npmjs.org/expo-linear-gradient set size:674334 disposed:false
+58 silly fetch manifest expo-status-bar@~2.2.3
+59 silly packumentCache full:https://registry.npmjs.org/expo-status-bar cache-miss
+60 http cache https://registry.npmjs.org/expo-status-bar 4ms (cache hit)
+61 silly packumentCache full:https://registry.npmjs.org/expo-status-bar set size:606086 disposed:false
+62 silly fetch manifest react-native-svg@15.11.2
+63 silly packumentCache full:https://registry.npmjs.org/react-native-svg cache-miss
+64 http cache https://registry.npmjs.org/react-native-svg 5ms (cache hit)
+65 silly packumentCache full:https://registry.npmjs.org/react-native-svg set size:781956 disposed:false
+66 silly placeDep ROOT @expo/metro-runtime@5.0.5 OK for: oven-timer@1.0.0 want: ~5.0.5
+67 verbose stack Error: could not resolve
+67 verbose stack     at PlaceDep.failPeerConflict (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\place-dep.js:503:25)
+67 verbose stack     at new PlaceDep (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\place-dep.js:157:21)
+67 verbose stack     at #buildDepStep (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:932:18)
+67 verbose stack     at async Arborist.buildIdealTree (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:170:7)
+67 verbose stack     at async Promise.all (index 1)
+67 verbose stack     at async Arborist.reify (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:110:5)
+67 verbose stack     at async Install.exec (C:\Program Files\nodejs\node_modules\npm\lib\commands\install.js:151:5)
+67 verbose stack     at async Npm.exec (C:\Program Files\nodejs\node_modules\npm\lib\npm.js:208:9)
+67 verbose stack     at async module.exports (C:\Program Files\nodejs\node_modules\npm\lib\cli\entry.js:67:5)
+68 error code ERESOLVE
+69 error ERESOLVE could not resolve
+70 error
+71 error While resolving: oven-timer@1.0.0
+71 error Found: expo-av@15.0.2
+71 error node_modules/expo-av
+71 error   expo-av@"~15.1.7" from the root project
+71 error
+71 error Could not resolve dependency:
+71 error expo-av@"~15.1.7" from the root project
+71 error
+71 error Conflicting peer dependency: react@19.0.0
+71 error node_modules/react
+71 error   peer react@"^19.0.0" from react-native@0.79.6
+71 error   node_modules/react-native
+71 error     react-native@"0.79.6" from the root project
+71 error     peer react-native@"*" from expo-av@15.1.7
+71 error     node_modules/expo-av
+71 error       expo-av@"~15.1.7" from the root project
+71 error     4 more (expo, @expo/dom-webview, @expo/metro-runtime, react-native-webview)
+71 error
+71 error Fix the upstream dependency conflict, or retry
+71 error this command with --force or --legacy-peer-deps
+71 error to accept an incorrect (and potentially broken) dependency resolution.
+72 error
+72 error
+72 error For a full report see:
+72 error C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_56_689Z-eresolve-report.txt
+73 silly unfinished npm timer reify 1773476997056
+74 silly unfinished npm timer reify:loadTrees 1773476997057
+75 silly unfinished npm timer idealTree:buildDeps 1773476997285
+76 silly unfinished npm timer idealTree:#root 1773476997285
+77 verbose cwd C:\Users\Gürkan\Desktop\oven-timer
+78 verbose os Windows_NT 10.0.26200
+79 verbose node v24.14.0
+80 verbose npm  v11.9.0
+81 verbose exit 1
+82 verbose code 1
+83 error A complete log of this run can be found in: C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_56_689Z-debug-0.log

@@ -1,0 +1,1755 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.9.0
+2 info using node@v24.14.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\Gürkan\Desktop\oven-timer\.npmrc
+5 silly config load:file:C:\Users\G�rkan\.npmrc
+6 silly config load:file:C:\Users\G�rkan\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install" "--cache" ".npm-cache" "--legacy-peer-deps"
+9 verbose logfile logs-max:10 dir:C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_30_24_154Z-
+10 verbose logfile C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_30_24_154Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 silly idealTree buildDeps
+14 silly fetch manifest @expo/metro-runtime@~5.0.5
+15 silly packumentCache full:https://registry.npmjs.org/@expo%2fmetro-runtime cache-miss
+16 http cache https://registry.npmjs.org/@expo%2fmetro-runtime 100ms (cache hit)
+17 silly packumentCache full:https://registry.npmjs.org/@expo%2fmetro-runtime set size:585431 disposed:false
+18 silly fetch manifest expo-av@~15.1.7
+19 silly packumentCache full:https://registry.npmjs.org/expo-av cache-miss
+20 http cache https://registry.npmjs.org/expo-av 6ms (cache hit)
+21 silly packumentCache full:https://registry.npmjs.org/expo-av set size:661759 disposed:false
+22 silly fetch manifest expo-linear-gradient@~14.1.5
+23 silly packumentCache full:https://registry.npmjs.org/expo-linear-gradient cache-miss
+24 http cache https://registry.npmjs.org/expo-linear-gradient 6ms (cache hit)
+25 silly packumentCache full:https://registry.npmjs.org/expo-linear-gradient set size:674334 disposed:false
+26 silly fetch manifest expo-status-bar@~2.2.3
+27 silly packumentCache full:https://registry.npmjs.org/expo-status-bar cache-miss
+28 http cache https://registry.npmjs.org/expo-status-bar 4ms (cache hit)
+29 silly packumentCache full:https://registry.npmjs.org/expo-status-bar set size:606086 disposed:false
+30 silly fetch manifest react@19.0.0
+31 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+32 http cache https://registry.npmjs.org/react 16ms (cache hit)
+33 silly packumentCache full:https://registry.npmjs.org/react set size:6543561 disposed:false
+34 silly fetch manifest react-dom@19.0.0
+35 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+36 http cache https://registry.npmjs.org/react-dom 21ms (cache hit)
+37 silly packumentCache full:https://registry.npmjs.org/react-dom set size:8685222 disposed:false
+38 silly fetch manifest react-native@0.79.6
+39 silly packumentCache full:https://registry.npmjs.org/react-native cache-miss
+40 http cache https://registry.npmjs.org/react-native 29ms (cache hit)
+41 silly packumentCache full:https://registry.npmjs.org/react-native set size:14967071 disposed:false
+42 silly fetch manifest react-native-svg@15.11.2
+43 silly packumentCache full:https://registry.npmjs.org/react-native-svg cache-miss
+44 http cache https://registry.npmjs.org/react-native-svg 6ms (cache hit)
+45 silly packumentCache full:https://registry.npmjs.org/react-native-svg set size:781956 disposed:false
+46 silly fetch manifest react-native-web@~0.20.0
+47 silly packumentCache full:https://registry.npmjs.org/react-native-web cache-miss
+48 http cache https://registry.npmjs.org/react-native-web 6ms (cache hit)
+49 silly packumentCache full:https://registry.npmjs.org/react-native-web set size:1090363 disposed:false
+50 silly placeDep ROOT @expo/metro-runtime@5.0.5 OK for: oven-timer@1.0.0 want: ~5.0.5
+51 silly placeDep ROOT expo-av@15.1.7 REPLACE for: oven-timer@1.0.0 want: ~15.1.7
+52 silly placeDep ROOT expo-linear-gradient@14.1.5 REPLACE for: oven-timer@1.0.0 want: ~14.1.5
+53 silly placeDep ROOT expo-status-bar@2.2.3 REPLACE for: oven-timer@1.0.0 want: ~2.2.3
+54 silly placeDep ROOT react@19.0.0 REPLACE for: oven-timer@1.0.0 want: 19.0.0
+55 silly placeDep ROOT react-dom@19.0.0 OK for: oven-timer@1.0.0 want: 19.0.0
+56 silly placeDep ROOT react-native@0.79.6 REPLACE for: oven-timer@1.0.0 want: 0.79.6
+57 silly placeDep ROOT react-native-svg@15.11.2 REPLACE for: oven-timer@1.0.0 want: 15.11.2
+58 silly placeDep ROOT react-native-web@0.20.0 OK for: oven-timer@1.0.0 want: ~0.20.0
+59 silly fetch manifest react-native-is-edge-to-edge@^1.1.6
+60 silly packumentCache full:https://registry.npmjs.org/react-native-is-edge-to-edge cache-miss
+61 silly fetch manifest scheduler@^0.25.0
+62 silly packumentCache full:https://registry.npmjs.org/scheduler cache-miss
+63 silly fetch manifest glob@^7.1.1
+64 silly packumentCache full:https://registry.npmjs.org/glob cache-miss
+65 silly fetch manifest scheduler@0.25.0
+66 silly packumentCache full:https://registry.npmjs.org/scheduler cache-miss
+67 silly fetch manifest metro-runtime@^0.82.0
+68 silly packumentCache full:https://registry.npmjs.org/metro-runtime cache-miss
+69 silly fetch manifest metro-source-map@^0.82.0
+70 silly packumentCache full:https://registry.npmjs.org/metro-source-map cache-miss
+71 silly fetch manifest flow-enums-runtime@^0.0.6
+72 silly packumentCache full:https://registry.npmjs.org/flow-enums-runtime cache-miss
+73 silly fetch manifest react-devtools-core@^6.1.1
+74 silly packumentCache full:https://registry.npmjs.org/react-devtools-core cache-miss
+75 silly fetch manifest @react-native/js-polyfills@0.79.6
+76 silly packumentCache full:https://registry.npmjs.org/@react-native%2fjs-polyfills cache-miss
+77 silly fetch manifest @react-native/gradle-plugin@0.79.6
+78 silly packumentCache full:https://registry.npmjs.org/@react-native%2fgradle-plugin cache-miss
+79 silly fetch manifest @react-native/assets-registry@0.79.6
+80 silly packumentCache full:https://registry.npmjs.org/@react-native%2fassets-registry cache-miss
+81 silly fetch manifest @react-native/virtualized-lists@0.79.6
+82 silly packumentCache full:https://registry.npmjs.org/@react-native%2fvirtualized-lists cache-miss
+83 silly fetch manifest @react-native/community-cli-plugin@0.79.6
+84 silly packumentCache full:https://registry.npmjs.org/@react-native%2fcommunity-cli-plugin cache-miss
+85 silly fetch manifest fbjs@^3.0.4
+86 silly packumentCache full:https://registry.npmjs.org/fbjs cache-miss
+87 silly fetch manifest styleq@^0.1.3
+88 silly packumentCache full:https://registry.npmjs.org/styleq cache-miss
+89 http cache https://registry.npmjs.org/metro-runtime 33ms (cache hit)
+90 silly packumentCache full:https://registry.npmjs.org/metro-runtime set size:207320 disposed:false
+91 silly fetch manifest memoize-one@^6.0.0
+92 silly packumentCache full:https://registry.npmjs.org/memoize-one cache-miss
+93 http cache https://registry.npmjs.org/metro-source-map 37ms (cache hit)
+94 silly packumentCache full:https://registry.npmjs.org/metro-source-map set size:415295 disposed:false
+95 silly fetch manifest postcss-value-parser@^4.2.0
+96 silly packumentCache full:https://registry.npmjs.org/postcss-value-parser cache-miss
+97 http cache https://registry.npmjs.org/glob 43ms (cache hit)
+98 silly packumentCache full:https://registry.npmjs.org/glob set size:469465 disposed:false
+99 silly fetch manifest inline-style-prefixer@^7.0.1
+100 silly packumentCache full:https://registry.npmjs.org/inline-style-prefixer cache-miss
+101 http cache https://registry.npmjs.org/flow-enums-runtime 47ms (cache hit)
+102 silly packumentCache full:https://registry.npmjs.org/flow-enums-runtime set size:20749 disposed:false
+103 silly fetch manifest @react-native/normalize-colors@^0.74.1
+104 silly packumentCache full:https://registry.npmjs.org/@react-native%2fnormalize-colors cache-miss
+105 http cache https://registry.npmjs.org/react-devtools-core 48ms (cache hit)
+106 silly packumentCache full:https://registry.npmjs.org/react-devtools-core set size:459848 disposed:false
+107 http cache https://registry.npmjs.org/@react-native%2fgradle-plugin 54ms (cache hit)
+108 silly packumentCache full:https://registry.npmjs.org/@react-native%2fgradle-plugin set size:1889629 disposed:false
+109 http cache https://registry.npmjs.org/scheduler 72ms (cache hit)
+110 silly packumentCache full:https://registry.npmjs.org/scheduler set size:5430585 disposed:false
+111 http cache https://registry.npmjs.org/scheduler 112ms (cache hit)
+112 silly packumentCache full:https://registry.npmjs.org/scheduler set size:5430585 disposed:false
+113 http cache https://registry.npmjs.org/@react-native%2fjs-polyfills 129ms (cache hit)
+114 silly packumentCache full:https://registry.npmjs.org/@react-native%2fjs-polyfills set size:1744265 disposed:false
+115 http cache https://registry.npmjs.org/@react-native%2fvirtualized-lists 137ms (cache hit)
+116 silly packumentCache full:https://registry.npmjs.org/@react-native%2fvirtualized-lists set size:2155278 disposed:false
+117 http cache https://registry.npmjs.org/@react-native%2fassets-registry 153ms (cache hit)
+118 silly packumentCache full:https://registry.npmjs.org/@react-native%2fassets-registry set size:1748824 disposed:false
+119 http cache https://registry.npmjs.org/@react-native%2fcommunity-cli-plugin 163ms (cache hit)
+120 silly packumentCache full:https://registry.npmjs.org/@react-native%2fcommunity-cli-plugin set size:2326110 disposed:false
+121 http cache https://registry.npmjs.org/memoize-one 164ms (cache hit)
+122 silly packumentCache full:https://registry.npmjs.org/memoize-one set size:217155 disposed:false
+123 http cache https://registry.npmjs.org/@react-native%2fnormalize-colors 157ms (cache hit)
+124 silly packumentCache full:https://registry.npmjs.org/@react-native%2fnormalize-colors set size:1758328 disposed:false
+125 http fetch GET 200 https://registry.npmjs.org/react-native-is-edge-to-edge 229ms (cache miss)
+126 silly packumentCache full:https://registry.npmjs.org/react-native-is-edge-to-edge set size:undefined disposed:false
+127 http fetch GET 200 https://registry.npmjs.org/fbjs 229ms (cache miss)
+128 silly packumentCache full:https://registry.npmjs.org/fbjs set size:undefined disposed:false
+129 http fetch GET 200 https://registry.npmjs.org/postcss-value-parser 191ms (cache miss)
+130 silly packumentCache full:https://registry.npmjs.org/postcss-value-parser set size:undefined disposed:false
+131 http fetch GET 200 https://registry.npmjs.org/inline-style-prefixer 390ms (cache miss)
+132 silly packumentCache full:https://registry.npmjs.org/inline-style-prefixer set size:undefined disposed:false
+133 http fetch GET 200 https://registry.npmjs.org/styleq 847ms (cache miss)
+134 silly packumentCache full:https://registry.npmjs.org/styleq set size:undefined disposed:false
+135 silly placeDep ROOT react-native-is-edge-to-edge@1.3.1 OK for: expo-status-bar@2.2.3 want: ^1.1.6
+136 silly placeDep ROOT scheduler@0.25.0 OK for: react-dom@19.0.0 want: ^0.25.0
+137 silly placeDep ROOT @react-native/assets-registry@0.79.6 OK for: react-native@0.79.6 want: 0.79.6
+138 silly placeDep ROOT @react-native/community-cli-plugin@0.79.6 OK for: react-native@0.79.6 want: 0.79.6
+139 silly placeDep ROOT @react-native/gradle-plugin@0.79.6 OK for: react-native@0.79.6 want: 0.79.6
+140 silly placeDep ROOT @react-native/js-polyfills@0.79.6 OK for: react-native@0.79.6 want: 0.79.6
+141 silly placeDep ROOT @react-native/virtualized-lists@0.79.6 OK for: react-native@0.79.6 want: 0.79.6
+142 silly placeDep ROOT flow-enums-runtime@0.0.6 OK for: react-native@0.79.6 want: ^0.0.6
+143 silly placeDep node_modules/react-native glob@7.2.3 OK for: react-native@0.79.6 want: ^7.1.1
+144 silly placeDep ROOT metro-runtime@0.82.5 OK for: react-native@0.79.6 want: ^0.82.0
+145 silly placeDep ROOT metro-source-map@0.82.5 OK for: react-native@0.79.6 want: ^0.82.0
+146 silly placeDep ROOT react-devtools-core@6.1.5 OK for: react-native@0.79.6 want: ^6.1.1
+147 silly fetch manifest debug@^2.2.0
+148 silly packumentCache full:https://registry.npmjs.org/debug cache-miss
+149 silly fetch manifest metro@^0.82.0
+150 silly packumentCache full:https://registry.npmjs.org/metro cache-miss
+151 silly fetch manifest metro-core@^0.82.0
+152 silly packumentCache full:https://registry.npmjs.org/metro-core cache-miss
+153 silly fetch manifest metro-config@^0.82.0
+154 silly packumentCache full:https://registry.npmjs.org/metro-config cache-miss
+155 silly fetch manifest minimatch@^3.1.1
+156 silly packumentCache full:https://registry.npmjs.org/minimatch cache-miss
+157 silly fetch manifest ob1@0.82.5
+158 silly packumentCache full:https://registry.npmjs.org/ob1 cache-miss
+159 silly fetch manifest vlq@^1.0.0
+160 silly packumentCache full:https://registry.npmjs.org/vlq cache-miss
+161 silly fetch manifest source-map@^0.5.6
+162 silly packumentCache full:https://registry.npmjs.org/source-map cache-miss
+163 silly fetch manifest metro-symbolicate@0.82.5
+164 silly packumentCache full:https://registry.npmjs.org/metro-symbolicate cache-miss
+165 silly fetch manifest @babel/traverse--for-generate-function-map@npm:@babel/traverse@^7.25.3
+166 silly packumentCache full:https://registry.npmjs.org/@babel%2ftraverse cache-miss
+167 silly fetch manifest ws@^7
+168 silly packumentCache full:https://registry.npmjs.org/ws cache-miss
+169 silly fetch manifest shell-quote@^1.6.1
+170 silly packumentCache full:https://registry.npmjs.org/shell-quote cache-miss
+171 http cache https://registry.npmjs.org/ob1 16ms (cache hit)
+172 silly packumentCache full:https://registry.npmjs.org/ob1 set size:213726 disposed:false
+173 http cache https://registry.npmjs.org/debug 19ms (cache hit)
+174 silly packumentCache full:https://registry.npmjs.org/debug set size:195840 disposed:false
+175 http cache https://registry.npmjs.org/source-map 19ms (cache hit)
+176 silly packumentCache full:https://registry.npmjs.org/source-map set size:226141 disposed:false
+177 http cache https://registry.npmjs.org/minimatch 23ms (cache hit)
+178 silly packumentCache full:https://registry.npmjs.org/minimatch set size:352359 disposed:false
+179 http cache https://registry.npmjs.org/metro-config 26ms (cache hit)
+180 silly packumentCache full:https://registry.npmjs.org/metro-config set size:321670 disposed:false
+181 http cache https://registry.npmjs.org/metro-core 30ms (cache hit)
+182 silly packumentCache full:https://registry.npmjs.org/metro-core set size:381468 disposed:false
+183 http cache https://registry.npmjs.org/@babel%2ftraverse 30ms (cache hit)
+184 silly packumentCache full:https://registry.npmjs.org/@babel%2ftraverse set size:546499 disposed:false
+185 http cache https://registry.npmjs.org/vlq 33ms (cache hit)
+186 silly packumentCache full:https://registry.npmjs.org/vlq set size:23110 disposed:false
+187 http cache https://registry.npmjs.org/metro-symbolicate 34ms (cache hit)
+188 silly packumentCache full:https://registry.npmjs.org/metro-symbolicate set size:250302 disposed:false
+189 http cache https://registry.npmjs.org/shell-quote 35ms (cache hit)
+190 silly packumentCache full:https://registry.npmjs.org/shell-quote set size:61937 disposed:false
+191 http cache https://registry.npmjs.org/ws 36ms (cache hit)
+192 silly packumentCache full:https://registry.npmjs.org/ws set size:413307 disposed:false
+193 http cache https://registry.npmjs.org/metro 43ms (cache hit)
+194 silly packumentCache full:https://registry.npmjs.org/metro set size:710824 disposed:false
+195 silly placeDep node_modules/@react-native/community-cli-plugin debug@2.6.9 OK for: @react-native/community-cli-plugin@0.79.6 want: ^2.2.0
+196 silly placeDep ROOT metro@0.82.5 OK for: @react-native/community-cli-plugin@0.79.6 want: ^0.82.0
+197 silly placeDep ROOT metro-config@0.82.5 OK for: @react-native/community-cli-plugin@0.79.6 want: ^0.82.0
+198 silly placeDep ROOT metro-core@0.82.5 OK for: @react-native/community-cli-plugin@0.79.6 want: ^0.82.0
+199 silly fetch manifest ms@2.0.0
+200 silly packumentCache full:https://registry.npmjs.org/ms cache-miss
+201 silly fetch manifest ws@^7.5.10
+202 silly packumentCache full:https://registry.npmjs.org/ws cache-hit
+203 silly fetch manifest throat@^5.0.0
+204 silly packumentCache full:https://registry.npmjs.org/throat cache-miss
+205 silly fetch manifest ci-info@^2.0.0
+206 silly packumentCache full:https://registry.npmjs.org/ci-info cache-miss
+207 silly fetch manifest image-size@^1.0.2
+208 silly packumentCache full:https://registry.npmjs.org/image-size cache-miss
+209 silly fetch manifest metro-core@0.82.5
+210 silly packumentCache full:https://registry.npmjs.org/metro-core cache-hit
+211 silly fetch manifest metro-cache@0.82.5
+212 silly packumentCache full:https://registry.npmjs.org/metro-cache cache-miss
+213 silly fetch manifest metro-config@0.82.5
+214 silly packumentCache full:https://registry.npmjs.org/metro-config cache-hit
+215 silly fetch manifest hermes-parser@0.29.1
+216 silly packumentCache full:https://registry.npmjs.org/hermes-parser cache-miss
+217 silly fetch manifest metro-file-map@0.82.5
+218 silly packumentCache full:https://registry.npmjs.org/metro-file-map cache-miss
+219 silly fetch manifest metro-resolver@0.82.5
+220 silly packumentCache full:https://registry.npmjs.org/metro-resolver cache-miss
+221 silly fetch manifest lodash.throttle@^4.1.1
+222 silly packumentCache full:https://registry.npmjs.org/lodash.throttle cache-miss
+223 silly fetch manifest metro-cache-key@0.82.5
+224 silly packumentCache full:https://registry.npmjs.org/metro-cache-key cache-miss
+225 silly fetch manifest serialize-error@^2.1.0
+226 silly packumentCache full:https://registry.npmjs.org/serialize-error cache-miss
+227 silly fetch manifest @babel/code-frame@^7.24.7
+228 silly packumentCache full:https://registry.npmjs.org/@babel%2fcode-frame cache-miss
+229 silly fetch manifest error-stack-parser@^2.0.6
+230 silly packumentCache full:https://registry.npmjs.org/error-stack-parser cache-miss
+231 silly fetch manifest metro-transform-worker@0.82.5
+232 silly packumentCache full:https://registry.npmjs.org/metro-transform-worker cache-miss
+233 silly fetch manifest metro-babel-transformer@0.82.5
+234 silly packumentCache full:https://registry.npmjs.org/metro-babel-transformer cache-miss
+235 http cache https://registry.npmjs.org/ci-info 18ms (cache hit)
+236 silly packumentCache full:https://registry.npmjs.org/ci-info set size:91363 disposed:false
+237 silly fetch manifest metro-transform-plugins@0.82.5
+238 silly packumentCache full:https://registry.npmjs.org/metro-transform-plugins cache-miss
+239 http cache https://registry.npmjs.org/metro-cache 20ms (cache hit)
+240 silly packumentCache full:https://registry.npmjs.org/metro-cache set size:361806 disposed:false
+241 silly fetch manifest cosmiconfig@^5.0.5
+242 silly packumentCache full:https://registry.npmjs.org/cosmiconfig cache-miss
+243 http cache https://registry.npmjs.org/lodash.throttle 22ms (cache hit)
+244 silly packumentCache full:https://registry.npmjs.org/lodash.throttle set size:32799 disposed:false
+245 silly fetch manifest jest-validate@^29.7.0
+246 silly packumentCache full:https://registry.npmjs.org/jest-validate cache-miss
+247 http cache https://registry.npmjs.org/metro-file-map 24ms (cache hit)
+248 silly packumentCache full:https://registry.npmjs.org/metro-file-map set size:178755 disposed:false
+249 silly fetch manifest metro-resolver@0.82.5
+250 silly packumentCache full:https://registry.npmjs.org/metro-resolver cache-miss
+251 http cache https://registry.npmjs.org/ms 27ms (cache hit)
+252 silly packumentCache full:https://registry.npmjs.org/ms set size:92208 disposed:false
+253 http cache https://registry.npmjs.org/hermes-parser 28ms (cache hit)
+254 silly packumentCache full:https://registry.npmjs.org/hermes-parser set size:162582 disposed:false
+255 http cache https://registry.npmjs.org/metro-transform-worker 26ms (cache hit)
+256 silly packumentCache full:https://registry.npmjs.org/metro-transform-worker set size:244929 disposed:false
+257 http cache https://registry.npmjs.org/metro-cache-key 30ms (cache hit)
+258 silly packumentCache full:https://registry.npmjs.org/metro-cache-key set size:191826 disposed:false
+259 http cache https://registry.npmjs.org/@babel%2fcode-frame 31ms (cache hit)
+260 silly packumentCache full:https://registry.npmjs.org/@babel%2fcode-frame set size:194176 disposed:false
+261 http cache https://registry.npmjs.org/metro-resolver 36ms (cache hit)
+262 silly packumentCache full:https://registry.npmjs.org/metro-resolver set size:350312 disposed:false
+263 http cache https://registry.npmjs.org/serialize-error 37ms (cache hit)
+264 silly packumentCache full:https://registry.npmjs.org/serialize-error set size:64056 disposed:false
+265 http cache https://registry.npmjs.org/error-stack-parser 37ms (cache hit)
+266 silly packumentCache full:https://registry.npmjs.org/error-stack-parser set size:89379 disposed:false
+267 http cache https://registry.npmjs.org/metro-babel-transformer 38ms (cache hit)
+268 silly packumentCache full:https://registry.npmjs.org/metro-babel-transformer set size:248341 disposed:false
+269 http cache https://registry.npmjs.org/throat 44ms (cache hit)
+270 silly packumentCache full:https://registry.npmjs.org/throat set size:31052 disposed:false
+271 http cache https://registry.npmjs.org/image-size 44ms (cache hit)
+272 silly packumentCache full:https://registry.npmjs.org/image-size set size:155542 disposed:false
+273 http cache https://registry.npmjs.org/cosmiconfig 29ms (cache hit)
+274 silly packumentCache full:https://registry.npmjs.org/cosmiconfig set size:222324 disposed:false
+275 http cache https://registry.npmjs.org/metro-transform-plugins 35ms (cache hit)
+276 silly packumentCache full:https://registry.npmjs.org/metro-transform-plugins set size:236232 disposed:false
+277 http cache https://registry.npmjs.org/jest-validate 32ms (cache hit)
+278 silly packumentCache full:https://registry.npmjs.org/jest-validate set size:564124 disposed:false
+279 http cache https://registry.npmjs.org/metro-resolver 34ms (cache hit)
+280 silly packumentCache full:https://registry.npmjs.org/metro-resolver set size:350312 disposed:false
+281 silly packumentCache full:https://registry.npmjs.org/metro-resolver dispose
+282 silly placeDep node_modules/metro @babel/code-frame@7.29.0 OK for: metro@0.82.5 want: ^7.24.7
+283 silly placeDep node_modules/metro ci-info@2.0.0 OK for: metro@0.82.5 want: ^2.0.0
+284 silly placeDep ROOT error-stack-parser@2.1.4 OK for: metro@0.82.5 want: ^2.0.6
+285 silly placeDep node_modules/metro hermes-parser@0.29.1 OK for: metro@0.82.5 want: 0.29.1
+286 silly placeDep ROOT image-size@1.2.1 OK for: metro@0.82.5 want: ^1.0.2
+287 silly placeDep ROOT lodash.throttle@4.1.1 OK for: metro@0.82.5 want: ^4.1.1
+288 silly placeDep ROOT metro-babel-transformer@0.82.5 OK for: metro@0.82.5 want: 0.82.5
+289 silly placeDep ROOT metro-cache@0.82.5 OK for: metro@0.82.5 want: 0.82.5
+290 silly placeDep ROOT metro-cache-key@0.82.5 OK for: metro@0.82.5 want: 0.82.5
+291 silly placeDep ROOT metro-file-map@0.82.5 OK for: metro@0.82.5 want: 0.82.5
+292 silly placeDep ROOT metro-resolver@0.82.5 OK for: metro@0.82.5 want: 0.82.5
+293 silly placeDep ROOT metro-symbolicate@0.82.5 OK for: metro@0.82.5 want: 0.82.5
+294 silly placeDep ROOT metro-transform-plugins@0.82.5 OK for: metro@0.82.5 want: 0.82.5
+295 silly placeDep ROOT metro-transform-worker@0.82.5 OK for: metro@0.82.5 want: 0.82.5
+296 silly placeDep ROOT serialize-error@2.1.0 OK for: metro@0.82.5 want: ^2.1.0
+297 silly placeDep ROOT source-map@0.5.7 OK for: metro@0.82.5 want: ^0.5.6
+298 silly placeDep ROOT throat@5.0.0 OK for: metro@0.82.5 want: ^5.0.0
+299 silly placeDep node_modules/metro ws@7.5.10 OK for: metro@0.82.5 want: ^7.5.10
+300 silly fetch manifest stackframe@^1.3.4
+301 silly packumentCache full:https://registry.npmjs.org/stackframe cache-miss
+302 silly fetch manifest hermes-estree@0.29.1
+303 silly packumentCache full:https://registry.npmjs.org/hermes-estree cache-miss
+304 silly fetch manifest queue@6.0.2
+305 silly packumentCache full:https://registry.npmjs.org/queue cache-miss
+306 silly fetch manifest https-proxy-agent@^7.0.5
+307 silly packumentCache full:https://registry.npmjs.org/https-proxy-agent cache-miss
+308 silly fetch manifest exponential-backoff@^3.1.1
+309 silly packumentCache full:https://registry.npmjs.org/exponential-backoff cache-miss
+310 silly fetch manifest metro-minify-terser@0.82.5
+311 silly packumentCache full:https://registry.npmjs.org/metro-minify-terser cache-miss
+312 http cache https://registry.npmjs.org/exponential-backoff 10ms (cache hit)
+313 silly packumentCache full:https://registry.npmjs.org/exponential-backoff set size:56105 disposed:false
+314 http cache https://registry.npmjs.org/queue 12ms (cache hit)
+315 silly packumentCache full:https://registry.npmjs.org/queue set size:76287 disposed:false
+316 http cache https://registry.npmjs.org/hermes-estree 14ms (cache hit)
+317 silly packumentCache full:https://registry.npmjs.org/hermes-estree set size:123463 disposed:false
+318 http cache https://registry.npmjs.org/metro-minify-terser 14ms (cache hit)
+319 silly packumentCache full:https://registry.npmjs.org/metro-minify-terser set size:258584 disposed:false
+320 http cache https://registry.npmjs.org/stackframe 17ms (cache hit)
+321 silly packumentCache full:https://registry.npmjs.org/stackframe set size:54134 disposed:false
+322 http fetch GET 200 https://registry.npmjs.org/https-proxy-agent 83ms (cache miss)
+323 silly packumentCache full:https://registry.npmjs.org/https-proxy-agent set size:undefined disposed:false
+324 silly placeDep ROOT stackframe@1.3.4 OK for: error-stack-parser@2.1.4 want: ^1.3.4
+325 silly placeDep ROOT queue@6.0.2 OK for: image-size@1.2.1 want: 6.0.2
+326 silly placeDep node_modules/metro-babel-transformer hermes-parser@0.29.1 OK for: metro-babel-transformer@0.82.5 want: 0.29.1
+327 silly placeDep ROOT exponential-backoff@3.1.3 OK for: metro-cache@0.82.5 want: ^3.1.1
+328 silly placeDep ROOT https-proxy-agent@7.0.6 OK for: metro-cache@0.82.5 want: ^7.0.5
+329 silly fetch manifest agent-base@^7.1.2
+330 silly packumentCache full:https://registry.npmjs.org/agent-base cache-miss
+331 http fetch GET 200 https://registry.npmjs.org/agent-base 28ms (cache miss)
+332 silly packumentCache full:https://registry.npmjs.org/agent-base set size:undefined disposed:false
+333 silly placeDep ROOT agent-base@7.1.4 OK for: https-proxy-agent@7.0.6 want: ^7.1.2
+334 silly placeDep ROOT cosmiconfig@5.2.1 OK for: metro-config@0.82.5 want: ^5.0.5
+335 silly placeDep ROOT jest-validate@29.7.0 OK for: metro-config@0.82.5 want: ^29.7.0
+336 silly fetch manifest js-yaml@^3.13.1
+337 silly packumentCache full:https://registry.npmjs.org/js-yaml cache-miss
+338 silly fetch manifest parse-json@^4.0.0
+339 silly packumentCache full:https://registry.npmjs.org/parse-json cache-miss
+340 silly fetch manifest import-fresh@^2.0.0
+341 silly packumentCache full:https://registry.npmjs.org/import-fresh cache-miss
+342 silly fetch manifest is-directory@^0.3.1
+343 silly packumentCache full:https://registry.npmjs.org/is-directory cache-miss
+344 silly fetch manifest leven@^3.1.0
+345 silly packumentCache full:https://registry.npmjs.org/leven cache-miss
+346 silly fetch manifest camelcase@^6.2.0
+347 silly packumentCache full:https://registry.npmjs.org/camelcase cache-miss
+348 silly fetch manifest jest-get-type@^29.6.3
+349 silly packumentCache full:https://registry.npmjs.org/jest-get-type cache-miss
+350 http cache https://registry.npmjs.org/leven 18ms (cache hit)
+351 silly packumentCache full:https://registry.npmjs.org/leven set size:23210 disposed:false
+352 http cache https://registry.npmjs.org/is-directory 19ms (cache hit)
+353 silly packumentCache full:https://registry.npmjs.org/is-directory set size:15926 disposed:false
+354 http cache https://registry.npmjs.org/js-yaml 19ms (cache hit)
+355 silly packumentCache full:https://registry.npmjs.org/js-yaml set size:152232 disposed:false
+356 http cache https://registry.npmjs.org/jest-get-type 21ms (cache hit)
+357 silly packumentCache full:https://registry.npmjs.org/jest-get-type set size:201170 disposed:false
+358 http cache https://registry.npmjs.org/import-fresh 23ms (cache hit)
+359 silly packumentCache full:https://registry.npmjs.org/import-fresh set size:24604 disposed:false
+360 http cache https://registry.npmjs.org/parse-json 24ms (cache hit)
+361 silly packumentCache full:https://registry.npmjs.org/parse-json set size:48198 disposed:false
+362 http cache https://registry.npmjs.org/camelcase 24ms (cache hit)
+363 silly packumentCache full:https://registry.npmjs.org/camelcase set size:60255 disposed:false
+364 silly placeDep ROOT import-fresh@2.0.0 OK for: cosmiconfig@5.2.1 want: ^2.0.0
+365 silly placeDep ROOT is-directory@0.3.1 OK for: cosmiconfig@5.2.1 want: ^0.3.1
+366 silly placeDep node_modules/cosmiconfig js-yaml@3.14.2 OK for: cosmiconfig@5.2.1 want: ^3.13.1
+367 silly placeDep ROOT parse-json@4.0.0 OK for: cosmiconfig@5.2.1 want: ^4.0.0
+368 silly fetch manifest caller-path@^2.0.0
+369 silly packumentCache full:https://registry.npmjs.org/caller-path cache-miss
+370 silly fetch manifest resolve-from@^3.0.0
+371 silly packumentCache full:https://registry.npmjs.org/resolve-from cache-miss
+372 silly fetch manifest argparse@^1.0.7
+373 silly packumentCache full:https://registry.npmjs.org/argparse cache-miss
+374 silly fetch manifest error-ex@^1.3.1
+375 silly packumentCache full:https://registry.npmjs.org/error-ex cache-miss
+376 silly fetch manifest json-parse-better-errors@^1.0.1
+377 silly packumentCache full:https://registry.npmjs.org/json-parse-better-errors cache-miss
+378 http cache https://registry.npmjs.org/error-ex 6ms (cache hit)
+379 silly packumentCache full:https://registry.npmjs.org/error-ex set size:31684 disposed:false
+380 http cache https://registry.npmjs.org/json-parse-better-errors 7ms (cache hit)
+381 silly packumentCache full:https://registry.npmjs.org/json-parse-better-errors set size:9157 disposed:false
+382 http cache https://registry.npmjs.org/caller-path 9ms (cache hit)
+383 silly packumentCache full:https://registry.npmjs.org/caller-path set size:15125 disposed:false
+384 http cache https://registry.npmjs.org/resolve-from 9ms (cache hit)
+385 silly packumentCache full:https://registry.npmjs.org/resolve-from set size:12911 disposed:false
+386 http cache https://registry.npmjs.org/argparse 10ms (cache hit)
+387 silly packumentCache full:https://registry.npmjs.org/argparse set size:49266 disposed:false
+388 silly placeDep ROOT caller-path@2.0.0 OK for: import-fresh@2.0.0 want: ^2.0.0
+389 silly placeDep node_modules/import-fresh resolve-from@3.0.0 OK for: import-fresh@2.0.0 want: ^3.0.0
+390 silly fetch manifest caller-callsite@^2.0.0
+391 silly packumentCache full:https://registry.npmjs.org/caller-callsite cache-miss
+392 http cache https://registry.npmjs.org/caller-callsite 4ms (cache hit)
+393 silly packumentCache full:https://registry.npmjs.org/caller-callsite set size:19441 disposed:false
+394 silly placeDep ROOT caller-callsite@2.0.0 OK for: caller-path@2.0.0 want: ^2.0.0
+395 silly fetch manifest callsites@^2.0.0
+396 silly packumentCache full:https://registry.npmjs.org/callsites cache-miss
+397 http cache https://registry.npmjs.org/callsites 3ms (cache hit)
+398 silly packumentCache full:https://registry.npmjs.org/callsites set size:21349 disposed:false
+399 silly placeDep ROOT callsites@2.0.0 OK for: caller-callsite@2.0.0 want: ^2.0.0
+400 silly placeDep node_modules/jest-validate camelcase@6.3.0 OK for: jest-validate@29.7.0 want: ^6.2.0
+401 silly placeDep ROOT jest-get-type@29.6.3 OK for: jest-validate@29.7.0 want: ^29.6.3
+402 silly placeDep ROOT leven@3.1.0 OK for: jest-validate@29.7.0 want: ^3.1.0
+403 silly placeDep ROOT @babel/traverse--for-generate-function-map@7.29.0 OK for: metro-source-map@0.82.5 want: npm:@babel/traverse@^7.25.3
+404 silly placeDep ROOT ob1@0.82.5 OK for: metro-source-map@0.82.5 want: 0.82.5
+405 silly placeDep ROOT vlq@1.0.1 OK for: metro-source-map@0.82.5 want: ^1.0.0
+406 silly fetch manifest @babel/code-frame@^7.29.0
+407 silly packumentCache full:https://registry.npmjs.org/@babel%2fcode-frame cache-hit
+408 silly placeDep node_modules/@babel/traverse--for-generate-function-map @babel/code-frame@7.29.0 OK for: @babel/traverse@7.29.0 want: ^7.29.0
+409 silly placeDep ROOT metro-minify-terser@0.82.5 OK for: metro-transform-worker@0.82.5 want: 0.82.5
+410 silly fetch manifest terser@^5.15.0
+411 silly packumentCache full:https://registry.npmjs.org/terser cache-miss
+412 http cache https://registry.npmjs.org/terser 4ms (cache hit)
+413 silly packumentCache full:https://registry.npmjs.org/terser set size:786629 disposed:false
+414 silly placeDep ROOT terser@5.46.0 OK for: metro-minify-terser@0.82.5 want: ^5.15.0
+415 silly fetch manifest @jridgewell/source-map@^0.3.3
+416 silly packumentCache full:https://registry.npmjs.org/@jridgewell%2fsource-map cache-miss
+417 silly fetch manifest acorn@^8.15.0
+418 silly packumentCache full:https://registry.npmjs.org/acorn cache-miss
+419 silly fetch manifest commander@^2.20.0
+420 silly packumentCache full:https://registry.npmjs.org/commander cache-miss
+421 http cache https://registry.npmjs.org/@jridgewell%2fsource-map 5ms (cache hit)
+422 silly packumentCache full:https://registry.npmjs.org/@jridgewell%2fsource-map set size:45204 disposed:false
+423 http cache https://registry.npmjs.org/commander 6ms (cache hit)
+424 silly packumentCache full:https://registry.npmjs.org/commander set size:306325 disposed:false
+425 http cache https://registry.npmjs.org/acorn 9ms (cache hit)
+426 silly packumentCache full:https://registry.npmjs.org/acorn set size:379626 disposed:false
+427 silly placeDep ROOT error-ex@1.3.4 OK for: parse-json@4.0.0 want: ^1.3.1
+428 silly placeDep ROOT json-parse-better-errors@1.0.2 OK for: parse-json@4.0.0 want: ^1.0.1
+429 silly fetch manifest is-arrayish@^0.2.1
+430 silly packumentCache full:https://registry.npmjs.org/is-arrayish cache-miss
+431 http cache https://registry.npmjs.org/is-arrayish 29ms (cache hit)
+432 silly packumentCache full:https://registry.npmjs.org/is-arrayish set size:15371 disposed:false
+433 silly placeDep ROOT is-arrayish@0.2.1 OK for: error-ex@1.3.4 want: ^0.2.1
+434 silly placeDep ROOT shell-quote@1.8.3 OK for: react-devtools-core@6.1.5 want: ^1.6.1
+435 silly placeDep node_modules/react-devtools-core ws@7.5.10 OK for: react-devtools-core@6.1.5 want: ^7
+436 silly placeDep node_modules/react-native-web @react-native/normalize-colors@0.74.89 OK for: react-native-web@0.20.0 want: ^0.74.1
+437 silly placeDep ROOT fbjs@3.0.5 OK for: react-native-web@0.20.0 want: ^3.0.4
+438 silly placeDep ROOT inline-style-prefixer@7.0.1 OK for: react-native-web@0.20.0 want: ^7.0.1
+439 silly placeDep node_modules/react-native-web memoize-one@6.0.0 OK for: react-native-web@0.20.0 want: ^6.0.0
+440 silly placeDep ROOT postcss-value-parser@4.2.0 OK for: react-native-web@0.20.0 want: ^4.2.0
+441 silly placeDep ROOT styleq@0.1.3 OK for: react-native-web@0.20.0 want: ^0.1.3
+442 silly fetch manifest cross-fetch@^3.1.5
+443 silly packumentCache full:https://registry.npmjs.org/cross-fetch cache-miss
+444 silly fetch manifest fbjs-css-vars@^1.0.0
+445 silly packumentCache full:https://registry.npmjs.org/fbjs-css-vars cache-miss
+446 silly fetch manifest promise@^7.1.1
+447 silly packumentCache full:https://registry.npmjs.org/promise cache-miss
+448 silly fetch manifest setimmediate@^1.0.5
+449 silly packumentCache full:https://registry.npmjs.org/setimmediate cache-miss
+450 silly fetch manifest ua-parser-js@^1.0.35
+451 silly packumentCache full:https://registry.npmjs.org/ua-parser-js cache-miss
+452 silly fetch manifest css-in-js-utils@^3.1.0
+453 silly packumentCache full:https://registry.npmjs.org/css-in-js-utils cache-miss
+454 http cache https://registry.npmjs.org/promise 9ms (cache hit)
+455 silly packumentCache full:https://registry.npmjs.org/promise set size:112704 disposed:false
+456 http fetch GET 200 https://registry.npmjs.org/cross-fetch 44ms (cache miss)
+457 silly packumentCache full:https://registry.npmjs.org/cross-fetch set size:undefined disposed:false
+458 http fetch GET 200 https://registry.npmjs.org/ua-parser-js 46ms (cache miss)
+459 silly packumentCache full:https://registry.npmjs.org/ua-parser-js set size:undefined disposed:false
+460 http fetch GET 200 https://registry.npmjs.org/setimmediate 52ms (cache miss)
+461 silly packumentCache full:https://registry.npmjs.org/setimmediate set size:undefined disposed:false
+462 http fetch GET 200 https://registry.npmjs.org/fbjs-css-vars 216ms (cache miss)
+463 silly packumentCache full:https://registry.npmjs.org/fbjs-css-vars set size:undefined disposed:false
+464 http fetch GET 200 https://registry.npmjs.org/css-in-js-utils 603ms (cache miss)
+465 silly packumentCache full:https://registry.npmjs.org/css-in-js-utils set size:undefined disposed:false
+466 silly placeDep ROOT cross-fetch@3.2.0 OK for: fbjs@3.0.5 want: ^3.1.5
+467 silly placeDep ROOT fbjs-css-vars@1.0.2 OK for: fbjs@3.0.5 want: ^1.0.0
+468 silly placeDep node_modules/fbjs promise@7.3.1 OK for: fbjs@3.0.5 want: ^7.1.1
+469 silly placeDep ROOT setimmediate@1.0.5 OK for: fbjs@3.0.5 want: ^1.0.5
+470 silly placeDep ROOT ua-parser-js@1.0.41 OK for: fbjs@3.0.5 want: ^1.0.35
+471 silly fetch manifest node-fetch@^2.7.0
+472 silly packumentCache full:https://registry.npmjs.org/node-fetch cache-miss
+473 http cache https://registry.npmjs.org/node-fetch 6ms (cache hit)
+474 silly packumentCache full:https://registry.npmjs.org/node-fetch set size:896010 disposed:false
+475 silly placeDep ROOT node-fetch@2.7.0 OK for: cross-fetch@3.2.0 want: ^2.7.0
+476 silly fetch manifest whatwg-url@^5.0.0
+477 silly packumentCache full:https://registry.npmjs.org/whatwg-url cache-miss
+478 http cache https://registry.npmjs.org/whatwg-url 4ms (cache hit)
+479 silly packumentCache full:https://registry.npmjs.org/whatwg-url set size:170765 disposed:false
+480 silly placeDep ROOT css-in-js-utils@3.1.0 OK for: inline-style-prefixer@7.0.1 want: ^3.1.0
+481 silly fetch manifest hyphenate-style-name@^1.0.3
+482 silly packumentCache full:https://registry.npmjs.org/hyphenate-style-name cache-miss
+483 http fetch GET 200 https://registry.npmjs.org/hyphenate-style-name 217ms (cache miss)
+484 silly packumentCache full:https://registry.npmjs.org/hyphenate-style-name set size:undefined disposed:false
+485 silly placeDep ROOT hyphenate-style-name@1.1.0 OK for: css-in-js-utils@3.1.0 want: ^1.0.3
+486 silly placeDep ROOT whatwg-url@5.0.0 OK for: node-fetch@2.7.0 want: ^5.0.0
+487 silly fetch manifest tr46@~0.0.3
+488 silly packumentCache full:https://registry.npmjs.org/tr46 cache-miss
+489 silly fetch manifest webidl-conversions@^3.0.0
+490 silly packumentCache full:https://registry.npmjs.org/webidl-conversions cache-miss
+491 http cache https://registry.npmjs.org/tr46 4ms (cache hit)
+492 silly packumentCache full:https://registry.npmjs.org/tr46 set size:47377 disposed:false
+493 http cache https://registry.npmjs.org/webidl-conversions 5ms (cache hit)
+494 silly packumentCache full:https://registry.npmjs.org/webidl-conversions set size:46073 disposed:false
+495 silly placeDep ROOT @jridgewell/source-map@0.3.11 OK for: terser@5.46.0 want: ^0.3.3
+496 silly placeDep ROOT acorn@8.16.0 OK for: terser@5.46.0 want: ^8.15.0
+497 silly placeDep node_modules/terser commander@2.20.3 OK for: terser@5.46.0 want: ^2.20.0
+498 silly placeDep ROOT tr46@0.0.3 OK for: whatwg-url@5.0.0 want: ~0.0.3
+499 silly placeDep ROOT webidl-conversions@3.0.1 OK for: whatwg-url@5.0.0 want: ^3.0.0
+500 silly placeDep node_modules/@react-native/community-cli-plugin ms@2.0.0 OK for: debug@2.6.9 want: 2.0.0
+501 silly placeDep node_modules/cosmiconfig argparse@1.0.10 OK for: js-yaml@3.14.2 want: ^1.0.7
+502 silly placeDep node_modules/metro-babel-transformer hermes-estree@0.29.1 OK for: hermes-parser@0.29.1 want: 0.29.1
+503 silly placeDep node_modules/metro hermes-estree@0.29.1 OK for: hermes-parser@0.29.1 want: 0.29.1
+504 silly placeDep node_modules/react-native minimatch@3.1.5 OK for: glob@7.2.3 want: ^3.1.1
+505 silly fetch manifest brace-expansion@^1.1.7
+506 silly packumentCache full:https://registry.npmjs.org/brace-expansion cache-miss
+507 http cache https://registry.npmjs.org/brace-expansion 4ms (cache hit)
+508 silly packumentCache full:https://registry.npmjs.org/brace-expansion set size:55744 disposed:false
+509 silly placeDep node_modules/react-native brace-expansion@1.1.12 OK for: minimatch@3.1.5 want: ^1.1.7
+510 silly reify mark retired [
+510 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-firefox-class-in-computed-class-key'
+510 silly reify ]
+511 silly reify mark retired [
+511 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-safari-class-field-initializer-scope'
+511 silly reify ]
+512 silly reify mark retired [
+512 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-safari-id-destructuring-collision-in-function-expression'
+512 silly reify ]
+513 silly reify mark retired [
+513 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-v8-spread-parameters-in-optional-chaining'
+513 silly reify ]
+514 silly reify mark retired [
+514 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-v8-static-class-fields-redefine-readonly'
+514 silly reify ]
+515 silly reify mark retired [
+515 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-proposal-class-properties'
+515 silly reify ]
+516 silly reify mark retired [
+516 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-proposal-nullish-coalescing-operator'
+516 silly reify ]
+517 silly reify mark retired [
+517 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-proposal-optional-chaining'
+517 silly reify ]
+518 silly reify mark retired [
+518 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-proposal-private-property-in-object'
+518 silly reify ]
+519 silly reify mark retired [
+519 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-syntax-import-assertions'
+519 silly reify ]
+520 silly reify mark retired [
+520 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-syntax-unicode-sets-regex'
+520 silly reify ]
+521 silly reify mark retired [
+521 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-block-scoped-functions'
+521 silly reify ]
+522 silly reify mark retired [
+522 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-class-static-block'
+522 silly reify ]
+523 silly reify mark retired [
+523 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-dotall-regex'
+523 silly reify ]
+524 silly reify mark retired [
+524 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-duplicate-keys'
+524 silly reify ]
+525 silly reify mark retired [
+525 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-duplicate-named-capturing-groups-regex'
+525 silly reify ]
+526 silly reify mark retired [
+526 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-dynamic-import'
+526 silly reify ]
+527 silly reify mark retired [
+527 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-explicit-resource-management'
+527 silly reify ]
+528 silly reify mark retired [
+528 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-exponentiation-operator'
+528 silly reify ]
+529 silly reify mark retired [
+529 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-json-strings'
+529 silly reify ]
+530 silly reify mark retired [
+530 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-member-expression-literals'
+530 silly reify ]
+531 silly reify mark retired [
+531 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-modules-amd'
+531 silly reify ]
+532 silly reify mark retired [
+532 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-modules-systemjs'
+532 silly reify ]
+533 silly reify mark retired [
+533 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-modules-umd'
+533 silly reify ]
+534 silly reify mark retired [
+534 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-new-target'
+534 silly reify ]
+535 silly reify mark retired [
+535 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-object-super'
+535 silly reify ]
+536 silly reify mark retired [
+536 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-property-literals'
+536 silly reify ]
+537 silly reify mark retired [
+537 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-regexp-modifiers'
+537 silly reify ]
+538 silly reify mark retired [
+538 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-reserved-words'
+538 silly reify ]
+539 silly reify mark retired [
+539 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-template-literals'
+539 silly reify ]
+540 silly reify mark retired [
+540 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-typeof-symbol'
+540 silly reify ]
+541 silly reify mark retired [
+541 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-unicode-escapes'
+541 silly reify ]
+542 silly reify mark retired [
+542 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-unicode-property-regex'
+542 silly reify ]
+543 silly reify mark retired [
+543 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-unicode-sets-regex'
+543 silly reify ]
+544 silly reify mark retired [
+544 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\preset-env'
+544 silly reify ]
+545 silly reify mark retired [
+545 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\preset-flow'
+545 silly reify ]
+546 silly reify mark retired [
+546 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\preset-modules'
+546 silly reify ]
+547 silly reify mark retired [
+547 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\register'
+547 silly reify ]
+548 silly reify mark retired [
+548 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\assets-registry'
+548 silly reify ]
+549 silly reify mark retired [
+549 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\community-cli-plugin'
+549 silly reify ]
+550 silly reify mark retired [
+550 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\gradle-plugin'
+550 silly reify ]
+551 silly reify mark retired [
+551 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\js-polyfills'
+551 silly reify ]
+552 silly reify mark retired [
+552 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\metro-babel-transformer'
+552 silly reify ]
+553 silly reify mark retired [
+553 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\virtualized-lists'
+553 silly reify ]
+554 silly reify mark retired [
+554 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@types\\node-forge'
+554 silly reify ]
+555 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\ast-types' ]
+556 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\babel-core' ]
+557 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\clone-deep' ]
+558 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\commondir' ]
+559 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\esutils' ]
+560 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\execa' ]
+561 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\expo-av' ]
+562 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\expo-font' ]
+563 silly reify mark retired [
+563 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\expo-linear-gradient'
+563 silly reify ]
+564 silly reify mark retired [
+564 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\expo-status-bar'
+564 silly reify ]
+565 silly reify mark retired [
+565 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\find-cache-dir'
+565 silly reify ]
+566 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\flow-parser' ]
+567 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\get-stream' ]
+568 silly reify mark retired [
+568 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\human-signals'
+568 silly reify ]
+569 silly reify mark retired [
+569 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\is-plain-object'
+569 silly reify ]
+570 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\is-stream' ]
+571 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\isobject' ]
+572 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\jsc-android' ]
+573 silly reify mark retired [
+573 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\jscodeshift',
+573 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\jscodeshift',
+573 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\jscodeshift.cmd',
+573 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\jscodeshift.ps1'
+573 silly reify ]
+574 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\kind-of' ]
+575 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\make-dir' ]
+576 silly reify mark retired [
+576 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro',
+576 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro',
+576 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro.cmd',
+576 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro.ps1'
+576 silly reify ]
+577 silly reify mark retired [
+577 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-babel-transformer'
+577 silly reify ]
+578 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-cache' ]
+579 silly reify mark retired [
+579 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-cache-key'
+579 silly reify ]
+580 silly reify mark retired [
+580 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-config'
+580 silly reify ]
+581 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-core' ]
+582 silly reify mark retired [
+582 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-file-map'
+582 silly reify ]
+583 silly reify mark retired [
+583 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-minify-terser'
+583 silly reify ]
+584 silly reify mark retired [
+584 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-resolver'
+584 silly reify ]
+585 silly reify mark retired [
+585 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-runtime'
+585 silly reify ]
+586 silly reify mark retired [
+586 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-source-map'
+586 silly reify ]
+587 silly reify mark retired [
+587 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-symbolicate',
+587 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro-symbolicate',
+587 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro-symbolicate.cmd',
+587 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro-symbolicate.ps1'
+587 silly reify ]
+588 silly reify mark retired [
+588 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-transform-plugins'
+588 silly reify ]
+589 silly reify mark retired [
+589 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-transform-worker'
+589 silly reify ]
+590 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\mimic-fn' ]
+591 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\neo-async' ]
+592 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\node-dir' ]
+593 silly reify mark retired [
+593 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\npm-run-path'
+593 silly reify ]
+594 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\ob1' ]
+595 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\onetime' ]
+596 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\pify' ]
+597 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\pkg-dir' ]
+598 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\react' ]
+599 silly reify mark retired [
+599 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\react-devtools-core'
+599 silly reify ]
+600 silly reify mark retired [
+600 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\react-native',
+600 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\react-native',
+600 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\react-native.cmd',
+600 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\react-native.ps1'
+600 silly reify ]
+601 silly reify mark retired [
+601 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\react-native-svg'
+601 silly reify ]
+602 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\readline' ]
+603 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\recast' ]
+604 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\scheduler' ]
+605 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\selfsigned' ]
+606 silly reify mark retired [
+606 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\shallow-clone'
+606 silly reify ]
+607 silly reify mark retired [
+607 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\strip-final-newline'
+607 silly reify ]
+608 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\temp' ]
+609 silly reify mark retired [ 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\tslib' ]
+610 silly reify moves {
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-firefox-class-in-computed-class-key': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-bugfix-firefox-class-in-computed-class-key-KFvWLlRz',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-safari-class-field-initializer-scope': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-bugfix-safari-class-field-initializer-scope-VeNnq6Vp',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-safari-id-destructuring-collision-in-function-expression': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-bugfix-safari-id-destructuring-collision-in-function-expression-70s6UCaF',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-v8-spread-parameters-in-optional-chaining': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-bugfix-v8-spread-parameters-in-optional-chaining-rBscDAjx',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-bugfix-v8-static-class-fields-redefine-readonly': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-bugfix-v8-static-class-fields-redefine-readonly-Aq7HTEg6',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-proposal-class-properties': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-proposal-class-properties-0KFL1Roo',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-proposal-nullish-coalescing-operator': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-proposal-nullish-coalescing-operator-HNZJxeQa',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-proposal-optional-chaining': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-proposal-optional-chaining-EtrAmWpO',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-proposal-private-property-in-object': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-proposal-private-property-in-object-wDVS05ly',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-syntax-import-assertions': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-syntax-import-assertions-4pEOGSSj',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-syntax-unicode-sets-regex': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-syntax-unicode-sets-regex-ZyrqrEfy',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-block-scoped-functions': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-block-scoped-functions-9fqc8n5p',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-class-static-block': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-class-static-block-YGcpuHqr',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-dotall-regex': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-dotall-regex-AUQzhzMC',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-duplicate-keys': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-duplicate-keys-mc6ucdm6',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-duplicate-named-capturing-groups-regex': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-duplicate-named-capturing-groups-regex-pVmdbbn9',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-dynamic-import': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-dynamic-import-F2HxIcjb',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-explicit-resource-management': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-explicit-resource-management-QHh8Y4Dk',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-exponentiation-operator': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-exponentiation-operator-QR6rxBsG',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-json-strings': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-json-strings-yM03NUN4',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-member-expression-literals': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-member-expression-literals-E6glP7yS',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-modules-amd': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-modules-amd-J1Th2Rn3',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-modules-systemjs': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-modules-systemjs-xt4yHUjH',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-modules-umd': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-modules-umd-a0BHwvSa',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-new-target': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-new-target-X0lVMFQV',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-object-super': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-object-super-hdFzuC5a',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-property-literals': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-property-literals-5ThG89I6',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-regexp-modifiers': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-regexp-modifiers-YfgL0MMG',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-reserved-words': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-reserved-words-G9vPX7hz',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-template-literals': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-template-literals-Ypsu6vBH',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-typeof-symbol': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-typeof-symbol-U4ewb8MS',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-unicode-escapes': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-unicode-escapes-v8PaGzMQ',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-unicode-property-regex': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-unicode-property-regex-4BA04bfs',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\plugin-transform-unicode-sets-regex': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.plugin-transform-unicode-sets-regex-K7WqHwO7',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\preset-env': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.preset-env-yexlhuGr',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\preset-flow': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.preset-flow-RRqf4JaL',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\preset-modules': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.preset-modules-xIIBKBcO',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\register': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@babel\\.register-jDFWTnfu',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\assets-registry': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\.assets-registry-35MwX1qx',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\community-cli-plugin': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\.community-cli-plugin-UH7LjWfs',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\gradle-plugin': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\.gradle-plugin-OiIj7TCL',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\js-polyfills': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\.js-polyfills-QADpVOO3',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\metro-babel-transformer': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\.metro-babel-transformer-XSPKzfRB',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\virtualized-lists': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@react-native\\.virtualized-lists-OxMH90yq',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@types\\node-forge': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\@types\\.node-forge-9cvB0qD5',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\ast-types': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.ast-types-kjJqRfRs',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\babel-core': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.babel-core-iVV6WTXa',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\clone-deep': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.clone-deep-n5Ayb7GH',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\commondir': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.commondir-87OqhkX0',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\esutils': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.esutils-QjLX7Rmx',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\execa': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.execa-KiJDDx9V',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\expo-av': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.expo-av-vkIeVpFQ',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\expo-font': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.expo-font-ogia4UdG',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\expo-linear-gradient': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.expo-linear-gradient-0XCB3r8M',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\expo-status-bar': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.expo-status-bar-I0lIAHkJ',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\find-cache-dir': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.find-cache-dir-dkhuzzaO',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\flow-parser': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.flow-parser-3s58Gp4e',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\get-stream': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.get-stream-8iTa4tqe',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\human-signals': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.human-signals-BXRmWC5p',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\is-plain-object': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.is-plain-object-yPIfJqx6',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\is-stream': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.is-stream-frWfm848',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\isobject': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.isobject-HIjgY79P',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\jsc-android': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.jsc-android-h9LBw5ZD',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\jscodeshift': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.jscodeshift-gUjlK1LH',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\jscodeshift': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.jscodeshift-VXmgK5wh',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\jscodeshift.cmd': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.jscodeshift.cmd-canYFOYG',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\jscodeshift.ps1': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.jscodeshift.ps1-A61DIW9C',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\kind-of': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.kind-of-9C1d8VYl',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\make-dir': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.make-dir-89I7RQE3',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-XYKWDJ4L',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.metro-tfVbOakG',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro.cmd': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.metro.cmd-VBAahoZV',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro.ps1': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.metro.ps1-nUcTm2EI',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-babel-transformer': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-babel-transformer-Won1Jp56',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-cache': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-cache-jQP0e3wn',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-cache-key': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-cache-key-5Tt7ml3X',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-config': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-config-Qfleqe0W',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-core': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-core-uXEst4AE',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-file-map': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-file-map-8Av7SwwQ',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-minify-terser': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-minify-terser-R9JSsyGW',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-resolver': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-resolver-fzX0ZZCs',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-runtime': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-runtime-m8SsTEBy',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-source-map': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-source-map-oGoMAfh3',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-symbolicate': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-symbolicate-2wYUwQZ8',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro-symbolicate': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.metro-symbolicate-h5p3A4K6',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro-symbolicate.cmd': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.metro-symbolicate.cmd-Yq5KgCEV',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\metro-symbolicate.ps1': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.metro-symbolicate.ps1-nZLsE2Jr',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-transform-plugins': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-transform-plugins-ZAptTDDa',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\metro-transform-worker': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.metro-transform-worker-zR2IvvGD',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\mimic-fn': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.mimic-fn-s5L4UfU7',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\neo-async': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.neo-async-8KCmc4pO',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\node-dir': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.node-dir-hfzlWBmJ',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\npm-run-path': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.npm-run-path-AsdcBLSM',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\ob1': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.ob1-1M7H2LJK',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\onetime': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.onetime-VCmYHtH2',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\pify': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.pify-1RFS64UJ',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\pkg-dir': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.pkg-dir-iDyi0loE',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\react': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.react-eurMpDBo',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\react-devtools-core': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.react-devtools-core-DulbvdLK',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\react-native': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.react-native-LBv14vfy',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\react-native': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.react-native-14ELCXjB',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\react-native.cmd': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.react-native.cmd-Cj8pAq8c',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\react-native.ps1': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.bin\\.react-native.ps1-3x81SiMv',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\react-native-svg': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.react-native-svg-B1UIb0tS',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\readline': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.readline-uUdMG8dE',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\recast': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.recast-QrTOjPVC',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\scheduler': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.scheduler-h7dUgkcD',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\selfsigned': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.selfsigned-EbEY2QHR',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\shallow-clone': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.shallow-clone-TFcsBqlE',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\strip-final-newline': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.strip-final-newline-QKrahJ69',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\temp': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.temp-j5fplbgB',
+610 silly reify   'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\tslib': 'C:\\Users\\Gürkan\\Desktop\\oven-timer\\node_modules\\.tslib-i6V8upEc'
+610 silly reify }
+611 silly audit bulk request {
+611 silly audit   '@0no-co/graphql.web': [ '1.2.0' ],
+611 silly audit   '@babel/code-frame': [ '7.10.4', '7.29.0' ],
+611 silly audit   '@babel/compat-data': [ '7.29.0' ],
+611 silly audit   '@babel/core': [ '7.29.0' ],
+611 silly audit   semver: [ '6.3.1', '7.7.4' ],
+611 silly audit   '@babel/generator': [ '7.29.1' ],
+611 silly audit   '@babel/helper-annotate-as-pure': [ '7.27.3' ],
+611 silly audit   '@babel/helper-compilation-targets': [ '7.28.6' ],
+611 silly audit   '@babel/helper-create-class-features-plugin': [ '7.28.6' ],
+611 silly audit   '@babel/helper-create-regexp-features-plugin': [ '7.28.5' ],
+611 silly audit   '@babel/helper-define-polyfill-provider': [ '0.6.7' ],
+611 silly audit   '@babel/helper-globals': [ '7.28.0' ],
+611 silly audit   '@babel/helper-member-expression-to-functions': [ '7.28.5' ],
+611 silly audit   '@babel/helper-module-imports': [ '7.28.6' ],
+611 silly audit   '@babel/helper-module-transforms': [ '7.28.6' ],
+611 silly audit   '@babel/helper-optimise-call-expression': [ '7.27.1' ],
+611 silly audit   '@babel/helper-plugin-utils': [ '7.28.6' ],
+611 silly audit   '@babel/helper-remap-async-to-generator': [ '7.27.1' ],
+611 silly audit   '@babel/helper-replace-supers': [ '7.28.6' ],
+611 silly audit   '@babel/helper-skip-transparent-expression-wrappers': [ '7.27.1' ],
+611 silly audit   '@babel/helper-string-parser': [ '7.27.1' ],
+611 silly audit   '@babel/helper-validator-identifier': [ '7.28.5' ],
+611 silly audit   '@babel/helper-validator-option': [ '7.27.1' ],
+611 silly audit   '@babel/helper-wrap-function': [ '7.28.6' ],
+611 silly audit   '@babel/helpers': [ '7.28.6' ],
+611 silly audit   '@babel/highlight': [ '7.25.9' ],
+611 silly audit   'ansi-styles': [ '3.2.1', '6.2.3', '4.3.0', '5.2.0' ],
+611 silly audit   chalk: [ '2.4.2', '4.1.2' ],
+611 silly audit   'color-convert': [ '1.9.3', '2.0.1' ],
+611 silly audit   'color-name': [ '1.1.3', '1.1.4' ],
+611 silly audit   'escape-string-regexp': [ '1.0.5', '4.0.0', '2.0.0' ],
+611 silly audit   'has-flag': [ '3.0.0', '4.0.0' ],
+611 silly audit   'supports-color': [ '5.5.0', '8.1.1', '7.2.0' ],
+611 silly audit   '@babel/parser': [ '7.29.0' ],
+611 silly audit   '@babel/plugin-proposal-decorators': [ '7.29.0' ],
+611 silly audit   '@babel/plugin-proposal-export-default-from': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-syntax-async-generators': [ '7.8.4' ],
+611 silly audit   '@babel/plugin-syntax-bigint': [ '7.8.3' ],
+611 silly audit   '@babel/plugin-syntax-class-properties': [ '7.12.13' ],
+611 silly audit   '@babel/plugin-syntax-class-static-block': [ '7.14.5' ],
+611 silly audit   '@babel/plugin-syntax-decorators': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-syntax-dynamic-import': [ '7.8.3' ],
+611 silly audit   '@babel/plugin-syntax-export-default-from': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-syntax-flow': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-syntax-import-attributes': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-syntax-import-meta': [ '7.10.4' ],
+611 silly audit   '@babel/plugin-syntax-json-strings': [ '7.8.3' ],
+611 silly audit   '@babel/plugin-syntax-jsx': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-syntax-logical-assignment-operators': [ '7.10.4' ],
+611 silly audit   '@babel/plugin-syntax-nullish-coalescing-operator': [ '7.8.3' ],
+611 silly audit   '@babel/plugin-syntax-numeric-separator': [ '7.10.4' ],
+611 silly audit   '@babel/plugin-syntax-object-rest-spread': [ '7.8.3' ],
+611 silly audit   '@babel/plugin-syntax-optional-catch-binding': [ '7.8.3' ],
+611 silly audit   '@babel/plugin-syntax-optional-chaining': [ '7.8.3' ],
+611 silly audit   '@babel/plugin-syntax-private-property-in-object': [ '7.14.5' ],
+611 silly audit   '@babel/plugin-syntax-top-level-await': [ '7.14.5' ],
+611 silly audit   '@babel/plugin-syntax-typescript': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-arrow-functions': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-async-generator-functions': [ '7.29.0' ],
+611 silly audit   '@babel/plugin-transform-async-to-generator': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-block-scoping': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-class-properties': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-classes': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-computed-properties': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-destructuring': [ '7.28.5' ],
+611 silly audit   '@babel/plugin-transform-export-namespace-from': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-flow-strip-types': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-for-of': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-function-name': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-literals': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-logical-assignment-operators': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-modules-commonjs': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-named-capturing-groups-regex': [ '7.29.0' ],
+611 silly audit   '@babel/plugin-transform-nullish-coalescing-operator': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-numeric-separator': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-object-rest-spread': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-optional-catch-binding': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-optional-chaining': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-parameters': [ '7.27.7' ],
+611 silly audit   '@babel/plugin-transform-private-methods': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-private-property-in-object': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-react-display-name': [ '7.28.0' ],
+611 silly audit   '@babel/plugin-transform-react-jsx': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-react-jsx-development': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-react-jsx-self': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-react-jsx-source': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-react-pure-annotations': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-regenerator': [ '7.29.0' ],
+611 silly audit   '@babel/plugin-transform-runtime': [ '7.29.0' ],
+611 silly audit   '@babel/plugin-transform-shorthand-properties': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-spread': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-sticky-regex': [ '7.27.1' ],
+611 silly audit   '@babel/plugin-transform-typescript': [ '7.28.6' ],
+611 silly audit   '@babel/plugin-transform-unicode-regex': [ '7.27.1' ],
+611 silly audit   'babel-plugin-polyfill-corejs3': [ '0.13.0' ],
+611 silly audit   '@babel/preset-react': [ '7.28.5' ],
+611 silly audit   '@babel/preset-typescript': [ '7.28.5' ],
+611 silly audit   '@babel/runtime': [ '7.28.6' ],
+611 silly audit   '@babel/template': [ '7.28.6' ],
+611 silly audit   '@babel/traverse': [ '7.29.0' ],
+611 silly audit   '@babel/types': [ '7.29.0' ],
+611 silly audit   '@expo/cli': [ '0.24.24' ],
+611 silly audit   '@expo/code-signing-certificates': [ '0.0.6' ],
+611 silly audit   '@expo/config': [ '11.0.13' ],
+611 silly audit   '@expo/config-plugins': [ '10.1.2' ],
+611 silly audit   '@expo/config-types': [ '53.0.5' ],
+611 silly audit   '@expo/devcert': [ '1.2.1' ],
+611 silly audit   debug: [ '3.2.7', '2.6.9', '4.4.3' ],
+611 silly audit   '@expo/env': [ '1.0.7' ],
+611 silly audit   '@expo/fingerprint': [ '0.13.4' ],
+611 silly audit   '@expo/image-utils': [ '0.7.6' ],
+611 silly audit   '@expo/json-file': [ '9.1.5', '10.0.12' ],
+611 silly audit   '@expo/metro-config': [ '0.20.18' ],
+611 silly audit   '@expo/osascript': [ '2.4.2' ],
+611 silly audit   '@expo/package-manager': [ '1.10.3' ],
+611 silly audit   '@expo/plist': [ '0.3.5' ],
+611 silly audit   '@expo/prebuild-config': [ '9.0.12' ],
+611 silly audit   '@expo/schema-utils': [ '0.1.8' ],
+611 silly audit   '@expo/sdk-runtime-versions': [ '1.0.0' ],
+611 silly audit   '@expo/spawn-async': [ '1.7.2' ],
+611 silly audit   '@expo/sudo-prompt': [ '9.3.2' ],
+611 silly audit   '@expo/vector-icons': [ '14.1.0' ],
+611 silly audit   '@expo/ws-tunnel': [ '1.0.6' ],
+611 silly audit   '@expo/xcpretty': [ '4.4.1' ],
+611 silly audit   '@isaacs/cliui': [ '8.0.2' ],
+611 silly audit   'wrap-ansi': [ '8.1.0', '7.0.0' ],
+611 silly audit   '@isaacs/fs-minipass': [ '4.0.1' ],
+611 silly audit   '@isaacs/ttlcache': [ '1.4.1' ],
+611 silly audit   '@istanbuljs/load-nyc-config': [ '1.1.0' ],
+611 silly audit   argparse: [ '1.0.10', '2.0.1' ],
+611 silly audit   'find-up': [ '4.1.0', '5.0.0' ],
+611 silly audit   'js-yaml': [ '3.14.2', '4.1.1' ],
+611 silly audit   'locate-path': [ '5.0.0', '6.0.0' ],
+611 silly audit   'p-limit': [ '2.3.0', '3.1.0' ],
+611 silly audit   'p-locate': [ '4.1.0', '5.0.0' ],
+611 silly audit   '@istanbuljs/schema': [ '0.1.3' ],
+611 silly audit   '@jest/create-cache-key-function': [ '29.7.0' ],
+611 silly audit   '@jest/environment': [ '29.7.0' ],
+611 silly audit   '@jest/fake-timers': [ '29.7.0' ],
+611 silly audit   '@jest/schemas': [ '29.6.3' ],
+611 silly audit   '@jest/transform': [ '29.7.0' ],
+611 silly audit   '@jest/types': [ '29.6.3' ],
+611 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+611 silly audit   '@jridgewell/remapping': [ '2.3.5' ],
+611 silly audit   '@jridgewell/resolve-uri': [ '3.1.2' ],
+611 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+611 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+611 silly audit   '@pkgjs/parseargs': [ '0.11.0' ],
+611 silly audit   '@react-native/babel-plugin-codegen': [ '0.79.6' ],
+611 silly audit   '@react-native/babel-preset': [ '0.79.6' ],
+611 silly audit   '@react-native/codegen': [ '0.79.6' ],
+611 silly audit   'brace-expansion': [ '1.1.12', '2.0.2' ],
+611 silly audit   glob: [ '7.2.3', '10.5.0' ],
+611 silly audit   minimatch: [ '3.1.5', '9.0.9' ],
+611 silly audit   '@react-native/debugger-frontend': [ '0.79.6' ],
+611 silly audit   '@react-native/dev-middleware': [ '0.79.6' ],
+611 silly audit   ms: [ '2.0.0', '2.1.3' ],
+611 silly audit   ws: [ '6.2.3', '8.19.0', '7.5.10' ],
+611 silly audit   'hermes-estree': [ '0.25.1', '0.29.1' ],
+611 silly audit   'hermes-parser': [ '0.25.1', '0.29.1' ],
+611 silly audit   mkdirp: [ '1.0.4' ],
+611 silly audit   '@react-native/normalize-colors': [ '0.79.6', '0.74.89' ],
+611 silly audit   '@sinclair/typebox': [ '0.27.10' ],
+611 silly audit   '@sinonjs/commons': [ '3.0.1' ],
+611 silly audit   '@sinonjs/fake-timers': [ '10.3.0' ],
+611 silly audit   '@types/babel__core': [ '7.20.5' ],
+611 silly audit   '@types/babel__generator': [ '7.27.0' ],
+611 silly audit   '@types/babel__template': [ '7.4.4' ],
+611 silly audit   '@types/babel__traverse': [ '7.28.0' ],
+611 silly audit   '@types/graceful-fs': [ '4.1.9' ],
+611 silly audit   '@types/istanbul-lib-coverage': [ '2.0.6' ],
+611 silly audit   '@types/istanbul-lib-report': [ '3.0.3' ],
+611 silly audit   '@types/istanbul-reports': [ '3.0.4' ],
+611 silly audit   '@types/node': [ '25.5.0' ],
+611 silly audit   '@types/stack-utils': [ '2.0.3' ],
+611 silly audit   '@types/yargs': [ '17.0.35' ],
+611 silly audit   '@types/yargs-parser': [ '21.0.3' ],
+611 silly audit   '@urql/core': [ '5.2.0' ],
+611 silly audit   '@urql/exchange-retry': [ '1.3.2' ],
+611 silly audit   '@xmldom/xmldom': [ '0.8.11' ],
+611 silly audit   'abort-controller': [ '3.0.0' ],
+611 silly audit   accepts: [ '1.3.8' ],
+611 silly audit   anser: [ '1.4.10' ],
+611 silly audit   'ansi-escapes': [ '4.3.2' ],
+611 silly audit   'type-fest': [ '0.21.3', '0.7.1' ],
+611 silly audit   'ansi-regex': [ '5.0.1', '4.1.1', '6.2.2' ],
+611 silly audit   'any-promise': [ '1.3.0' ],
+611 silly audit   anymatch: [ '3.1.3' ],
+611 silly audit   picomatch: [ '2.3.1', '3.0.1' ],
+611 silly audit   arg: [ '5.0.2' ],
+611 silly audit   asap: [ '2.0.6' ],
+611 silly audit   'async-limiter': [ '1.0.1' ],
+611 silly audit   'babel-jest': [ '29.7.0' ],
+611 silly audit   'babel-plugin-istanbul': [ '6.1.1' ],
+611 silly audit   'babel-plugin-jest-hoist': [ '29.6.3' ],
+611 silly audit   'babel-plugin-polyfill-corejs2': [ '0.4.16' ],
+611 silly audit   'babel-plugin-polyfill-regenerator': [ '0.6.7' ],
+611 silly audit   'babel-plugin-react-native-web': [ '0.19.13' ],
+611 silly audit   'babel-plugin-syntax-hermes-parser': [ '0.25.1' ],
+611 silly audit   'babel-plugin-transform-flow-enums': [ '0.0.2' ],
+611 silly audit   'babel-preset-current-node-syntax': [ '1.2.0' ],
+611 silly audit   'babel-preset-expo': [ '13.2.5' ],
+611 silly audit   'babel-preset-jest': [ '29.6.3' ],
+611 silly audit   'balanced-match': [ '1.0.2' ],
+611 silly audit   'base64-js': [ '1.5.1' ],
+611 silly audit   'baseline-browser-mapping': [ '2.10.7' ],
+611 silly audit   'better-opn': [ '3.0.2' ],
+611 silly audit   open: [ '8.4.2', '7.4.2' ],
+611 silly audit   'big-integer': [ '1.6.52' ],
+611 silly audit   boolbase: [ '1.0.0' ],
+611 silly audit   'bplist-creator': [ '0.1.0' ],
+611 silly audit   'bplist-parser': [ '0.3.2', '0.3.1' ],
+611 silly audit   braces: [ '3.0.3' ],
+611 silly audit   browserslist: [ '4.28.1' ],
+611 silly audit   bser: [ '2.1.1' ],
+611 silly audit   buffer: [ '5.7.1' ],
+611 silly audit   'buffer-from': [ '1.1.2' ],
+611 silly audit   bytes: [ '3.1.2' ],
+611 silly audit   camelcase: [ '5.3.1', '6.3.0' ],
+611 silly audit   'caniuse-lite': [ '1.0.30001778' ],
+611 silly audit   chownr: [ '3.0.0' ],
+611 silly audit   'chrome-launcher': [ '0.15.2' ],
+611 silly audit   'chromium-edge-launcher': [ '0.2.0' ],
+611 silly audit   'ci-info': [ '3.9.0', '2.0.0' ],
+611 silly audit   'cli-cursor': [ '2.1.0' ],
+611 silly audit   'cli-spinners': [ '2.9.2' ],
+611 silly audit   cliui: [ '8.0.1' ],
+611 silly audit   'emoji-regex': [ '8.0.0', '9.2.2' ],
+611 silly audit   'string-width': [ '4.2.3', '5.1.2' ],
+611 silly audit   'strip-ansi': [ '6.0.1', '5.2.0', '7.2.0' ],
+611 silly audit   clone: [ '1.0.4' ],
+611 silly audit   commander: [ '7.2.0', '4.1.1', '12.1.0', '2.20.3' ],
+611 silly audit   compressible: [ '2.0.18' ],
+611 silly audit   compression: [ '1.8.1' ],
+611 silly audit   negotiator: [ '0.6.4', '0.6.3' ],
+611 silly audit   'concat-map': [ '0.0.1' ],
+611 silly audit   connect: [ '3.7.0' ],
+611 silly audit   'convert-source-map': [ '2.0.0' ],
+611 silly audit   'core-js-compat': [ '3.48.0' ],
+611 silly audit   'cross-spawn': [ '7.0.6' ],
+611 silly audit   'crypto-random-string': [ '2.0.0' ],
+611 silly audit   'css-select': [ '5.2.2' ],
+611 silly audit   'css-tree': [ '1.1.3' ],
+611 silly audit   'source-map': [ '0.6.1', '0.5.7' ],
+611 silly audit   'css-what': [ '6.2.2' ],
+611 silly audit   'deep-extend': [ '0.6.0' ],
+611 silly audit   deepmerge: [ '4.3.1' ],
+611 silly audit   defaults: [ '1.0.4' ],
+611 silly audit   'define-lazy-prop': [ '2.0.0' ],
+611 silly audit   depd: [ '2.0.0' ],
+611 silly audit   destroy: [ '1.2.0' ],
+611 silly audit   'detect-libc': [ '1.0.3' ],
+611 silly audit   'dom-serializer': [ '2.0.0' ],
+611 silly audit   domelementtype: [ '2.3.0' ],
+611 silly audit   domhandler: [ '5.0.3' ],
+611 silly audit   domutils: [ '3.2.2' ],
+611 silly audit   dotenv: [ '16.4.7' ],
+611 silly audit   'dotenv-expand': [ '11.0.7' ],
+611 silly audit   eastasianwidth: [ '0.2.0' ],
+611 silly audit   'ee-first': [ '1.1.1' ],
+611 silly audit   'electron-to-chromium': [ '1.5.313' ],
+611 silly audit   encodeurl: [ '1.0.2', '2.0.0' ],
+611 silly audit   entities: [ '4.5.0' ],
+611 silly audit   'env-editor': [ '0.4.2' ],
+611 silly audit   escalade: [ '3.2.0' ],
+611 silly audit   'escape-html': [ '1.0.3' ],
+611 silly audit   esprima: [ '4.0.1' ],
+611 silly audit   etag: [ '1.8.1' ],
+611 silly audit   'event-target-shim': [ '5.0.1' ],
+611 silly audit   'signal-exit': [ '3.0.7', '4.1.0' ],
+611 silly audit   expo: [ '53.0.27' ],
+611 silly audit   'expo-font': [ '13.3.2' ],
+611 silly audit   'expo-modules-autolinking': [ '2.1.15' ],
+611 silly audit   'expo-modules-core': [ '2.5.0' ],
+611 silly audit   'expo-asset': [ '11.1.7' ],
+611 silly audit   'expo-constants': [ '17.1.8' ],
+611 silly audit   'expo-file-system': [ '18.1.11' ],
+611 silly audit   'expo-keep-awake': [ '14.1.4' ],
+611 silly audit   'fast-json-stable-stringify': [ '2.1.0' ],
+611 silly audit   'fb-watchman': [ '2.0.2' ],
+611 silly audit   'fill-range': [ '7.1.1' ],
+611 silly audit   finalhandler: [ '1.1.2' ],
+611 silly audit   fontfaceobserver: [ '2.3.0' ],
+611 silly audit   'foreground-child': [ '3.3.1' ],
+611 silly audit   'freeport-async': [ '2.0.0' ],
+611 silly audit   fresh: [ '0.5.2' ],
+611 silly audit   'fs.realpath': [ '1.0.0' ],
+611 silly audit   fsevents: [ '2.3.3' ],
+611 silly audit   'function-bind': [ '1.1.2' ],
+611 silly audit   gensync: [ '1.0.0-beta.2' ],
+611 silly audit   'get-caller-file': [ '2.0.5' ],
+611 silly audit   'get-package-type': [ '0.1.0' ],
+611 silly audit   getenv: [ '2.0.0' ],
+611 silly audit   'graceful-fs': [ '4.2.11' ],
+611 silly audit   hasown: [ '2.0.2' ],
+611 silly audit   'hosted-git-info': [ '7.0.2' ],
+611 silly audit   'lru-cache': [ '10.4.3', '5.1.1' ],
+611 silly audit   'http-errors': [ '2.0.1' ],
+611 silly audit   statuses: [ '2.0.2', '1.5.0' ],
+611 silly audit   ieee754: [ '1.2.1' ],
+611 silly audit   ignore: [ '5.3.2' ],
+611 silly audit   'resolve-from': [ '5.0.0', '3.0.0' ],
+611 silly audit   imurmurhash: [ '0.1.4' ],
+611 silly audit   inflight: [ '1.0.6' ],
+611 silly audit   inherits: [ '2.0.4' ],
+611 silly audit   ini: [ '1.3.8' ],
+611 silly audit   invariant: [ '2.2.4' ],
+611 silly audit   'is-core-module': [ '2.16.1' ],
+611 silly audit   'is-docker': [ '2.2.1' ],
+611 silly audit   'is-fullwidth-code-point': [ '3.0.0' ],
+611 silly audit   'is-number': [ '7.0.0' ],
+611 silly audit   'is-wsl': [ '2.2.0' ],
+611 silly audit   isexe: [ '2.0.0' ],
+611 silly audit   'istanbul-lib-coverage': [ '3.2.2' ],
+611 silly audit   'istanbul-lib-instrument': [ '5.2.1' ],
+611 silly audit   jackspeak: [ '3.4.3' ],
+611 silly audit   'jest-environment-node': [ '29.7.0' ],
+611 silly audit   'jest-haste-map': [ '29.7.0' ],
+611 silly audit   'jest-message-util': [ '29.7.0' ],
+611 silly audit   'jest-mock': [ '29.7.0' ],
+611 silly audit   'jest-regex-util': [ '29.6.3' ],
+611 silly audit   'jest-util': [ '29.7.0' ],
+611 silly audit   'jest-worker': [ '29.7.0' ],
+611 silly audit   'jimp-compact': [ '0.16.1' ],
+611 silly audit   'js-tokens': [ '4.0.0' ],
+611 silly audit   'jsc-safe-url': [ '0.2.4' ],
+611 silly audit   'write-file-atomic': [ '4.0.2' ],
+611 silly audit   jsesc: [ '3.1.0' ],
+611 silly audit   json5: [ '2.2.3' ],
+611 silly audit   kleur: [ '3.0.3' ],
+611 silly audit   'lan-network': [ '0.1.7' ],
+611 silly audit   'lighthouse-logger': [ '1.4.2' ],
+611 silly audit   lightningcss: [ '1.27.0' ],
+611 silly audit   'lightningcss-darwin-arm64': [ '1.27.0' ],
+611 silly audit   'lightningcss-darwin-x64': [ '1.27.0' ],
+611 silly audit   'lightningcss-freebsd-x64': [ '1.27.0' ],
+611 silly audit   'lightningcss-linux-arm-gnueabihf': [ '1.27.0' ],
+611 silly audit   'lightningcss-linux-arm64-gnu': [ '1.27.0' ],
+611 silly audit   'lightningcss-linux-arm64-musl': [ '1.27.0' ],
+611 silly audit   'lightningcss-linux-x64-gnu': [ '1.27.0' ],
+611 silly audit   'lightningcss-linux-x64-musl': [ '1.27.0' ],
+611 silly audit   'lightningcss-win32-arm64-msvc': [ '1.27.0' ],
+611 silly audit   'lightningcss-win32-x64-msvc': [ '1.27.0' ],
+611 silly audit   'lines-and-columns': [ '1.2.4' ],
+611 silly audit   'lodash.debounce': [ '4.0.8' ],
+611 silly audit   'log-symbols': [ '2.2.0' ],
+611 silly audit   'loose-envify': [ '1.4.0' ],
+611 silly audit   makeerror: [ '1.0.12' ],
+611 silly audit   marky: [ '1.3.0' ],
+611 silly audit   'mdn-data': [ '2.0.14' ],
+611 silly audit   'memoize-one': [ '5.2.1', '6.0.0' ],
+611 silly audit   'merge-stream': [ '2.0.0' ],
+611 silly audit   micromatch: [ '4.0.8' ],
+611 silly audit   mime: [ '1.6.0' ],
+611 silly audit   'mime-db': [ '1.54.0', '1.52.0' ],
+611 silly audit   'mime-types': [ '2.1.35' ],
+611 silly audit   'mimic-fn': [ '1.2.0' ],
+611 silly audit   minimist: [ '1.2.8' ],
+611 silly audit   minipass: [ '7.1.3' ],
+611 silly audit   minizlib: [ '3.1.0' ],
+611 silly audit   mz: [ '2.7.0' ],
+611 silly audit   nanoid: [ '3.3.11' ],
+611 silly audit   'nested-error-stacks': [ '2.0.1' ],
+611 silly audit   'node-forge': [ '1.3.3' ],
+611 silly audit   'node-int64': [ '0.4.0' ],
+611 silly audit   'node-releases': [ '2.0.36' ],
+611 silly audit   'normalize-path': [ '3.0.0' ],
+611 silly audit   'npm-package-arg': [ '11.0.3' ],
+611 silly audit   'nth-check': [ '2.1.1' ],
+611 silly audit   nullthrows: [ '1.1.1' ],
+611 silly audit   'object-assign': [ '4.1.1' ],
+611 silly audit   'on-finished': [ '2.3.0', '2.4.1' ],
+611 silly audit   'on-headers': [ '1.1.0' ],
+611 silly audit   once: [ '1.4.0' ],
+611 silly audit   onetime: [ '2.0.1' ],
+611 silly audit   ora: [ '3.4.0' ],
+611 silly audit   'p-try': [ '2.2.0' ],
+611 silly audit   'package-json-from-dist': [ '1.0.1' ],
+611 silly audit   'parse-png': [ '2.1.0' ],
+611 silly audit   parseurl: [ '1.3.3' ],
+611 silly audit   'path-exists': [ '4.0.0' ],
+611 silly audit   'path-is-absolute': [ '1.0.1' ],
+611 silly audit   'path-key': [ '3.1.1' ],
+611 silly audit   'path-parse': [ '1.0.7' ],
+611 silly audit   'path-scurry': [ '1.11.1' ],
+611 silly audit   picocolors: [ '1.1.1' ],
+611 silly audit   pirates: [ '4.0.7' ],
+611 silly audit   plist: [ '3.1.0' ],
+611 silly audit   pngjs: [ '3.4.0' ],
+611 silly audit   postcss: [ '8.4.49' ],
+611 silly audit   'pretty-bytes': [ '5.6.0' ],
+611 silly audit   'pretty-format': [ '29.7.0' ],
+611 silly audit   'proc-log': [ '4.2.0' ],
+611 silly audit   progress: [ '2.0.3' ],
+611 silly audit   promise: [ '8.3.0', '7.3.1' ],
+611 silly audit   prompts: [ '2.4.2' ],
+611 silly audit   punycode: [ '2.3.1' ],
+611 silly audit   'qrcode-terminal': [ '0.11.0' ],
+611 silly audit   'range-parser': [ '1.2.1' ],
+611 silly audit   rc: [ '1.2.8' ],
+611 silly audit   'react-is': [ '18.3.1' ],
+611 silly audit   'react-native-edge-to-edge': [ '1.6.0' ],
+611 silly audit   'react-refresh': [ '0.14.2' ],
+611 silly audit   regenerate: [ '1.4.2' ],
+611 silly audit   'regenerate-unicode-properties': [ '10.2.2' ],
+611 silly audit   'regenerator-runtime': [ '0.13.11' ],
+611 silly audit   'regexpu-core': [ '6.4.0' ],
+611 silly audit   regjsgen: [ '0.8.0' ],
+611 silly audit   regjsparser: [ '0.13.0' ],
+611 silly audit   'require-directory': [ '2.1.1' ],
+611 silly audit   'require-from-string': [ '2.0.2' ],
+611 silly audit   requireg: [ '0.2.2' ],
+611 silly audit   resolve: [ '1.7.1', '1.22.11' ],
+611 silly audit   'resolve-workspace-root': [ '2.0.1' ],
+611 silly audit   'resolve.exports': [ '2.0.3' ],
+611 silly audit   'restore-cursor': [ '2.0.0' ],
+611 silly audit   rimraf: [ '3.0.2' ],
+611 silly audit   'safe-buffer': [ '5.2.1' ],
+611 silly audit   sax: [ '1.5.0' ],
+611 silly audit   send: [ '0.19.2' ],
+611 silly audit   'serve-static': [ '1.16.3' ],
+611 silly audit   setprototypeof: [ '1.2.0' ],
+611 silly audit   'shebang-command': [ '2.0.0' ],
+611 silly audit   'shebang-regex': [ '3.0.0' ],
+611 silly audit   'simple-plist': [ '1.3.1' ],
+611 silly audit   sisteransi: [ '1.0.5' ],
+611 silly audit   slash: [ '3.0.0' ],
+611 silly audit   slugify: [ '1.6.8' ],
+611 silly audit   'source-map-js': [ '1.2.1' ],
+611 silly audit   'source-map-support': [ '0.5.21' ],
+611 silly audit   'sprintf-js': [ '1.0.3' ],
+611 silly audit   'stack-utils': [ '2.0.6' ],
+611 silly audit   'stacktrace-parser': [ '0.1.11' ],
+611 silly audit   'stream-buffers': [ '2.2.0' ],
+611 silly audit   'strip-json-comments': [ '2.0.1' ],
+611 silly audit   'structured-headers': [ '0.4.1' ],
+611 silly audit   sucrase: [ '3.35.0' ],
+611 silly audit   'supports-hyperlinks': [ '2.3.0' ],
+611 silly audit   'supports-preserve-symlinks-flag': [ '1.0.0' ],
+611 silly audit   tar: [ '7.5.11' ],
+611 silly audit   yallist: [ '5.0.0', '3.1.1' ],
+611 silly audit   'temp-dir': [ '2.0.0' ],
+611 silly audit   'terminal-link': [ '2.1.1' ],
+611 silly audit   'test-exclude': [ '6.0.0' ],
+611 silly audit   thenify: [ '3.3.1' ],
+611 silly audit   'thenify-all': [ '1.6.0' ],
+611 silly audit   tmpl: [ '1.0.5' ],
+611 silly audit   'to-regex-range': [ '5.0.1' ],
+611 silly audit   toidentifier: [ '1.0.1' ],
+611 silly audit   'ts-interface-checker': [ '0.1.13' ],
+611 silly audit   'type-detect': [ '4.0.8' ],
+611 silly audit   undici: [ '6.24.0' ],
+611 silly audit   'undici-types': [ '7.18.2' ],
+611 silly audit   'unicode-canonical-property-names-ecmascript': [ '2.0.1' ],
+611 silly audit   'unicode-match-property-ecmascript': [ '2.0.0' ],
+611 silly audit   'unicode-match-property-value-ecmascript': [ '2.2.1' ],
+611 silly audit   'unicode-property-aliases-ecmascript': [ '2.2.0' ],
+611 silly audit   'unique-string': [ '2.0.0' ],
+611 silly audit   unpipe: [ '1.0.0' ],
+611 silly audit   'update-browserslist-db': [ '1.2.3' ],
+611 silly audit   'utils-merge': [ '1.0.1' ],
+611 silly audit   uuid: [ '7.0.3' ],
+611 silly audit   'validate-npm-package-name': [ '5.0.1' ],
+611 silly audit   vary: [ '1.1.2' ],
+611 silly audit   walker: [ '1.0.8' ],
+611 silly audit   'warn-once': [ '0.1.1' ],
+611 silly audit   wcwidth: [ '1.0.1' ],
+611 silly audit   'webidl-conversions': [ '5.0.0', '3.0.1' ],
+611 silly audit   'whatwg-fetch': [ '3.6.20' ],
+611 silly audit   'whatwg-url-without-unicode': [ '8.0.0-3' ],
+611 silly audit   which: [ '2.0.2' ],
+611 silly audit   wonka: [ '6.3.5' ],
+611 silly audit   wrappy: [ '1.0.2' ],
+611 silly audit   xcode: [ '3.0.1' ],
+611 silly audit   xml2js: [ '0.6.0' ],
+611 silly audit   xmlbuilder: [ '11.0.1', '15.1.1' ],
+611 silly audit   y18n: [ '5.0.8' ],
+611 silly audit   yargs: [ '17.7.2' ],
+611 silly audit   'yargs-parser': [ '21.1.1' ],
+611 silly audit   'yocto-queue': [ '0.1.0' ],
+611 silly audit   '@expo/metro-runtime': [ '5.0.5' ],
+611 silly audit   'expo-av': [ '15.1.7' ],
+611 silly audit   'expo-linear-gradient': [ '14.1.5' ],
+611 silly audit   'expo-status-bar': [ '2.2.3' ],
+611 silly audit   react: [ '19.0.0' ],
+611 silly audit   'react-dom': [ '19.0.0' ],
+611 silly audit   'react-native': [ '0.79.6' ],
+611 silly audit   'react-native-svg': [ '15.11.2' ],
+611 silly audit   'react-native-web': [ '0.20.0' ],
+611 silly audit   'react-native-is-edge-to-edge': [ '1.3.1' ],
+611 silly audit   scheduler: [ '0.25.0' ],
+611 silly audit   '@react-native/assets-registry': [ '0.79.6' ],
+611 silly audit   '@react-native/community-cli-plugin': [ '0.79.6' ],
+611 silly audit   '@react-native/gradle-plugin': [ '0.79.6' ],
+611 silly audit   '@react-native/js-polyfills': [ '0.79.6' ],
+611 silly audit   '@react-native/virtualized-lists': [ '0.79.6' ],
+611 silly audit   'flow-enums-runtime': [ '0.0.6' ],
+611 silly audit   'metro-runtime': [ '0.82.5' ],
+611 silly audit   'metro-source-map': [ '0.82.5' ],
+611 silly audit   'react-devtools-core': [ '6.1.5' ],
+611 silly audit   metro: [ '0.82.5' ],
+611 silly audit   'metro-config': [ '0.82.5' ],
+611 silly audit   'metro-core': [ '0.82.5' ],
+611 silly audit   'error-stack-parser': [ '2.1.4' ],
+611 silly audit   'image-size': [ '1.2.1' ],
+611 silly audit   'lodash.throttle': [ '4.1.1' ],
+611 silly audit   'metro-babel-transformer': [ '0.82.5' ],
+611 silly audit   'metro-cache': [ '0.82.5' ],
+611 silly audit   'metro-cache-key': [ '0.82.5' ],
+611 silly audit   'metro-file-map': [ '0.82.5' ],
+611 silly audit   'metro-resolver': [ '0.82.5' ],
+611 silly audit   'metro-symbolicate': [ '0.82.5' ],
+611 silly audit   'metro-transform-plugins': [ '0.82.5' ],
+611 silly audit   'metro-transform-worker': [ '0.82.5' ],
+611 silly audit   'serialize-error': [ '2.1.0' ],
+611 silly audit   throat: [ '5.0.0' ],
+611 silly audit   stackframe: [ '1.3.4' ],
+611 silly audit   queue: [ '6.0.2' ],
+611 silly audit   'exponential-backoff': [ '3.1.3' ],
+611 silly audit   'https-proxy-agent': [ '7.0.6' ],
+611 silly audit   'agent-base': [ '7.1.4' ],
+611 silly audit   cosmiconfig: [ '5.2.1' ],
+611 silly audit   'jest-validate': [ '29.7.0' ],
+611 silly audit   'import-fresh': [ '2.0.0' ],
+611 silly audit   'is-directory': [ '0.3.1' ],
+611 silly audit   'parse-json': [ '4.0.0' ],
+611 silly audit   'caller-path': [ '2.0.0' ],
+611 silly audit   'caller-callsite': [ '2.0.0' ],
+611 silly audit   callsites: [ '2.0.0' ],
+611 silly audit   'jest-get-type': [ '29.6.3' ],
+611 silly audit   leven: [ '3.1.0' ],
+611 silly audit   ob1: [ '0.82.5' ],
+611 silly audit   vlq: [ '1.0.1' ],
+611 silly audit   'metro-minify-terser': [ '0.82.5' ],
+611 silly audit   terser: [ '5.46.0' ],
+611 silly audit   'error-ex': [ '1.3.4' ],
+611 silly audit   'json-parse-better-errors': [ '1.0.2' ],
+611 silly audit   'is-arrayish': [ '0.2.1' ],
+611 silly audit   'shell-quote': [ '1.8.3' ],
+611 silly audit   fbjs: [ '3.0.5' ],
+611 silly audit   'inline-style-prefixer': [ '7.0.1' ],
+611 silly audit   'postcss-value-parser': [ '4.2.0' ],
+611 silly audit   styleq: [ '0.1.3' ],
+611 silly audit   'cross-fetch': [ '3.2.0' ],
+611 silly audit   'fbjs-css-vars': [ '1.0.2' ],
+611 silly audit   setimmediate: [ '1.0.5' ],
+611 silly audit   'ua-parser-js': [ '1.0.41' ],
+611 silly audit   'node-fetch': [ '2.7.0' ],
+611 silly audit   'css-in-js-utils': [ '3.1.0' ],
+611 silly audit   'hyphenate-style-name': [ '1.1.0' ],
+611 silly audit   'whatwg-url': [ '5.0.0' ],
+611 silly audit   '@jridgewell/source-map': [ '0.3.11' ],
+611 silly audit   acorn: [ '8.16.0' ],
+611 silly audit   tr46: [ '0.0.3' ]
+611 silly audit }
+612 http cache react-native@https://registry.npmjs.org/react-native/-/react-native-0.79.6.tgz 0ms (cache hit)
+613 http cache metro-file-map@https://registry.npmjs.org/metro-file-map/-/metro-file-map-0.82.5.tgz 0ms (cache hit)
+614 http cache @react-native/community-cli-plugin@https://registry.npmjs.org/@react-native/community-cli-plugin/-/community-cli-plugin-0.79.6.tgz 0ms (cache hit)
+615 http cache hyphenate-style-name@https://registry.npmjs.org/hyphenate-style-name/-/hyphenate-style-name-1.1.0.tgz 0ms (cache hit)
+616 http cache css-in-js-utils@https://registry.npmjs.org/css-in-js-utils/-/css-in-js-utils-3.1.0.tgz 0ms (cache hit)
+617 http cache setimmediate@https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz 0ms (cache hit)
+618 http cache fbjs-css-vars@https://registry.npmjs.org/fbjs-css-vars/-/fbjs-css-vars-1.0.2.tgz 0ms (cache hit)
+619 http cache ua-parser-js@https://registry.npmjs.org/ua-parser-js/-/ua-parser-js-1.0.41.tgz 0ms (cache hit)
+620 http cache cross-fetch@https://registry.npmjs.org/cross-fetch/-/cross-fetch-3.2.0.tgz 0ms (cache hit)
+621 http cache postcss-value-parser@https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz 0ms (cache hit)
+622 http cache agent-base@https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz 0ms (cache hit)
+623 http cache styleq@https://registry.npmjs.org/styleq/-/styleq-0.1.3.tgz 0ms (cache hit)
+624 http cache fbjs@https://registry.npmjs.org/fbjs/-/fbjs-3.0.5.tgz 0ms (cache hit)
+625 http cache react-native-is-edge-to-edge@https://registry.npmjs.org/react-native-is-edge-to-edge/-/react-native-is-edge-to-edge-1.3.1.tgz 0ms (cache hit)
+626 http cache inline-style-prefixer@https://registry.npmjs.org/inline-style-prefixer/-/inline-style-prefixer-7.0.1.tgz 0ms (cache hit)
+627 http cache https-proxy-agent@https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz 0ms (cache hit)
+628 http cache react-native-web@https://registry.npmjs.org/react-native-web/-/react-native-web-0.20.0.tgz 0ms (cache hit)
+629 http cache react-dom@https://registry.npmjs.org/react-dom/-/react-dom-19.0.0.tgz 0ms (cache hit)
+630 http cache scheduler@https://registry.npmjs.org/scheduler/-/scheduler-0.25.0.tgz 0ms (cache hit)
+631 http cache react-native-svg@https://registry.npmjs.org/react-native-svg/-/react-native-svg-15.11.2.tgz 0ms (cache hit)
+632 silly tarball no local data for react-native@https://registry.npmjs.org/react-native/-/react-native-0.79.6.tgz. Extracting by manifest.
+633 http cache react-devtools-core@https://registry.npmjs.org/react-devtools-core/-/react-devtools-core-6.1.5.tgz 0ms (cache hit)
+634 http cache react@https://registry.npmjs.org/react/-/react-19.0.0.tgz 0ms (cache hit)
+635 http cache @expo/metro-runtime@https://registry.npmjs.org/@expo/metro-runtime/-/metro-runtime-5.0.5.tgz 0ms (cache hit)
+636 http cache ob1@https://registry.npmjs.org/ob1/-/ob1-0.82.5.tgz 0ms (cache hit)
+637 http cache metro-transform-worker@https://registry.npmjs.org/metro-transform-worker/-/metro-transform-worker-0.82.5.tgz 0ms (cache hit)
+638 http cache metro-transform-plugins@https://registry.npmjs.org/metro-transform-plugins/-/metro-transform-plugins-0.82.5.tgz 0ms (cache hit)
+639 http cache metro-source-map@https://registry.npmjs.org/metro-source-map/-/metro-source-map-0.82.5.tgz 0ms (cache hit)
+640 http cache metro-resolver@https://registry.npmjs.org/metro-resolver/-/metro-resolver-0.82.5.tgz 0ms (cache hit)
+641 http cache metro-runtime@https://registry.npmjs.org/metro-runtime/-/metro-runtime-0.82.5.tgz 0ms (cache hit)
+642 silly tarball no local data for metro-file-map@https://registry.npmjs.org/metro-file-map/-/metro-file-map-0.82.5.tgz. Extracting by manifest.
+643 http cache metro-minify-terser@https://registry.npmjs.org/metro-minify-terser/-/metro-minify-terser-0.82.5.tgz 0ms (cache hit)
+644 http cache metro-core@https://registry.npmjs.org/metro-core/-/metro-core-0.82.5.tgz 0ms (cache hit)
+645 http cache metro-symbolicate@https://registry.npmjs.org/metro-symbolicate/-/metro-symbolicate-0.82.5.tgz 0ms (cache hit)
+646 http cache metro-config@https://registry.npmjs.org/metro-config/-/metro-config-0.82.5.tgz 0ms (cache hit)
+647 http cache metro-cache-key@https://registry.npmjs.org/metro-cache-key/-/metro-cache-key-0.82.5.tgz 0ms (cache hit)
+648 http cache metro-cache@https://registry.npmjs.org/metro-cache/-/metro-cache-0.82.5.tgz 0ms (cache hit)
+649 http cache metro@https://registry.npmjs.org/metro/-/metro-0.82.5.tgz 0ms (cache hit)
+650 http cache @react-native/virtualized-lists@https://registry.npmjs.org/@react-native/virtualized-lists/-/virtualized-lists-0.79.6.tgz 0ms (cache hit)
+651 http cache expo-linear-gradient@https://registry.npmjs.org/expo-linear-gradient/-/expo-linear-gradient-14.1.5.tgz 0ms (cache hit)
+652 http cache expo-status-bar@https://registry.npmjs.org/expo-status-bar/-/expo-status-bar-2.2.3.tgz 0ms (cache hit)
+653 http cache metro-babel-transformer@https://registry.npmjs.org/metro-babel-transformer/-/metro-babel-transformer-0.82.5.tgz 0ms (cache hit)
+654 http cache @react-native/js-polyfills@https://registry.npmjs.org/@react-native/js-polyfills/-/js-polyfills-0.79.6.tgz 0ms (cache hit)
+655 http cache expo-av@https://registry.npmjs.org/expo-av/-/expo-av-15.1.7.tgz 0ms (cache hit)
+656 http cache @react-native/gradle-plugin@https://registry.npmjs.org/@react-native/gradle-plugin/-/gradle-plugin-0.79.6.tgz 0ms (cache hit)
+657 http cache promise@https://registry.npmjs.org/promise/-/promise-7.3.1.tgz 0ms (cache hit)
+658 http cache @react-native/assets-registry@https://registry.npmjs.org/@react-native/assets-registry/-/assets-registry-0.79.6.tgz 0ms (cache hit)
+659 silly tarball no local data for @react-native/community-cli-plugin@https://registry.npmjs.org/@react-native/community-cli-plugin/-/community-cli-plugin-0.79.6.tgz. Extracting by manifest.
+660 http cache @react-native/normalize-colors@https://registry.npmjs.org/@react-native/normalize-colors/-/normalize-colors-0.74.89.tgz 0ms (cache hit)
+661 http cache memoize-one@https://registry.npmjs.org/memoize-one/-/memoize-one-6.0.0.tgz 0ms (cache hit)
+662 http cache hermes-parser@https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.29.1.tgz 0ms (cache hit)
+663 silly tarball no local data for hyphenate-style-name@https://registry.npmjs.org/hyphenate-style-name/-/hyphenate-style-name-1.1.0.tgz. Extracting by manifest.
+664 silly tarball no local data for css-in-js-utils@https://registry.npmjs.org/css-in-js-utils/-/css-in-js-utils-3.1.0.tgz. Extracting by manifest.
+665 http cache hermes-parser@https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.29.1.tgz 0ms (cache hit)
+666 http cache hermes-estree@https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.29.1.tgz 0ms (cache hit)
+667 silly tarball no local data for setimmediate@https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz. Extracting by manifest.
+668 http cache hermes-estree@https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.29.1.tgz 0ms (cache hit)
+669 silly tarball no local data for fbjs-css-vars@https://registry.npmjs.org/fbjs-css-vars/-/fbjs-css-vars-1.0.2.tgz. Extracting by manifest.
+670 silly tarball no local data for ua-parser-js@https://registry.npmjs.org/ua-parser-js/-/ua-parser-js-1.0.41.tgz. Extracting by manifest.
+671 silly tarball no local data for cross-fetch@https://registry.npmjs.org/cross-fetch/-/cross-fetch-3.2.0.tgz. Extracting by manifest.
+672 silly tarball no local data for postcss-value-parser@https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz. Extracting by manifest.
+673 silly tarball no local data for agent-base@https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz. Extracting by manifest.
+674 silly tarball no local data for styleq@https://registry.npmjs.org/styleq/-/styleq-0.1.3.tgz. Extracting by manifest.
+675 silly tarball no local data for fbjs@https://registry.npmjs.org/fbjs/-/fbjs-3.0.5.tgz. Extracting by manifest.
+676 silly tarball no local data for react-native-is-edge-to-edge@https://registry.npmjs.org/react-native-is-edge-to-edge/-/react-native-is-edge-to-edge-1.3.1.tgz. Extracting by manifest.
+677 silly tarball no local data for inline-style-prefixer@https://registry.npmjs.org/inline-style-prefixer/-/inline-style-prefixer-7.0.1.tgz. Extracting by manifest.
+678 silly tarball no local data for https-proxy-agent@https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz. Extracting by manifest.
+679 silly tarball no local data for react-native-web@https://registry.npmjs.org/react-native-web/-/react-native-web-0.20.0.tgz. Extracting by manifest.
+680 silly tarball no local data for react-dom@https://registry.npmjs.org/react-dom/-/react-dom-19.0.0.tgz. Extracting by manifest.
+681 silly tarball no local data for scheduler@https://registry.npmjs.org/scheduler/-/scheduler-0.25.0.tgz. Extracting by manifest.
+682 silly tarball no local data for react-native-svg@https://registry.npmjs.org/react-native-svg/-/react-native-svg-15.11.2.tgz. Extracting by manifest.
+683 silly tarball no local data for react-devtools-core@https://registry.npmjs.org/react-devtools-core/-/react-devtools-core-6.1.5.tgz. Extracting by manifest.
+684 silly tarball no local data for react@https://registry.npmjs.org/react/-/react-19.0.0.tgz. Extracting by manifest.
+685 silly tarball no local data for @expo/metro-runtime@https://registry.npmjs.org/@expo/metro-runtime/-/metro-runtime-5.0.5.tgz. Extracting by manifest.
+686 silly tarball no local data for ob1@https://registry.npmjs.org/ob1/-/ob1-0.82.5.tgz. Extracting by manifest.
+687 silly tarball no local data for metro-transform-worker@https://registry.npmjs.org/metro-transform-worker/-/metro-transform-worker-0.82.5.tgz. Extracting by manifest.
+688 silly tarball no local data for metro-transform-plugins@https://registry.npmjs.org/metro-transform-plugins/-/metro-transform-plugins-0.82.5.tgz. Extracting by manifest.
+689 silly tarball no local data for metro-source-map@https://registry.npmjs.org/metro-source-map/-/metro-source-map-0.82.5.tgz. Extracting by manifest.
+690 silly tarball no local data for metro-resolver@https://registry.npmjs.org/metro-resolver/-/metro-resolver-0.82.5.tgz. Extracting by manifest.
+691 silly tarball no local data for metro-runtime@https://registry.npmjs.org/metro-runtime/-/metro-runtime-0.82.5.tgz. Extracting by manifest.
+692 silly tarball no local data for metro-minify-terser@https://registry.npmjs.org/metro-minify-terser/-/metro-minify-terser-0.82.5.tgz. Extracting by manifest.
+693 silly tarball no local data for metro-core@https://registry.npmjs.org/metro-core/-/metro-core-0.82.5.tgz. Extracting by manifest.
+694 silly tarball no local data for metro-symbolicate@https://registry.npmjs.org/metro-symbolicate/-/metro-symbolicate-0.82.5.tgz. Extracting by manifest.
+695 silly tarball no local data for metro-config@https://registry.npmjs.org/metro-config/-/metro-config-0.82.5.tgz. Extracting by manifest.
+696 silly tarball no local data for metro-cache-key@https://registry.npmjs.org/metro-cache-key/-/metro-cache-key-0.82.5.tgz. Extracting by manifest.
+697 silly tarball no local data for metro-cache@https://registry.npmjs.org/metro-cache/-/metro-cache-0.82.5.tgz. Extracting by manifest.
+698 silly tarball no local data for metro@https://registry.npmjs.org/metro/-/metro-0.82.5.tgz. Extracting by manifest.
+699 silly tarball no local data for @react-native/virtualized-lists@https://registry.npmjs.org/@react-native/virtualized-lists/-/virtualized-lists-0.79.6.tgz. Extracting by manifest.
+700 silly tarball no local data for expo-linear-gradient@https://registry.npmjs.org/expo-linear-gradient/-/expo-linear-gradient-14.1.5.tgz. Extracting by manifest.
+701 silly tarball no local data for expo-status-bar@https://registry.npmjs.org/expo-status-bar/-/expo-status-bar-2.2.3.tgz. Extracting by manifest.
+702 silly tarball no local data for metro-babel-transformer@https://registry.npmjs.org/metro-babel-transformer/-/metro-babel-transformer-0.82.5.tgz. Extracting by manifest.
+703 silly tarball no local data for @react-native/js-polyfills@https://registry.npmjs.org/@react-native/js-polyfills/-/js-polyfills-0.79.6.tgz. Extracting by manifest.
+704 silly tarball no local data for expo-av@https://registry.npmjs.org/expo-av/-/expo-av-15.1.7.tgz. Extracting by manifest.
+705 silly tarball no local data for @react-native/gradle-plugin@https://registry.npmjs.org/@react-native/gradle-plugin/-/gradle-plugin-0.79.6.tgz. Extracting by manifest.
+706 silly tarball no local data for promise@https://registry.npmjs.org/promise/-/promise-7.3.1.tgz. Extracting by manifest.
+707 silly tarball no local data for @react-native/assets-registry@https://registry.npmjs.org/@react-native/assets-registry/-/assets-registry-0.79.6.tgz. Extracting by manifest.
+708 silly tarball no local data for @react-native/normalize-colors@https://registry.npmjs.org/@react-native/normalize-colors/-/normalize-colors-0.74.89.tgz. Extracting by manifest.
+709 silly tarball no local data for memoize-one@https://registry.npmjs.org/memoize-one/-/memoize-one-6.0.0.tgz. Extracting by manifest.
+710 silly tarball no local data for hermes-parser@https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.29.1.tgz. Extracting by manifest.
+711 silly tarball no local data for hermes-parser@https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.29.1.tgz. Extracting by manifest.
+712 silly tarball no local data for hermes-estree@https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.29.1.tgz. Extracting by manifest.
+713 silly tarball no local data for hermes-estree@https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.29.1.tgz. Extracting by manifest.
+714 http fetch GET 200 https://registry.npmjs.org/hyphenate-style-name/-/hyphenate-style-name-1.1.0.tgz 67ms (cache miss)
+715 http fetch GET 200 https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz 134ms (cache miss)
+716 http fetch GET 200 https://registry.npmjs.org/fbjs-css-vars/-/fbjs-css-vars-1.0.2.tgz 135ms (cache miss)
+717 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 323ms
+718 silly audit report {}
+719 http fetch GET 200 https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz 349ms (cache miss)
+720 http fetch GET 200 https://registry.npmjs.org/metro-minify-terser/-/metro-minify-terser-0.82.5.tgz 468ms (cache miss)
+721 http fetch GET 200 https://registry.npmjs.org/metro-cache/-/metro-cache-0.82.5.tgz 466ms (cache miss)
+722 http fetch GET 200 https://registry.npmjs.org/metro-cache-key/-/metro-cache-key-0.82.5.tgz 477ms (cache miss)
+723 http fetch GET 200 https://registry.npmjs.org/memoize-one/-/memoize-one-6.0.0.tgz 584ms (cache miss)
+724 http fetch GET https://registry.npmjs.org/@react-native/virtualized-lists/-/virtualized-lists-0.79.6.tgz attempt 1 failed with 502
+725 http fetch GET 200 https://registry.npmjs.org/ob1/-/ob1-0.82.5.tgz 623ms (cache miss)
+726 http fetch GET 200 https://registry.npmjs.org/metro-babel-transformer/-/metro-babel-transformer-0.82.5.tgz 616ms (cache miss)
+727 http fetch GET 200 https://registry.npmjs.org/styleq/-/styleq-0.1.3.tgz 679ms (cache miss)
+728 http fetch GET 200 https://registry.npmjs.org/ua-parser-js/-/ua-parser-js-1.0.41.tgz 685ms (cache miss)
+729 http fetch GET 200 https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz 722ms (cache miss)
+730 http fetch GET 200 https://registry.npmjs.org/react-native-is-edge-to-edge/-/react-native-is-edge-to-edge-1.3.1.tgz 790ms (cache miss)
+731 http fetch GET 200 https://registry.npmjs.org/@react-native/assets-registry/-/assets-registry-0.79.6.tgz 791ms (cache miss)
+732 http fetch GET 200 https://registry.npmjs.org/@react-native/normalize-colors/-/normalize-colors-0.74.89.tgz 811ms (cache miss)
+733 http fetch GET 200 https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz 871ms (cache miss)
+734 http fetch GET 200 https://registry.npmjs.org/cross-fetch/-/cross-fetch-3.2.0.tgz 895ms (cache miss)
+735 http fetch GET 200 https://registry.npmjs.org/@react-native/js-polyfills/-/js-polyfills-0.79.6.tgz 976ms (cache miss)
+736 http fetch GET 200 https://registry.npmjs.org/metro-transform-worker/-/metro-transform-worker-0.82.5.tgz 985ms (cache miss)
+737 http fetch GET 200 https://registry.npmjs.org/scheduler/-/scheduler-0.25.0.tgz 1023ms (cache miss)
+738 http fetch GET 200 https://registry.npmjs.org/metro-symbolicate/-/metro-symbolicate-0.82.5.tgz 1148ms (cache miss)
+739 http fetch GET 200 https://registry.npmjs.org/metro-core/-/metro-core-0.82.5.tgz 1156ms (cache miss)
+740 http fetch GET 200 https://registry.npmjs.org/metro-transform-plugins/-/metro-transform-plugins-0.82.5.tgz 1164ms (cache miss)
+741 http fetch GET 200 https://registry.npmjs.org/expo-status-bar/-/expo-status-bar-2.2.3.tgz 1166ms (cache miss)
+742 http fetch GET 200 https://registry.npmjs.org/metro-runtime/-/metro-runtime-0.82.5.tgz 1173ms (cache miss)
+743 http fetch GET 200 https://registry.npmjs.org/metro-config/-/metro-config-0.82.5.tgz 1180ms (cache miss)
+744 http fetch GET 200 https://registry.npmjs.org/react/-/react-19.0.0.tgz 1223ms (cache miss)
+745 http fetch GET 200 https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.29.1.tgz 1216ms (cache miss)
+746 http fetch GET 200 https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.29.1.tgz 1218ms (cache miss)
+747 http fetch GET 200 https://registry.npmjs.org/css-in-js-utils/-/css-in-js-utils-3.1.0.tgz 1292ms (cache miss)
+748 http fetch GET 200 https://registry.npmjs.org/promise/-/promise-7.3.1.tgz 1292ms (cache miss)
+749 http fetch GET 200 https://registry.npmjs.org/metro-source-map/-/metro-source-map-0.82.5.tgz 1325ms (cache miss)
+750 http fetch GET 200 https://registry.npmjs.org/metro-resolver/-/metro-resolver-0.82.5.tgz 1366ms (cache miss)
+751 http fetch GET 200 https://registry.npmjs.org/inline-style-prefixer/-/inline-style-prefixer-7.0.1.tgz 1378ms (cache miss)
+752 http fetch GET 200 https://registry.npmjs.org/@react-native/community-cli-plugin/-/community-cli-plugin-0.79.6.tgz 1408ms (cache miss)
+753 http fetch GET 200 https://registry.npmjs.org/metro-file-map/-/metro-file-map-0.82.5.tgz 1559ms (cache miss)
+754 http fetch GET 200 https://registry.npmjs.org/expo-linear-gradient/-/expo-linear-gradient-14.1.5.tgz 1559ms (cache miss)
+755 http fetch GET 200 https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.29.1.tgz 1587ms (cache miss)
+756 http fetch GET 200 https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.29.1.tgz 1589ms (cache miss)
+757 http fetch GET 200 https://registry.npmjs.org/react-dom/-/react-dom-19.0.0.tgz 1608ms (cache miss)
+758 http fetch GET 200 https://registry.npmjs.org/react-devtools-core/-/react-devtools-core-6.1.5.tgz 1724ms (cache miss)
+759 http fetch GET 200 https://registry.npmjs.org/@react-native/gradle-plugin/-/gradle-plugin-0.79.6.tgz 1984ms (cache miss)
+760 http fetch GET 200 https://registry.npmjs.org/fbjs/-/fbjs-3.0.5.tgz 2034ms (cache miss)
+761 http fetch GET 200 https://registry.npmjs.org/@expo/metro-runtime/-/metro-runtime-5.0.5.tgz 2102ms (cache miss)
+762 http fetch GET 200 https://registry.npmjs.org/expo-av/-/expo-av-15.1.7.tgz 2184ms (cache miss)
+763 http fetch GET 200 https://registry.npmjs.org/metro/-/metro-0.82.5.tgz 2376ms (cache miss)
+764 http fetch GET 200 https://registry.npmjs.org/react-native-web/-/react-native-web-0.20.0.tgz 3606ms (cache miss)
+765 http fetch GET 200 https://registry.npmjs.org/react-native-svg/-/react-native-svg-15.11.2.tgz 4467ms (cache miss)
+766 http fetch GET 200 https://registry.npmjs.org/@react-native/virtualized-lists/-/virtualized-lists-0.79.6.tgz 16604ms attempt #2 (cache miss)
+767 http fetch GET 200 https://registry.npmjs.org/react-native/-/react-native-0.79.6.tgz 17126ms (cache miss)
+768 silly ADD node_modules/hyphenate-style-name
+769 silly ADD node_modules/css-in-js-utils
+770 silly ADD node_modules/ua-parser-js
+771 silly ADD node_modules/setimmediate
+772 silly ADD node_modules/fbjs-css-vars
+773 silly ADD node_modules/cross-fetch
+774 silly ADD node_modules/styleq
+775 silly ADD node_modules/postcss-value-parser
+776 silly ADD node_modules/inline-style-prefixer
+777 silly ADD node_modules/fbjs
+778 silly ADD node_modules/fbjs/node_modules/promise
+779 silly ADD node_modules/agent-base
+780 silly ADD node_modules/https-proxy-agent
+781 silly ADD node_modules/react-native-is-edge-to-edge
+782 silly ADD node_modules/react-native-web
+783 silly ADD node_modules/react-native-web/node_modules/memoize-one
+784 silly ADD node_modules/react-native-web/node_modules/@react-native/normalize-colors
+785 silly ADD node_modules/react-dom
+786 silly ADD node_modules/@expo/metro-runtime
+787 silly REMOVE node_modules/tslib
+788 silly REMOVE node_modules/temp
+789 silly REMOVE node_modules/temp/node_modules/rimraf
+790 silly REMOVE node_modules/temp/node_modules/minimatch
+791 silly REMOVE node_modules/temp/node_modules/glob
+792 silly REMOVE node_modules/temp/node_modules/brace-expansion
+793 silly REMOVE node_modules/strip-final-newline
+794 silly REMOVE node_modules/shallow-clone
+795 silly REMOVE node_modules/selfsigned
+796 silly CHANGE node_modules/scheduler
+797 silly REMOVE node_modules/recast
+798 silly REMOVE node_modules/recast/node_modules/source-map
+799 silly REMOVE node_modules/readline
+800 silly CHANGE node_modules/react-native-svg
+801 silly CHANGE node_modules/react-native
+802 silly REMOVE node_modules/react-native/node_modules/mkdirp
+803 silly REMOVE node_modules/react-native/node_modules/hermes-parser
+804 silly REMOVE node_modules/react-native/node_modules/hermes-estree
+805 silly REMOVE node_modules/react-native/node_modules/babel-plugin-syntax-hermes-parser
+806 silly REMOVE node_modules/react-native/node_modules/@react-native/normalize-colors
+807 silly REMOVE node_modules/react-native/node_modules/@react-native/codegen
+808 silly CHANGE node_modules/react-devtools-core
+809 silly CHANGE node_modules/react
+810 silly REMOVE node_modules/pkg-dir
+811 silly REMOVE node_modules/pkg-dir/node_modules/path-exists
+812 silly REMOVE node_modules/pkg-dir/node_modules/p-locate
+813 silly REMOVE node_modules/pkg-dir/node_modules/p-limit
+814 silly REMOVE node_modules/pkg-dir/node_modules/locate-path
+815 silly REMOVE node_modules/pkg-dir/node_modules/find-up
+816 silly REMOVE node_modules/pify
+817 silly REMOVE node_modules/onetime
+818 silly CHANGE node_modules/ob1
+819 silly REMOVE node_modules/npm-run-path
+820 silly REMOVE node_modules/node-dir
+821 silly REMOVE node_modules/node-dir/node_modules/minimatch
+822 silly REMOVE node_modules/node-dir/node_modules/brace-expansion
+823 silly REMOVE node_modules/neo-async
+824 silly REMOVE node_modules/mimic-fn
+825 silly CHANGE node_modules/metro-transform-worker
+826 silly CHANGE node_modules/metro-transform-plugins
+827 silly CHANGE node_modules/metro-symbolicate
+828 silly CHANGE node_modules/metro-source-map
+829 silly CHANGE node_modules/metro-runtime
+830 silly CHANGE node_modules/metro-resolver
+831 silly CHANGE node_modules/metro-minify-terser
+832 silly CHANGE node_modules/metro-file-map
+833 silly REMOVE node_modules/metro-file-map/node_modules/ms
+834 silly REMOVE node_modules/metro-file-map/node_modules/debug
+835 silly CHANGE node_modules/metro-core
+836 silly CHANGE node_modules/metro-config
+837 silly CHANGE node_modules/metro-cache-key
+838 silly CHANGE node_modules/metro-cache
+839 silly CHANGE node_modules/metro-babel-transformer
+840 silly ADD node_modules/metro-babel-transformer/node_modules/hermes-estree
+841 silly ADD node_modules/metro-babel-transformer/node_modules/hermes-parser
+842 silly CHANGE node_modules/metro
+843 silly ADD node_modules/metro/node_modules/hermes-estree
+844 silly ADD node_modules/metro/node_modules/hermes-parser
+845 silly REMOVE node_modules/metro/node_modules/ms
+846 silly REMOVE node_modules/metro/node_modules/debug
+847 silly REMOVE node_modules/make-dir
+848 silly REMOVE node_modules/make-dir/node_modules/semver
+849 silly REMOVE node_modules/kind-of
+850 silly REMOVE node_modules/jscodeshift
+851 silly REMOVE node_modules/jscodeshift/node_modules/write-file-atomic
+852 silly REMOVE node_modules/jscodeshift/node_modules/signal-exit
+853 silly REMOVE node_modules/jsc-android
+854 silly REMOVE node_modules/isobject
+855 silly REMOVE node_modules/is-stream
+856 silly REMOVE node_modules/is-plain-object
+857 silly REMOVE node_modules/human-signals
+858 silly REMOVE node_modules/get-stream
+859 silly REMOVE node_modules/flow-parser
+860 silly REMOVE node_modules/find-cache-dir
+861 silly CHANGE node_modules/expo-status-bar
+862 silly CHANGE node_modules/expo-linear-gradient
+863 silly REMOVE node_modules/expo-font
+864 silly CHANGE node_modules/expo-av
+865 silly REMOVE node_modules/execa
+866 silly REMOVE node_modules/execa/node_modules/signal-exit
+867 silly REMOVE node_modules/esutils
+868 silly REMOVE node_modules/commondir
+869 silly REMOVE node_modules/clone-deep
+870 silly REMOVE node_modules/babel-core
+871 silly REMOVE node_modules/ast-types
+872 silly REMOVE node_modules/@types/node-forge
+873 silly CHANGE node_modules/@react-native/virtualized-lists
+874 silly REMOVE node_modules/@react-native/metro-babel-transformer
+875 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/mkdirp
+876 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/minimatch
+877 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/hermes-parser
+878 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/hermes-estree
+879 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/glob
+880 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/brace-expansion
+881 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/@react-native/codegen
+882 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/@react-native/babel-preset
+883 silly REMOVE node_modules/@react-native/metro-babel-transformer/node_modules/@react-native/babel-plugin-codegen
+884 silly CHANGE node_modules/@react-native/js-polyfills
+885 silly CHANGE node_modules/@react-native/gradle-plugin
+886 silly CHANGE node_modules/@react-native/community-cli-plugin
+887 silly REMOVE node_modules/@react-native/community-cli-plugin/node_modules/ws
+888 silly REMOVE node_modules/@react-native/community-cli-plugin/node_modules/@react-native/dev-middleware
+889 silly REMOVE node_modules/@react-native/community-cli-plugin/node_modules/@react-native/debugger-frontend
+890 silly CHANGE node_modules/@react-native/assets-registry
+891 silly REMOVE node_modules/@babel/register
+892 silly REMOVE node_modules/@babel/preset-modules
+893 silly REMOVE node_modules/@babel/preset-flow
+894 silly REMOVE node_modules/@babel/preset-env
+895 silly REMOVE node_modules/@babel/preset-env/node_modules/semver
+896 silly REMOVE node_modules/@babel/preset-env/node_modules/babel-plugin-polyfill-corejs3
+897 silly REMOVE node_modules/@babel/plugin-transform-unicode-sets-regex
+898 silly REMOVE node_modules/@babel/plugin-transform-unicode-property-regex
+899 silly REMOVE node_modules/@babel/plugin-transform-unicode-escapes
+900 silly REMOVE node_modules/@babel/plugin-transform-typeof-symbol
+901 silly REMOVE node_modules/@babel/plugin-transform-template-literals
+902 silly REMOVE node_modules/@babel/plugin-transform-reserved-words
+903 silly REMOVE node_modules/@babel/plugin-transform-regexp-modifiers
+904 silly REMOVE node_modules/@babel/plugin-transform-property-literals
+905 silly REMOVE node_modules/@babel/plugin-transform-object-super
+906 silly REMOVE node_modules/@babel/plugin-transform-new-target
+907 silly REMOVE node_modules/@babel/plugin-transform-modules-umd
+908 silly REMOVE node_modules/@babel/plugin-transform-modules-systemjs
+909 silly REMOVE node_modules/@babel/plugin-transform-modules-amd
+910 silly REMOVE node_modules/@babel/plugin-transform-member-expression-literals
+911 silly REMOVE node_modules/@babel/plugin-transform-json-strings
+912 silly REMOVE node_modules/@babel/plugin-transform-exponentiation-operator
+913 silly REMOVE node_modules/@babel/plugin-transform-explicit-resource-management
+914 silly REMOVE node_modules/@babel/plugin-transform-dynamic-import
+915 silly REMOVE node_modules/@babel/plugin-transform-duplicate-named-capturing-groups-regex
+916 silly REMOVE node_modules/@babel/plugin-transform-duplicate-keys
+917 silly REMOVE node_modules/@babel/plugin-transform-dotall-regex
+918 silly REMOVE node_modules/@babel/plugin-transform-class-static-block
+919 silly REMOVE node_modules/@babel/plugin-transform-block-scoped-functions
+920 silly REMOVE node_modules/@babel/plugin-syntax-unicode-sets-regex
+921 silly REMOVE node_modules/@babel/plugin-syntax-import-assertions
+922 silly REMOVE node_modules/@babel/plugin-proposal-private-property-in-object
+923 silly REMOVE node_modules/@babel/plugin-proposal-optional-chaining
+924 silly REMOVE node_modules/@babel/plugin-proposal-nullish-coalescing-operator
+925 silly REMOVE node_modules/@babel/plugin-proposal-class-properties
+926 silly REMOVE node_modules/@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly
+927 silly REMOVE node_modules/@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining
+928 silly REMOVE node_modules/@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression
+929 silly REMOVE node_modules/@babel/plugin-bugfix-safari-class-field-initializer-scope
+930 silly REMOVE node_modules/@babel/plugin-bugfix-firefox-class-in-computed-class-key
+931 verbose cwd C:\Users\Gürkan\Desktop\oven-timer
+932 verbose os Windows_NT 10.0.26200
+933 verbose node v24.14.0
+934 verbose npm  v11.9.0
+935 verbose exit 0
+936 info ok

@@ -1,0 +1,60 @@
+'Log files:
+C:\Users\Gürkan\Desktop\oven-timer\.npm-cache\_logs\2026-03-14T08_29_56_689Z-debug-0.log
+
+# npm resolution error report
+
+While resolving: oven-timer@1.0.0
+Found: expo-av@15.0.2
+node_modules/expo-av
+  expo-av@"~15.1.7" from the root project
+
+Could not resolve dependency:
+expo-av@"~15.1.7" from the root project
+
+Conflicting peer dependency: react@19.0.0
+node_modules/react
+  peer react@"^19.0.0" from react-native@0.79.6
+  node_modules/react-native
+    react-native@"0.79.6" from the root project
+    peer react-native@"*" from expo-av@15.1.7
+    node_modules/expo-av
+      expo-av@"~15.1.7" from the root project
+    peer react-native@"*" from expo@53.0.27
+    node_modules/expo
+      expo@"~53.0.0" from the root project
+      peer expo@"*" from expo-av@15.1.7
+      node_modules/expo-av
+        expo-av@"~15.1.7" from the root project
+      peer expo@"*" from @expo/dom-webview@55.0.3
+      node_modules/@expo/dom-webview
+        peerOptional @expo/dom-webview@"*" from expo@53.0.27
+    peer react-native@"*" from @expo/dom-webview@55.0.3
+    node_modules/@expo/dom-webview
+      peerOptional @expo/dom-webview@"*" from expo@53.0.27
+    peer react-native@"*" from @expo/metro-runtime@5.0.5
+    node_modules/@expo/metro-runtime
+      @expo/metro-runtime@"~5.0.5" from the root project
+      peerOptional @expo/metro-runtime@"*" from expo@53.0.27
+      node_modules/expo
+        expo@"~53.0.0" from the root project
+        peer expo@"*" from expo-av@15.1.7
+        node_modules/expo-av
+          expo-av@"~15.1.7" from the root project
+        peer expo@"*" from @expo/dom-webview@55.0.3
+        node_modules/@expo/dom-webview
+          peerOptional @expo/dom-webview@"*" from expo@53.0.27
+    peer react-native@"*" from react-native-webview@13.16.1
+    node_modules/react-native-webview
+      peerOptional react-native-webview@"*" from expo@53.0.27
+      node_modules/expo
+        expo@"~53.0.0" from the root project
+        peer expo@"*" from expo-av@15.1.7
+        node_modules/expo-av
+          expo-av@"~15.1.7" from the root project
+        peer expo@"*" from @expo/dom-webview@55.0.3
+        node_modules/@expo/dom-webview
+          peerOptional @expo/dom-webview@"*" from expo@53.0.27
+
+Fix the upstream dependency conflict, or retry
+this command with --force or --legacy-peer-deps
+to accept an incorrect (and potentially broken) dependency resolution.

@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Oven Timer",
+    "slug": "oven-timer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-notifications"
+    ],
+    "assetBundlePatterns": [
+      "**/*"
+    ]
+  }
+}
