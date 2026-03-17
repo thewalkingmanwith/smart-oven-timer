@@ -9,6 +9,7 @@ import OvenSettings from '../components/OvenSettings';
 import StartButton from '../components/StartButton';
 import SettingsScreen from './SettingsScreen';
 import { cookingDatabase } from '../data/cookingDatabase';
+import { getLocalizedFoodName, setLanguage, useTranslation } from '../locales/i18n';
 import { DEFAULT_APP_SETTINGS, loadAppSettings, saveAppSettings } from '../storage/appSettings';
 import {
   addNotificationReceivedListener,
@@ -38,7 +39,6 @@ const formatFoodName = (foodKey) =>
     .replace(/^./, (char) => char.toUpperCase());
 
 const LEVEL_KEYS = ['low', 'medium', 'high'];
-const formatSecondTrayPrompt = (foodName) => `Put ${foodName} in the oven`;
 const getSecondTrayCountdownSeconds = ({ remainingSeconds, totalSeconds, secondTrayDelaySeconds }) => {
   if (!Number.isFinite(secondTrayDelaySeconds)) {
     return null;
@@ -48,6 +48,7 @@ const getSecondTrayCountdownSeconds = ({ remainingSeconds, totalSeconds, secondT
 };
 
 export default function HomeScreen() {
+  const { t } = useTranslation();
   const foods = useMemo(
     () =>
       Object.keys(cookingDatabase).map((key) => ({
@@ -142,12 +143,12 @@ export default function HomeScreen() {
 
   const totalSeconds = selectedSettings.time * 60;
   const statusText = isComplete
-    ? 'Done'
+    ? t('status.done')
     : isRunning
-      ? 'Cooking in progress'
+      ? t('status.cookingInProgress')
       : hasStarted
-        ? 'Paused'
-        : 'Ready to start';
+        ? t('status.paused')
+        : t('status.readyToStart');
   const isPaused = hasStarted && !isRunning && !isComplete;
   const secondTrayDelaySeconds = (selectedSecondTrayFood?.delay ?? 0) * 60;
   const secondTrayCountdownSeconds = selectedSecondTrayFood
@@ -165,9 +166,9 @@ export default function HomeScreen() {
   const guidanceMessage = isCompletionConfirmed
     ? null
     : isComplete
-    ? 'Cooking complete. Remove food from oven'
+    ? t('guidance.cookingComplete')
     : isSecondTrayPhase && selectedSecondTrayFood
-      ? 'Cooking both trays'
+      ? t('guidance.cookingBothTrays')
       : null;
 
   timerStartedAtRef.current = timerStartedAt;
@@ -376,6 +377,7 @@ export default function HomeScreen() {
 
   useEffect(() => {
     loadAppSettings().then((storedSettings) => {
+      setLanguage(storedSettings.language || 'en');
       setAppSettings(storedSettings);
     });
   }, []);
@@ -833,6 +835,10 @@ export default function HomeScreen() {
       [key]: value,
     };
 
+    if (key === 'language') {
+      setLanguage(value);
+    }
+
     setAppSettings(nextSettings);
     await saveAppSettings(nextSettings);
   };
@@ -853,7 +859,7 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.title}>Oven Timer</Text>
+      <Text style={styles.title}>{t('app.title')}</Text>
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -898,9 +904,18 @@ export default function HomeScreen() {
             <View style={styles.secondTrayPromptBadge}>
               <MaterialCommunityIcons name="alarm-light" size={28} color="#fff8f2" />
             </View>
-            <Text style={styles.secondTrayPromptTitle}>ADD TRAY NOW</Text>
-            <Text style={styles.secondTrayPromptBody}>{formatSecondTrayPrompt(selectedSecondTrayFood.food)}</Text>
-            <Text style={styles.secondTrayPromptHint}>Tap to confirm</Text>
+            <Text
+              style={styles.secondTrayPromptTitle}
+              adjustsFontSizeToFit
+              minimumFontScale={0.76}
+              numberOfLines={2}
+            >
+              {t('alerts.secondTrayTitle')}
+            </Text>
+            <Text style={styles.secondTrayPromptBody}>
+              {t('tray.putFoodInOven', { food: getLocalizedFoodName(selectedSecondTrayFood.food) })}
+            </Text>
+            <Text style={styles.secondTrayPromptHint}>{t('common.tapToConfirm')}</Text>
           </TouchableOpacity>
         </View>
       ) : null}
@@ -916,9 +931,16 @@ export default function HomeScreen() {
             <View style={[styles.secondTrayPromptBadge, styles.completionPromptBadge]}>
               <MaterialCommunityIcons name="check-bold" size={28} color="#fff8f2" />
             </View>
-            <Text style={[styles.secondTrayPromptTitle, styles.completionPromptTitle]}>COOKING COMPLETE</Text>
-            <Text style={styles.secondTrayPromptBody}>Remove food from oven</Text>
-            <Text style={styles.secondTrayPromptHint}>Tap to confirm</Text>
+            <Text
+              style={[styles.secondTrayPromptTitle, styles.completionPromptTitle]}
+              adjustsFontSizeToFit
+              minimumFontScale={0.76}
+              numberOfLines={2}
+            >
+              {t('alerts.completionTitle')}
+            </Text>
+            <Text style={styles.secondTrayPromptBody}>{t('alerts.removeFood')}</Text>
+            <Text style={styles.secondTrayPromptHint}>{t('common.tapToConfirm')}</Text>
           </TouchableOpacity>
         </View>
       ) : null}
@@ -941,7 +963,7 @@ export default function HomeScreen() {
         {finalMinuteAlarmStarted ? (
           <TouchableOpacity activeOpacity={0.9} onPress={handleStopFinalMinuteAlarm} style={styles.alarmButton}>
             <MaterialCommunityIcons name="alarm-off" size={18} color="#fffaf6" />
-            <Text style={styles.alarmButtonText}>Stop Alarm</Text>
+            <Text style={styles.alarmButtonText}>{t('buttons.stopAlarm')}</Text>
           </TouchableOpacity>
         ) : null}
       </View>

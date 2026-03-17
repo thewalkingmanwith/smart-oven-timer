@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useTranslation } from '../locales/i18n';
 
 function PrimaryButton({ label, icon, onPress }) {
   return (
@@ -13,7 +14,9 @@ function PrimaryButton({ label, icon, onPress }) {
         style={styles.primaryButton}
       >
         <MaterialCommunityIcons name={icon} size={24} color="#fffefc" />
-        <Text style={styles.primaryText}>{label}</Text>
+        <Text style={styles.primaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+          {label}
+        </Text>
       </LinearGradient>
     </TouchableOpacity>
   );
@@ -31,23 +34,38 @@ function SecondaryButton({ label, icon, onPress, kind }) {
         style={[styles.secondaryButton, isRestart && styles.restartButton]}
       >
         <MaterialCommunityIcons name={icon} size={22} color={isRestart ? '#d75d25' : '#4e4b48'} />
-        <Text style={[styles.secondaryText, isRestart && styles.restartText]}>{label}</Text>
+        <Text
+          style={[styles.secondaryText, isRestart && styles.restartText]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.76}
+        >
+          {label}
+        </Text>
       </LinearGradient>
     </TouchableOpacity>
   );
 }
 
 export default function StartButton({ isRunning, isPaused, onStart, onPause, onRestart }) {
+  const { t } = useTranslation();
+
   if (isRunning) {
     return (
       <View style={styles.controlsRow}>
-        <SecondaryButton label="Pause" icon="pause" onPress={onPause} />
-        <SecondaryButton label="Restart" icon="restart" onPress={onRestart} kind="restart" />
+        <SecondaryButton label={t('buttons.pause')} icon="pause" onPress={onPause} />
+        <SecondaryButton label={t('buttons.restart')} icon="restart" onPress={onRestart} kind="restart" />
       </View>
     );
   }
 
-  return <PrimaryButton label={isPaused ? 'RESUME' : 'START'} icon={isPaused ? 'play-pause' : 'play'} onPress={onStart} />;
+  return (
+    <PrimaryButton
+      label={isPaused ? t('buttons.resume') : t('buttons.start')}
+      icon={isPaused ? 'play-pause' : 'play'}
+      onPress={onStart}
+    />
+  );
 }
 
 const styles = StyleSheet.create({

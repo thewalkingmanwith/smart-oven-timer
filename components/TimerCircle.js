@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { FoodIcon } from './FoodSelector';
+import { getLocalizedFoodName, useTranslation } from '../locales/i18n';
 
 const SIZE = 248;
 const STROKE_WIDTH = 16;
@@ -154,6 +155,7 @@ export default function TimerCircle({
   secondTrayFood,
   isSecondTrayPhase,
 }) {
+  const { t } = useTranslation();
   const progress =
     totalSeconds > 0 ? clamp(1 - remainingSeconds / totalSeconds, 0, 1) : 0;
   const elapsedProgress = isComplete ? 1 : progress;
@@ -286,7 +288,7 @@ export default function TimerCircle({
                         />
                       </View>
                       <Text style={styles.foodName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.68}>
-                        {primaryCenterFood}
+                        {getLocalizedFoodName(primaryCenterFood)}
                       </Text>
                     </View>
                     <Text style={styles.plusText}>+</Text>
@@ -300,7 +302,7 @@ export default function TimerCircle({
                         />
                       </View>
                       <Text style={styles.foodName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.68}>
-                        {secondaryCenterFood}
+                        {getLocalizedFoodName(secondaryCenterFood)}
                       </Text>
                     </View>
                   </View>
@@ -315,13 +317,13 @@ export default function TimerCircle({
                       />
                     </View>
                     <Text style={styles.foodName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.72}>
-                      {centerFoodLabel}
+                      {getLocalizedFoodName(centerFoodLabel)}
                     </Text>
                   </View>
                 )}
               </View>
             ) : null}
-            <Text style={styles.caption}>{isComplete ? 'Cooking Complete' : statusText}</Text>
+            <Text style={styles.caption}>{isComplete ? t('oven.cookingComplete') : statusText}</Text>
           </View>
 
           {!isComplete ? (

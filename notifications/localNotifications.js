@@ -1,5 +1,6 @@
 import { AppState, Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
+import { t } from '../locales/i18n';
 
 const DEFAULT_ANDROID_CHANNEL_ID = 'timer-alerts';
 const COOKING_NOTIFICATION_IDS = {
@@ -125,8 +126,8 @@ export async function scheduleCookingNotifications({
     requests.push(
       Notifications.scheduleNotificationAsync({
         content: {
-          title: 'Add tray now',
-          body: 'Put the second tray in the oven',
+          title: t('notifications.secondTray.title'),
+          body: t('notifications.secondTray.body'),
           sound: 'default',
           data: {
             type: COOKING_NOTIFICATION_TYPES.secondTray,
@@ -152,8 +153,8 @@ export async function scheduleCookingNotifications({
     requests.push(
       Notifications.scheduleNotificationAsync({
         content: {
-          title: '1 minute remaining',
-          body: 'Prepare to remove the food',
+          title: t('notifications.finalMinute.title'),
+          body: t('notifications.finalMinute.body'),
           sound: 'default',
           data: {
             type: COOKING_NOTIFICATION_TYPES.finalMinute,
@@ -176,10 +177,10 @@ export async function scheduleCookingNotifications({
       console.log('BACKGROUND notification scheduled with sound', COOKING_NOTIFICATION_TYPES.finalMinute);
       requests.push(
         Notifications.scheduleNotificationAsync({
-          content: {
-            title: '1 minute remaining',
-            body: 'Prepare to remove the food',
-            sound: 'default',
+        content: {
+          title: t('notifications.finalMinute.title'),
+          body: t('notifications.finalMinute.body'),
+          sound: 'default',
             data: {
               type: COOKING_NOTIFICATION_TYPES.finalMinute,
             },
@@ -202,8 +203,8 @@ export async function scheduleCookingNotifications({
   requests.push(
     Notifications.scheduleNotificationAsync({
       content: {
-        title: 'Cooking finished',
-        body: 'Remove the food from the oven',
+        title: t('notifications.complete.title'),
+        body: t('notifications.complete.body'),
         sound: 'default',
         data: {
           type: COOKING_NOTIFICATION_TYPES.complete,

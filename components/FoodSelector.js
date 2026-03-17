@@ -2,14 +2,11 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { BlurView } from 'expo-blur';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import { getLocalizedFoodName } from '../locales/i18n';
 
 const ICON_SIZE = 38;
 const STROKE = 2.2;
 const SELECTED_STROKE = 2.7;
-const FOOD_LABELS = {
-  'Chicken Wings': 'Chicken Wings',
-};
-
 function IconBase({ children, size = ICON_SIZE }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 30 30" fill="none">
@@ -176,7 +173,7 @@ export function FoodIcon({ name, color, selected = false, size = ICON_SIZE, stro
 
 function FoodOption({ food, isSelected, onSelect, disabled }) {
   const iconColor = isSelected ? '#ff8d12' : '#8d8a88';
-  const label = FOOD_LABELS[food.name] || food.name;
+  const label = getLocalizedFoodName(food.name);
 
   return (
     <TouchableOpacity

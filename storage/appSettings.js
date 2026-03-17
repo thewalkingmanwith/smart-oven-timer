@@ -9,6 +9,7 @@ export const DEFAULT_APP_SETTINGS = {
   alarmSound: true,
   vibration: true,
   temperatureUnit: 'celsius',
+  language: 'en',
 };
 
 export async function loadAppSettings() {

@@ -1,10 +1,13 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { BlurView } from 'expo-blur';
+import { useTranslation } from '../locales/i18n';
 
 const levels = ['low', 'medium', 'high'];
 
 export default function CookingLevelSelector({ selectedLevel, onSelect, disabled = false }) {
+  const { t } = useTranslation();
+
   return (
     <View style={[styles.container, disabled && styles.disabledContainer]}>
       <BlurView intensity={22} tint="light" style={styles.wrapper}>
@@ -20,7 +23,7 @@ export default function CookingLevelSelector({ selectedLevel, onSelect, disabled
               style={[styles.option, isSelected && styles.selectedOption, disabled && styles.disabledOption]}
             >
               <Text style={[styles.optionText, isSelected && styles.selectedText, disabled && styles.disabledText]}>
-                {level.toUpperCase()}
+                {t(`levels.${level}`)}
               </Text>
             </TouchableOpacity>
           );

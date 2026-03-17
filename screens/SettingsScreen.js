@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from '../locales/i18n';
 import { DEFAULT_APP_SETTINGS } from '../storage/appSettings';
 
 function Section({ title, children }) {
@@ -61,10 +62,11 @@ export default function SettingsScreen({
   settings = DEFAULT_APP_SETTINGS,
   onUpdateSetting = async () => {},
 }) {
+  const { t } = useTranslation();
   const [isSafetyNoticeVisible, setIsSafetyNoticeVisible] = useState(false);
 
   const handleAboutPress = (label) => {
-    Alert.alert(label, `${label} is not configured yet.`);
+    Alert.alert(label, t('common.notConfigured', { label }));
   };
 
   return (
@@ -73,67 +75,85 @@ export default function SettingsScreen({
         <View style={styles.header}>
           <TouchableOpacity activeOpacity={0.82} onPress={onClose} style={styles.headerButton}>
             <Ionicons name="chevron-back" size={22} color="#403e3c" />
-            <Text style={styles.headerButtonLabel}>Back</Text>
+            <Text style={styles.headerButtonLabel}>{t('common.back')}</Text>
           </TouchableOpacity>
-          <Text style={styles.title}>Settings</Text>
+          <Text style={styles.title}>{t('settings.title')}</Text>
           <View style={styles.headerSpacer} />
         </View>
 
         <ScrollView style={styles.scrollView} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          <Section title="Notifications">
+          <Section title={t('settings.notifications')}>
             <ToggleRow
-              label="Second Tray Reminder"
+              label={t('settings.secondTrayReminder')}
               value={settings.secondTrayReminder}
               onValueChange={(value) => onUpdateSetting('secondTrayReminder', value)}
             />
             <ToggleRow
-              label="1 Minute Warning"
+              label={t('settings.oneMinuteWarning')}
               value={settings.oneMinuteWarning}
               onValueChange={(value) => onUpdateSetting('oneMinuteWarning', value)}
             />
             <ToggleRow
-              label="Cooking Finished Notification"
+              label={t('settings.cookingFinishedNotification')}
               value={settings.cookingFinishedNotification}
               onValueChange={(value) => onUpdateSetting('cookingFinishedNotification', value)}
               isLast
             />
           </Section>
 
-          <Section title="Sound & Vibration">
+          <Section title={t('settings.soundAndVibration')}>
             <ToggleRow
-              label="Alarm Sound"
+              label={t('settings.alarmSound')}
               value={settings.alarmSound}
               onValueChange={(value) => onUpdateSetting('alarmSound', value)}
             />
             <ToggleRow
-              label="Vibration"
+              label={t('settings.vibration')}
               value={settings.vibration}
               onValueChange={(value) => onUpdateSetting('vibration', value)}
               isLast
             />
           </Section>
 
-          <Section title="Temperature Unit">
+          <Section title={t('settings.temperatureUnit')}>
             <ChoiceRow
-              label="Celsius (°C)"
+              label={t('settings.celsius')}
               isSelected={settings.temperatureUnit === 'celsius'}
               onPress={() => onUpdateSetting('temperatureUnit', 'celsius')}
             />
             <ChoiceRow
-              label="Fahrenheit (°F)"
+              label={t('settings.fahrenheit')}
               isSelected={settings.temperatureUnit === 'fahrenheit'}
               onPress={() => onUpdateSetting('temperatureUnit', 'fahrenheit')}
               isLast
             />
           </Section>
 
-          <Section title="Safety">
-            <ActionRow label="Safety Notice" onPress={() => setIsSafetyNoticeVisible(true)} isLast />
+          <Section title={t('settings.language')}>
+            <ChoiceRow
+              label={t('settings.english')}
+              isSelected={settings.language === 'en'}
+              onPress={() => onUpdateSetting('language', 'en')}
+            />
+            <ChoiceRow
+              label={t('settings.turkish')}
+              isSelected={settings.language === 'tr'}
+              onPress={() => onUpdateSetting('language', 'tr')}
+              isLast
+            />
           </Section>
 
-          <Section title="About">
-            <ActionRow label="Rate the App" onPress={() => handleAboutPress('Rate the App')} />
-            <ActionRow label="Privacy Policy" onPress={() => handleAboutPress('Privacy Policy')} isLast />
+          <Section title={t('settings.safety')}>
+            <ActionRow label={t('settings.safetyNotice')} onPress={() => setIsSafetyNoticeVisible(true)} isLast />
+          </Section>
+
+          <Section title={t('settings.about')}>
+            <ActionRow label={t('settings.rateApp')} onPress={() => handleAboutPress(t('settings.rateApp'))} />
+            <ActionRow
+              label={t('settings.privacyPolicy')}
+              onPress={() => handleAboutPress(t('settings.privacyPolicy'))}
+              isLast
+            />
           </Section>
         </ScrollView>
 
@@ -145,17 +165,14 @@ export default function SettingsScreen({
         >
           <View style={styles.noticeOverlay}>
             <View style={styles.noticeCard}>
-              <Text style={styles.noticeTitle}>Safety Notice</Text>
-              <Text style={styles.noticeBody}>
-                This app is only a helper timer. Users should always monitor their oven and food. The developer is
-                not responsible for damage caused by misuse or unattended cooking.
-              </Text>
+              <Text style={styles.noticeTitle}>{t('safety.title')}</Text>
+              <Text style={styles.noticeBody}>{t('safety.body')}</Text>
               <TouchableOpacity
                 activeOpacity={0.86}
                 onPress={() => setIsSafetyNoticeVisible(false)}
                 style={styles.noticeButton}
               >
-                <Text style={styles.noticeButtonLabel}>Close</Text>
+                <Text style={styles.noticeButtonLabel}>{t('common.close')}</Text>
               </TouchableOpacity>
             </View>
           </View>

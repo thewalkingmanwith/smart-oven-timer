@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import { FoodIcon } from './FoodSelector';
+import { getLocalizedFoodName, t, useTranslation } from '../locales/i18n';
 
 const formatTemperatureByUnit = (temperatureCelsius, temperatureUnit) => {
   if (temperatureUnit === 'fahrenheit') {
@@ -36,15 +37,15 @@ const getModeItems = (mode) => {
 
 const formatSecondTrayStatus = ({ seconds, status }) => {
   if (status === 'added') {
-    return 'ADDED';
+    return t('tray.added');
   }
 
   if (!Number.isFinite(seconds) || seconds <= 0) {
-    return 'ADD TRAY NOW';
+    return t('tray.addNow');
   }
 
   const remainingMinutes = Math.ceil(seconds / 60);
-  return `ADD TRAY IN ${remainingMinutes} MIN`;
+  return t('tray.addInMinutes', { minutes: remainingMinutes });
 };
 
 function GlassCard({ children, style }) {
@@ -75,7 +76,7 @@ function SecondTraySummary({ option, secondTrayCountdownSeconds, secondTrayStatu
       </View>
       <View style={styles.pairInlineText}>
         <Text style={styles.pairFood} numberOfLines={1}>
-          {option.food}
+          {getLocalizedFoodName(option.food)}
         </Text>
         <Text style={styles.pairBullet}>{'\u2022'}</Text>
         <Text style={styles.pairDelay} numberOfLines={1}>
@@ -123,7 +124,7 @@ function CompletionSummary({ foodName }) {
       </View>
       <View style={styles.pairInlineText}>
         <Text style={styles.pairFood} numberOfLines={1}>
-          {foodName}
+          {getLocalizedFoodName(foodName)}
         </Text>
         <Text style={styles.pairBullet}>{'\u2022'}</Text>
         <Text style={styles.pairDelay} numberOfLines={1}>
@@ -146,6 +147,7 @@ export default function OvenSettings({
   secondTrayStatus,
   showCompletionSummary,
 }) {
+  const { t } = useTranslation();
   const modeItems = getModeItems(settings.displayMode || settings.mode);
   const safeModeItems = Array.isArray(modeItems) ? modeItems : [];
   const pairWith = Array.isArray(settings.compatibleFoods) ? settings.compatibleFoods : [];
@@ -178,11 +180,11 @@ export default function OvenSettings({
 
   return (
     <View style={[styles.container, isLocked && styles.lockedContainer]}>
-      <Text style={styles.foodTitle}>{foodName}</Text>
+      <Text style={styles.foodTitle}>{getLocalizedFoodName(foodName)}</Text>
       <View style={styles.row}>
         <GlassCard style={styles.metricWrap}>
           <View style={styles.metric}>
-            <Text style={styles.label}>Temperature</Text>
+            <Text style={styles.label}>{t('oven.temperature')}</Text>
             <Text style={styles.value}>
               {formattedTemperature.value}
               {formattedTemperature.unitLabel}
@@ -191,13 +193,15 @@ export default function OvenSettings({
         </GlassCard>
         <GlassCard style={styles.metricWrap}>
           <View style={styles.metric}>
-            <Text style={styles.label}>Time</Text>
-            <Text style={styles.value}>{settings.time} min</Text>
+            <Text style={styles.label}>{t('oven.time')}</Text>
+            <Text style={styles.value}>
+              {settings.time} {t('oven.minutesShort')}
+            </Text>
           </View>
         </GlassCard>
       </View>
 
-      <Text style={styles.modeLabel}>Mode</Text>
+      <Text style={styles.modeLabel}>{t('oven.mode')}</Text>
       <GlassCard style={styles.modePanelWrap}>
         <View style={styles.modePanel}>
           {safeModeItems.map((item) => (
@@ -223,7 +227,7 @@ export default function OvenSettings({
               color={hasCompatibleFoods ? '#df6f24' : 'rgba(143,135,129,0.42)'}
             />
             <Text style={[styles.addTrayText, hasCompatibleFoods ? styles.addTrayTextActive : styles.addTrayTextInactive]}>
-              {showTrayOptions ? 'Remove Second Tray' : 'Add Second Tray'}
+              {showTrayOptions ? t('oven.removeSecondTray') : t('oven.addSecondTray')}
             </Text>
           </TouchableOpacity>
         ) : null}
@@ -231,7 +235,7 @@ export default function OvenSettings({
         {showTrayOptions ? (
           <GlassCard style={styles.trayPickerWrap}>
             <View style={styles.trayPicker}>
-              <Text style={styles.pairHeader}>Cook Together</Text>
+              <Text style={styles.pairHeader}>{t('oven.cookTogether')}</Text>
               <View style={styles.trayOptionsRow}>
                 {pairWith.map((option) => (
                   <TouchableOpacity
@@ -242,7 +246,7 @@ export default function OvenSettings({
                     style={[styles.trayOption, isLocked && styles.lockedAction]}
                   >
                     <FoodIcon name={option.food} color="#8d8a88" />
-                    <Text style={styles.trayOptionLabel}>{option.food}</Text>
+                    <Text style={styles.trayOptionLabel}>{getLocalizedFoodName(option.food)}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -267,7 +271,7 @@ export default function OvenSettings({
         ) : null}
       </View>
 
-      {isComplete ? <Text style={styles.completeText}>Cooking Complete</Text> : null}
+      {isComplete ? <Text style={styles.completeText}>{t('oven.cookingComplete')}</Text> : null}
     </View>
   );
 }
