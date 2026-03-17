@@ -14,6 +14,7 @@ import {
   cancelCookingNotifications,
   COOKING_NOTIFICATION_TYPES,
   getLastNotificationResponse,
+  isAppActive,
   scheduleCookingNotifications,
 } from '../notifications/localNotifications';
 
@@ -365,7 +366,6 @@ export default function HomeScreen() {
     return {
       secondTraySeconds: selectedSecondTrayFood && !isSecondTrayAdded ? secondTrayCountdownSeconds : null,
       totalSeconds: nextRemainingSeconds,
-      warningOverrideSeconds: null,
       finishTimestamp: Date.now() + nextRemainingSeconds * 1000,
     };
   };
@@ -575,17 +575,11 @@ export default function HomeScreen() {
     secondTrayDelaySeconds,
   ]);
 
-  useEffect(() => {
-    if (!isRunning || finalMinuteWarningShown || finalMinuteWarningDismissed || remainingSeconds > 60) {
+  const handleFoodSelect = (foodName) => {
+    if (isRunning) {
       return;
     }
 
-    setFinalMinuteWarningShown(true);
-    setFinalMinuteAlarmStarted(true);
-    playAlarm(warningSoundAsset, warningSoundRef);
-  }, [finalMinuteWarningDismissed, finalMinuteWarningShown, isRunning, remainingSeconds]);
-
-  const handleFoodSelect = (foodName) => {
     const foodKey = getDatabaseKeyFromFoodName(foodName);
     const nextLow = cookingDatabase[foodKey]?.temps?.low || {};
 
@@ -617,6 +611,10 @@ export default function HomeScreen() {
   };
 
   const handleLevelSelect = (level) => {
+    if (isRunning) {
+      return;
+    }
+
     cancelCookingNotifications();
     setSelectedLevel(level);
     setFinalMinuteAlarmStarted(false);
@@ -639,6 +637,10 @@ export default function HomeScreen() {
   };
 
   const handleSecondTraySelect = (option) => {
+    if (isRunning) {
+      return;
+    }
+
     cancelCookingNotifications();
     setFinalMinuteAlarmStarted(false);
     setFinalMinuteAlarmStopped(false);
@@ -677,6 +679,10 @@ export default function HomeScreen() {
       }).catch((error) => {
         console.warn('Unable to reschedule cooking notifications', error);
       });
+
+      if (remainingSeconds <= 60 && isAppActive()) {
+        await triggerImmediateFinalMinuteWarning();
+      }
     }
   };
 
@@ -713,7 +719,20 @@ export default function HomeScreen() {
     setAccumulatedPausedMs(0);
   };
 
-  const handleStart = () => {
+  const triggerImmediateFinalMinuteWarning = async () => {
+    console.log('60s warning immediate');
+    await stopAllAlarms();
+
+    if (finalMinuteWarningDismissedRef.current) {
+      return;
+    }
+
+    setFinalMinuteWarningShown(true);
+    setFinalMinuteAlarmStarted(true);
+    await playAlarm(warningSoundAsset, warningSoundRef);
+  };
+
+  const handleStart = async () => {
     const isNewSession = !hasStarted || isComplete || !timerStartedAt;
     const nextRemainingSeconds =
       isComplete || remainingSeconds <= 0 || !hasStarted ? totalSeconds : remainingSeconds;
@@ -750,11 +769,14 @@ export default function HomeScreen() {
       secondTraySeconds:
         selectedSecondTrayFood && !isSecondTrayAdded && !isSecondTrayPhase ? secondTrayCountdownSeconds : null,
       totalSeconds: nextRemainingSeconds,
-      warningOverrideSeconds: null,
       finishTimestamp,
     }).catch((error) => {
       console.warn('Unable to schedule cooking notifications', error);
     });
+
+    if (nextRemainingSeconds <= 60 && isAppActive()) {
+      await triggerImmediateFinalMinuteWarning();
+    }
   };
 
   const handlePause = async () => {
@@ -824,12 +846,13 @@ export default function HomeScreen() {
           isSecondTrayPhase={isSecondTrayPhase}
         />
 
-        <FoodSelector foods={foods} selectedFood={selectedFood} onSelect={handleFoodSelect} />
-        <CookingLevelSelector selectedLevel={selectedLevel} onSelect={handleLevelSelect} />
+        <FoodSelector foods={foods} selectedFood={selectedFood} onSelect={handleFoodSelect} disabled={isRunning} />
+        <CookingLevelSelector selectedLevel={selectedLevel} onSelect={handleLevelSelect} disabled={isRunning} />
         <OvenSettings
           settings={selectedSettings}
           foodName={selectedFood}
           isComplete={isComplete}
+          isLocked={isRunning}
           selectedSecondTrayFood={selectedSecondTrayFood}
           onSecondTraySelect={handleSecondTraySelect}
           secondTrayCountdownSeconds={secondTrayCountdownSeconds}

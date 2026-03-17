@@ -174,18 +174,23 @@ export function FoodIcon({ name, color, selected = false, size = ICON_SIZE, stro
   return <IconBase size={size}><Circle cx="15" cy="15" r="8" stroke={color} strokeWidth={effectiveStrokeWidth} /></IconBase>;
 }
 
-function FoodOption({ food, isSelected, onSelect }) {
+function FoodOption({ food, isSelected, onSelect, disabled }) {
   const iconColor = isSelected ? '#ff8d12' : '#8d8a88';
   const label = FOOD_LABELS[food.name] || food.name;
 
   return (
-    <TouchableOpacity activeOpacity={0.9} onPress={() => onSelect(food.name)} style={styles.touchTarget}>
+    <TouchableOpacity
+      activeOpacity={disabled ? 1 : 0.9}
+      disabled={disabled}
+      onPress={() => onSelect(food.name)}
+      style={styles.touchTarget}
+    >
       <View style={[styles.itemFrame, isSelected ? styles.selectedItemFrame : styles.unselectedItemFrame]}>
-        <View style={[styles.item, isSelected && styles.selectedItem]}>
+        <View style={[styles.item, isSelected && styles.selectedItem, disabled && styles.disabledItem]}>
           <View style={styles.iconWrap}>
           <FoodIcon name={food.name} color={iconColor} selected={isSelected} />
           </View>
-          <Text style={[styles.label, isSelected && styles.selectedLabel]} numberOfLines={2}>
+          <Text style={[styles.label, isSelected && styles.selectedLabel, disabled && styles.disabledLabel]} numberOfLines={2}>
             {label}
           </Text>
         </View>
@@ -194,14 +199,20 @@ function FoodOption({ food, isSelected, onSelect }) {
   );
 }
 
-export default function FoodSelector({ foods, selectedFood, onSelect }) {
+export default function FoodSelector({ foods, selectedFood, onSelect, disabled = false }) {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, disabled && styles.disabledContainer]}>
       <BlurView intensity={24} tint="light" style={styles.glass}>
         <View pointerEvents="none" style={styles.innerGlow} />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
           {foods.map((food) => (
-            <FoodOption key={food.name} food={food} isSelected={food.name === selectedFood} onSelect={onSelect} />
+            <FoodOption
+              key={food.name}
+              food={food}
+              isSelected={food.name === selectedFood}
+              onSelect={onSelect}
+              disabled={disabled}
+            />
           ))}
         </ScrollView>
       </BlurView>
@@ -221,6 +232,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.5)',
     backgroundColor: 'rgba(255,255,255,0.12)',
+  },
+  disabledContainer: {
+    opacity: 0.48,
   },
   glass: {
     borderRadius: 28,
@@ -274,6 +288,10 @@ const styles = StyleSheet.create({
     shadowRadius: 16,
     elevation: 2,
   },
+  disabledItem: {
+    shadowOpacity: 0,
+    elevation: 0,
+  },
   iconWrap: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -293,5 +311,8 @@ const styles = StyleSheet.create({
   },
   selectedLabel: {
     color: '#e87514',
+  },
+  disabledLabel: {
+    color: '#918c89',
   },
 });

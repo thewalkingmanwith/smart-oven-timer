@@ -96,7 +96,6 @@ export async function scheduleLocalNotification({ title, body, seconds }) {
 export async function scheduleCookingNotifications({
   secondTraySeconds,
   totalSeconds,
-  warningOverrideSeconds,
   finishTimestamp,
 }) {
   if (Platform.OS === 'web') {
@@ -145,12 +144,9 @@ export async function scheduleCookingNotifications({
     );
   }
 
-  const finalMinuteTimestamp = Number.isFinite(Number(warningOverrideSeconds))
-    ? now + Number(warningOverrideSeconds) * 1000
-    : resolvedFinishTimestamp - 60 * 1000;
-  const finalMinuteDelayMs = finalMinuteTimestamp - now;
+  const finalMinuteTimestamp = resolvedFinishTimestamp - 60 * 1000;
 
-  if (finalMinuteDelayMs > 1000) {
+  if (cookingDurationSeconds > 60) {
     console.log(`60s warning scheduled at: ${new Date(finalMinuteTimestamp).toISOString()}`);
     console.log('BACKGROUND notification scheduled with sound', COOKING_NOTIFICATION_TYPES.finalMinute);
     requests.push(
@@ -174,7 +170,7 @@ export async function scheduleCookingNotifications({
       })
     );
   } else {
-    console.log('60s warning immediate trigger');
+    console.log('60s warning immediate');
 
     if (currentAppState !== 'active') {
       console.log('BACKGROUND notification scheduled with sound', COOKING_NOTIFICATION_TYPES.finalMinute);
@@ -190,7 +186,7 @@ export async function scheduleCookingNotifications({
           },
           trigger: {
             type: Notifications.SchedulableTriggerInputTypes.DATE,
-            date: new Date(now + 1000),
+            date: new Date(now),
             channelId: Platform.OS === 'android' ? DEFAULT_ANDROID_CHANNEL_ID : undefined,
           },
         }).then((identifier) => {
@@ -201,6 +197,7 @@ export async function scheduleCookingNotifications({
     }
   }
 
+  console.log(`FINISH notification scheduled at: ${new Date(resolvedFinishTimestamp).toISOString()}`);
   console.log('BACKGROUND notification scheduled with sound', COOKING_NOTIFICATION_TYPES.complete);
   requests.push(
     Notifications.scheduleNotificationAsync({
@@ -244,9 +241,14 @@ export async function cancelCookingNotifications() {
     if (type === COOKING_NOTIFICATION_TYPES.finalMinute) {
       console.log('60s warning cancelled');
     }
+
   });
 
   await Promise.all(cancellationTasks);
+}
+
+export function isAppActive() {
+  return currentAppState === 'active';
 }
 
 export function addNotificationResponseListener(listener) {

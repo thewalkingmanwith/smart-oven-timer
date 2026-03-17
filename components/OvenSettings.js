@@ -124,6 +124,7 @@ export default function OvenSettings({
   settings,
   foodName,
   isComplete,
+  isLocked = false,
   selectedSecondTrayFood,
   onSecondTraySelect,
   secondTrayCountdownSeconds,
@@ -143,7 +144,7 @@ export default function OvenSettings({
   }, [foodName, settings.time, settings.temperature, settings.mode, settings.displayMode, JSON.stringify(pairWith)]);
 
   const handleTrayToggle = () => {
-    if (!hasCompatibleFoods) {
+    if (isLocked || !hasCompatibleFoods) {
       return;
     }
 
@@ -151,12 +152,16 @@ export default function OvenSettings({
   };
 
   const handleTrayOptionSelect = (option) => {
+    if (isLocked) {
+      return;
+    }
+
     onSecondTraySelect(option);
     setIsTrayPickerVisible(false);
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, isLocked && styles.lockedContainer]}>
       <Text style={styles.foodTitle}>{foodName}</Text>
       <View style={styles.row}>
         <GlassCard style={styles.metricWrap}>
@@ -187,10 +192,14 @@ export default function OvenSettings({
       <View style={styles.pairSection}>
         {showTrayButton ? (
           <TouchableOpacity
-            activeOpacity={hasCompatibleFoods ? 0.9 : 1}
-            disabled={!hasCompatibleFoods}
+            activeOpacity={!isLocked && hasCompatibleFoods ? 0.9 : 1}
+            disabled={isLocked || !hasCompatibleFoods}
             onPress={handleTrayToggle}
-            style={[styles.addTrayButton, hasCompatibleFoods ? styles.addTrayButtonActive : styles.addTrayButtonInactive]}
+            style={[
+              styles.addTrayButton,
+              hasCompatibleFoods ? styles.addTrayButtonActive : styles.addTrayButtonInactive,
+              isLocked && styles.lockedAction,
+            ]}
           >
             <MaterialCommunityIcons
               name={hasCompatibleFoods && showTrayOptions ? 'minus' : 'plus'}
@@ -211,9 +220,10 @@ export default function OvenSettings({
                 {pairWith.map((option) => (
                   <TouchableOpacity
                     key={option.food}
-                    activeOpacity={0.9}
+                    activeOpacity={isLocked ? 1 : 0.9}
+                    disabled={isLocked}
                     onPress={() => handleTrayOptionSelect(option)}
-                    style={styles.trayOption}
+                    style={[styles.trayOption, isLocked && styles.lockedAction]}
                   >
                     <FoodIcon name={option.food} color="#8d8a88" />
                     <Text style={styles.trayOptionLabel}>{option.food}</Text>
@@ -250,6 +260,9 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     paddingVertical: 4,
+  },
+  lockedContainer: {
+    opacity: 0.56,
   },
   foodTitle: {
     fontSize: 15,
@@ -408,6 +421,10 @@ const styles = StyleSheet.create({
   },
   addTrayTextInactive: {
     color: 'rgba(143,135,129,0.42)',
+  },
+  lockedAction: {
+    shadowOpacity: 0,
+    elevation: 0,
   },
   trayPickerWrap: {
     width: '100%',
