@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AppState, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Audio } from 'expo-av';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import TimerCircle from '../components/TimerCircle';
@@ -8,9 +8,18 @@ import CookingLevelSelector from '../components/CookingLevelSelector';
 import OvenSettings from '../components/OvenSettings';
 import StartButton from '../components/StartButton';
 import { cookingDatabase } from '../data/cookingDatabase';
+import {
+  addNotificationReceivedListener,
+  addNotificationResponseListener,
+  cancelCookingNotifications,
+  COOKING_NOTIFICATION_TYPES,
+  getLastNotificationResponse,
+  scheduleCookingNotifications,
+} from '../notifications/localNotifications';
 
 const warningSoundAsset = require('../assets/warning-alarm.wav');
 const completeSoundAsset = require('../assets/complete-alarm.wav');
+const SECOND_TRAY_PHASE_SECONDS = 10 * 60;
 
 const getFoodNameFromKey = (foodKey) =>
   foodKey.replace(/([A-Z])/g, ' $1').replace(/^./, (char) => char.toUpperCase());
@@ -50,6 +59,8 @@ export default function HomeScreen() {
   const [remainingSeconds, setRemainingSeconds] = useState(0);
   const [finalMinuteAlarmStarted, setFinalMinuteAlarmStarted] = useState(false);
   const [finalMinuteAlarmStopped, setFinalMinuteAlarmStopped] = useState(false);
+  const [finalMinuteWarningShown, setFinalMinuteWarningShown] = useState(false);
+  const [finalMinuteWarningDismissed, setFinalMinuteWarningDismissed] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [selectedSecondTrayFood, setSelectedSecondTrayFood] = useState(null);
@@ -60,11 +71,27 @@ export default function HomeScreen() {
   const [isCompletionAlertVisible, setIsCompletionAlertVisible] = useState(false);
   const [hasShownCompletionAlert, setHasShownCompletionAlert] = useState(false);
   const [isCompletionConfirmed, setIsCompletionConfirmed] = useState(false);
+  const [timerStartedAt, setTimerStartedAt] = useState(null);
+  const [pausedAt, setPausedAt] = useState(null);
+  const [accumulatedPausedMs, setAccumulatedPausedMs] = useState(0);
   const intervalRef = useRef(null);
   const warningSoundRef = useRef(null);
   const secondTrayAlarmRef = useRef(null);
   const completionAlarmRef = useRef(null);
   const completeSoundRef = useRef(null);
+  const lastNotificationResponseIdRef = useRef(null);
+  const appStateRef = useRef(AppState.currentState);
+  const timerStartedAtRef = useRef(timerStartedAt);
+  const pausedAtRef = useRef(pausedAt);
+  const accumulatedPausedMsRef = useRef(accumulatedPausedMs);
+  const isSecondTrayPhaseRef = useRef(isSecondTrayPhase);
+  const isSecondTrayAddedRef = useRef(isSecondTrayAdded);
+  const hasShownSecondTrayAlertRef = useRef(hasShownSecondTrayAlert);
+  const finalMinuteWarningShownRef = useRef(finalMinuteWarningShown);
+  const finalMinuteWarningDismissedRef = useRef(finalMinuteWarningDismissed);
+  const secondTrayDelaySecondsRef = useRef(null);
+  const totalSecondsRef = useRef(null);
+  const selectedSecondTrayFoodRef = useRef(selectedSecondTrayFood);
   const databaseKey = getDatabaseKeyFromFoodName(selectedFood);
 
   const selectedSettings = useMemo(() => {
@@ -103,6 +130,7 @@ export default function HomeScreen() {
       temperature: levelData.temperature ?? 0,
       time: levelData.time ?? 0,
       mode: levelData.mode ?? 'fan',
+      displayMode: levelData.displayMode ?? levelData.mode ?? 'fan',
       compatibleFoods,
     };
   }, [databaseKey, selectedLevel]);
@@ -137,8 +165,79 @@ export default function HomeScreen() {
       ? 'Cooking both trays'
       : null;
 
+  timerStartedAtRef.current = timerStartedAt;
+  pausedAtRef.current = pausedAt;
+  accumulatedPausedMsRef.current = accumulatedPausedMs;
+  isSecondTrayPhaseRef.current = isSecondTrayPhase;
+  isSecondTrayAddedRef.current = isSecondTrayAdded;
+  hasShownSecondTrayAlertRef.current = hasShownSecondTrayAlert;
+  finalMinuteWarningShownRef.current = finalMinuteWarningShown;
+  finalMinuteWarningDismissedRef.current = finalMinuteWarningDismissed;
+  secondTrayDelaySecondsRef.current = secondTrayDelaySeconds;
+  totalSecondsRef.current = totalSeconds;
+  selectedSecondTrayFoodRef.current = selectedSecondTrayFood;
+
+  const getElapsedMs = (referenceTime = Date.now()) => {
+    if (!timerStartedAtRef.current) {
+      return 0;
+    }
+
+    const effectiveNow = pausedAtRef.current ?? referenceTime;
+    return Math.max(0, effectiveNow - timerStartedAtRef.current - accumulatedPausedMsRef.current);
+  };
+
+  const deriveTimerSnapshot = (referenceTime = Date.now()) => {
+    if (!timerStartedAtRef.current) {
+      return {
+        remainingSeconds: totalSecondsRef.current,
+        isSecondTrayPhase: false,
+        isComplete: false,
+        elapsedPrimarySeconds: 0,
+      };
+    }
+
+    const elapsedSeconds = Math.floor(getElapsedMs(referenceTime) / 1000);
+
+    if (selectedSecondTrayFoodRef.current) {
+      if (elapsedSeconds < totalSecondsRef.current) {
+        return {
+          remainingSeconds: Math.max(totalSecondsRef.current - elapsedSeconds, 0),
+          isSecondTrayPhase: false,
+          isComplete: false,
+          elapsedPrimarySeconds: elapsedSeconds,
+        };
+      }
+
+      const secondTrayElapsedSeconds = elapsedSeconds - totalSecondsRef.current;
+
+      if (secondTrayElapsedSeconds < SECOND_TRAY_PHASE_SECONDS) {
+        return {
+          remainingSeconds: Math.max(SECOND_TRAY_PHASE_SECONDS - secondTrayElapsedSeconds, 0),
+          isSecondTrayPhase: true,
+          isComplete: false,
+          elapsedPrimarySeconds: totalSecondsRef.current,
+        };
+      }
+
+      return {
+        remainingSeconds: 0,
+        isSecondTrayPhase: true,
+        isComplete: true,
+        elapsedPrimarySeconds: totalSecondsRef.current,
+      };
+    }
+
+    return {
+      remainingSeconds: Math.max(totalSecondsRef.current - elapsedSeconds, 0),
+      isSecondTrayPhase: false,
+      isComplete: elapsedSeconds >= totalSecondsRef.current,
+      elapsedPrimarySeconds: Math.min(elapsedSeconds, totalSecondsRef.current),
+    };
+  };
+
   const cleanupSound = async (soundRef) => {
     if (soundRef.current) {
+      console.log('sound stopped');
       await soundRef.current.unloadAsync();
       soundRef.current = null;
     }
@@ -150,6 +249,7 @@ export default function HomeScreen() {
       isLooping: options.isLooping ?? false,
     });
     ref.current = sound;
+    console.log('sound file loaded');
     return sound;
   };
 
@@ -164,6 +264,12 @@ export default function HomeScreen() {
 
   const playAlarm = async (asset, ref) => {
     try {
+      await Promise.all([
+        stopAlarm(warningSoundRef),
+        stopAlarm(secondTrayAlarmRef),
+        stopAlarm(completionAlarmRef),
+      ]);
+
       let sound = ref.current;
 
       if (!sound) {
@@ -173,7 +279,10 @@ export default function HomeScreen() {
       await sound.setIsLoopingAsync(true);
       await sound.setPositionAsync(0);
       await sound.playAsync();
+      console.log('sound playback started');
+      console.log('FOREGROUND in-app alarm started');
     } catch (error) {
+      console.warn('sound playback failed', error);
       console.warn('Unable to play alarm', error);
     }
   };
@@ -186,6 +295,7 @@ export default function HomeScreen() {
     try {
       await soundRef.current.stopAsync();
       await soundRef.current.setPositionAsync(0);
+      console.log('sound stopped');
     } catch (error) {
       console.warn('Unable to stop alarm', error);
     }
@@ -204,20 +314,176 @@ export default function HomeScreen() {
     await stopAlarm(completionAlarmRef);
   };
 
+  const stopAllAlarms = async () => {
+    await Promise.all([
+      stopAlarm(warningSoundRef),
+      stopAlarm(secondTrayAlarmRef),
+      stopAlarm(completionAlarmRef),
+    ]);
+    setFinalMinuteAlarmStarted(false);
+    console.log('FOREGROUND in-app alarm stopped');
+  };
+
+  const syncTimerFromClock = async (referenceTime = Date.now()) => {
+    const snapshot = deriveTimerSnapshot(referenceTime);
+    const wasInSecondTrayPhase = isSecondTrayPhaseRef.current;
+
+    setRemainingSeconds(snapshot.remainingSeconds);
+    setIsSecondTrayPhase(snapshot.isSecondTrayPhase);
+
+    if (
+      !snapshot.isSecondTrayPhase &&
+      selectedSecondTrayFoodRef.current &&
+      !isSecondTrayAddedRef.current &&
+      !hasShownSecondTrayAlertRef.current
+    ) {
+      const secondTrayReached =
+        Number.isFinite(secondTrayDelaySecondsRef.current) &&
+        snapshot.elapsedPrimarySeconds >= secondTrayDelaySecondsRef.current;
+
+      if (secondTrayReached) {
+        setHasShownSecondTrayAlert(true);
+        setIsSecondTrayAlertVisible(true);
+      }
+    }
+
+    if (!wasInSecondTrayPhase && snapshot.isSecondTrayPhase) {
+      await stopWarningAlarm();
+      setIsSecondTrayAdded(false);
+      setIsSecondTrayAlertVisible(false);
+    }
+
+    if (snapshot.isComplete) {
+      setRemainingSeconds(0);
+      setIsRunning(false);
+      setIsComplete(true);
+      setPausedAt(null);
+    }
+  };
+
+  const getNotificationSchedule = (nextRemainingSeconds) => {
+    return {
+      secondTraySeconds: selectedSecondTrayFood && !isSecondTrayAdded ? secondTrayCountdownSeconds : null,
+      totalSeconds: nextRemainingSeconds,
+      warningOverrideSeconds: null,
+      finishTimestamp: Date.now() + nextRemainingSeconds * 1000,
+    };
+  };
+
   useEffect(() => {
     Audio.setAudioModeAsync({
+      allowsRecordingIOS: false,
       playsInSilentModeIOS: true,
       staysActiveInBackground: false,
+      shouldDuckAndroid: false,
+      interruptionModeIOS: Audio.INTERRUPTION_MODE_IOS_DO_NOT_MIX,
+      interruptionModeAndroid: Audio.INTERRUPTION_MODE_ANDROID_DO_NOT_MIX,
     }).catch(() => {});
 
     loadSound(warningSoundAsset, secondTrayAlarmRef, { isLooping: true }).catch(() => {});
     loadSound(completeSoundAsset, completionAlarmRef, { isLooping: true }).catch(() => {});
+
+    const appStateSubscription = AppState.addEventListener('change', (nextAppState) => {
+      const wasBackgrounded = appStateRef.current.match(/inactive|background/);
+      appStateRef.current = nextAppState;
+
+      if (wasBackgrounded && nextAppState === 'active') {
+        stopAllAlarms();
+        syncTimerFromClock();
+      }
+    });
+
+    const applyNotificationResponse = async (response) => {
+      const notificationId = response?.notification?.request?.identifier;
+
+      if (!notificationId || lastNotificationResponseIdRef.current === notificationId) {
+        return;
+      }
+
+      lastNotificationResponseIdRef.current = notificationId;
+
+      const notificationType = response.notification.request.content.data?.type;
+
+      if (notificationType === COOKING_NOTIFICATION_TYPES.secondTray) {
+        await stopAllAlarms();
+        setHasShownSecondTrayAlert(true);
+        setIsSecondTrayAlertVisible(true);
+      }
+
+      if (notificationType === COOKING_NOTIFICATION_TYPES.finalMinute) {
+        await stopAllAlarms();
+        if (finalMinuteWarningDismissedRef.current) {
+          return;
+        }
+
+        setFinalMinuteWarningShown(true);
+        setFinalMinuteAlarmStarted(true);
+      }
+
+      if (notificationType === COOKING_NOTIFICATION_TYPES.complete) {
+        await stopAllAlarms();
+        setIsRunning(false);
+        setIsComplete(true);
+        setHasShownCompletionAlert(true);
+        setIsCompletionAlertVisible(true);
+      }
+    };
+
+    const notificationSubscription = addNotificationResponseListener((response) => {
+      applyNotificationResponse(response).catch((error) => {
+        console.warn('Unable to apply notification response', error);
+      });
+    });
+
+    const notificationReceivedSubscription = addNotificationReceivedListener(async (notification) => {
+      const notificationType = notification.request.content.data?.type;
+
+      if (notificationType === COOKING_NOTIFICATION_TYPES.secondTray) {
+        await stopAllAlarms();
+        setHasShownSecondTrayAlert(true);
+        setIsSecondTrayAlertVisible(true);
+        await playAlarm(warningSoundAsset, secondTrayAlarmRef);
+      }
+
+      if (notificationType === COOKING_NOTIFICATION_TYPES.finalMinute) {
+        await stopAllAlarms();
+        if (finalMinuteWarningDismissedRef.current) {
+          return;
+        }
+
+        setFinalMinuteWarningShown(true);
+        setFinalMinuteAlarmStarted(true);
+        await playAlarm(warningSoundAsset, warningSoundRef);
+      }
+
+      if (notificationType === COOKING_NOTIFICATION_TYPES.complete) {
+        await stopAllAlarms();
+        setIsRunning(false);
+        setIsComplete(true);
+        setHasShownCompletionAlert(true);
+        setIsCompletionAlertVisible(true);
+        await playAlarm(completeSoundAsset, completionAlarmRef);
+      }
+    });
+
+    getLastNotificationResponse()
+      .then((response) => {
+        if (response) {
+          applyNotificationResponse(response).catch((error) => {
+            console.warn('Unable to restore last notification response', error);
+          });
+        }
+      })
+      .catch(() => {});
 
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
       }
 
+      appStateSubscription.remove();
+      notificationSubscription.remove();
+      notificationReceivedSubscription.remove();
       cleanupSound(warningSoundRef);
       cleanupSound(secondTrayAlarmRef);
       cleanupSound(completionAlarmRef);
@@ -233,6 +499,8 @@ export default function HomeScreen() {
     setRemainingSeconds(totalSeconds);
     setFinalMinuteAlarmStarted(false);
     setFinalMinuteAlarmStopped(false);
+    setFinalMinuteWarningShown(false);
+    setFinalMinuteWarningDismissed(false);
     setIsComplete(false);
     setIsSecondTrayAdded(false);
     setIsSecondTrayAlertVisible(false);
@@ -240,6 +508,9 @@ export default function HomeScreen() {
     setIsCompletionAlertVisible(false);
     setHasShownCompletionAlert(false);
     setIsCompletionConfirmed(false);
+    setTimerStartedAt(null);
+    setPausedAt(null);
+    setAccumulatedPausedMs(0);
   }, [selectedFood, selectedLevel, totalSeconds, isRunning, hasStarted]);
 
   useEffect(() => {
@@ -279,26 +550,9 @@ export default function HomeScreen() {
       return;
     }
 
+    syncTimerFromClock();
     intervalRef.current = setInterval(() => {
-      setRemainingSeconds((current) => {
-        if (current <= 1) {
-          if (selectedSecondTrayFood && !isSecondTrayPhase) {
-            stopWarningAlarm();
-            setIsSecondTrayPhase(true);
-            setIsSecondTrayAdded(false);
-            setIsSecondTrayAlertVisible(false);
-            return 10 * 60;
-          }
-
-          clearInterval(intervalRef.current);
-          intervalRef.current = null;
-          setIsRunning(false);
-          setIsComplete(true);
-          return 0;
-        }
-
-        return current - 1;
-      });
+      syncTimerFromClock();
     }, 1000);
 
     return () => {
@@ -307,21 +561,35 @@ export default function HomeScreen() {
         intervalRef.current = null;
       }
     };
-  }, [isRunning, isSecondTrayPhase, selectedFood, selectedSecondTrayFood]);
+  }, [
+    isRunning,
+    timerStartedAt,
+    pausedAt,
+    accumulatedPausedMs,
+    selectedFood,
+    selectedSecondTrayFood,
+    totalSeconds,
+    isSecondTrayPhase,
+    isSecondTrayAdded,
+    hasShownSecondTrayAlert,
+    secondTrayDelaySeconds,
+  ]);
 
   useEffect(() => {
-    if (!isRunning || finalMinuteAlarmStarted || finalMinuteAlarmStopped || remainingSeconds > 60) {
+    if (!isRunning || finalMinuteWarningShown || finalMinuteWarningDismissed || remainingSeconds > 60) {
       return;
     }
 
+    setFinalMinuteWarningShown(true);
     setFinalMinuteAlarmStarted(true);
     playAlarm(warningSoundAsset, warningSoundRef);
-  }, [finalMinuteAlarmStarted, finalMinuteAlarmStopped, isRunning, remainingSeconds]);
+  }, [finalMinuteWarningDismissed, finalMinuteWarningShown, isRunning, remainingSeconds]);
 
   const handleFoodSelect = (foodName) => {
     const foodKey = getDatabaseKeyFromFoodName(foodName);
     const nextLow = cookingDatabase[foodKey]?.temps?.low || {};
 
+    cancelCookingNotifications();
     stopWarningAlarm();
     stopSecondTrayAlarm();
     setSelectedFood(foodName);
@@ -331,6 +599,8 @@ export default function HomeScreen() {
     setIsComplete(false);
     setFinalMinuteAlarmStarted(false);
     setFinalMinuteAlarmStopped(false);
+    setFinalMinuteWarningShown(false);
+    setFinalMinuteWarningDismissed(false);
     setSelectedSecondTrayFood(null);
     setIsSecondTrayPhase(false);
     setIsSecondTrayAdded(false);
@@ -339,14 +609,20 @@ export default function HomeScreen() {
     setIsCompletionAlertVisible(false);
     setHasShownCompletionAlert(false);
     setIsCompletionConfirmed(false);
+    setTimerStartedAt(null);
+    setPausedAt(null);
+    setAccumulatedPausedMs(0);
     stopCompletionAlarm();
     setRemainingSeconds((nextLow.time ?? 0) * 60);
   };
 
   const handleLevelSelect = (level) => {
+    cancelCookingNotifications();
     setSelectedLevel(level);
     setFinalMinuteAlarmStarted(false);
     setFinalMinuteAlarmStopped(false);
+    setFinalMinuteWarningShown(false);
+    setFinalMinuteWarningDismissed(false);
     setSelectedSecondTrayFood(null);
     setIsSecondTrayPhase(false);
     setIsSecondTrayAdded(false);
@@ -355,13 +631,19 @@ export default function HomeScreen() {
     setIsCompletionAlertVisible(false);
     setHasShownCompletionAlert(false);
     setIsCompletionConfirmed(false);
+    setTimerStartedAt(null);
+    setPausedAt(null);
+    setAccumulatedPausedMs(0);
     stopSecondTrayAlarm();
     stopCompletionAlarm();
   };
 
   const handleSecondTraySelect = (option) => {
+    cancelCookingNotifications();
     setFinalMinuteAlarmStarted(false);
     setFinalMinuteAlarmStopped(false);
+    setFinalMinuteWarningShown(false);
+    setFinalMinuteWarningDismissed(false);
     setSelectedSecondTrayFood(option);
     setIsSecondTrayPhase(false);
     setIsSecondTrayAdded(false);
@@ -370,31 +652,75 @@ export default function HomeScreen() {
     setIsCompletionAlertVisible(false);
     setHasShownCompletionAlert(false);
     setIsCompletionConfirmed(false);
+    setTimerStartedAt(null);
+    setPausedAt(null);
+    setAccumulatedPausedMs(0);
     stopSecondTrayAlarm();
     stopCompletionAlarm();
   };
 
-  const handleSecondTrayAdded = () => {
+  const handleSecondTrayAdded = async () => {
     if (!isSecondTrayAlertVisible) {
       return;
     }
 
-    stopSecondTrayAlarm();
+    await stopAllAlarms();
+    cancelCookingNotifications();
+    await stopSecondTrayAlarm();
     setIsSecondTrayAdded(true);
     setIsSecondTrayAlertVisible(false);
+
+    if (isRunning) {
+      scheduleCookingNotifications({
+        ...getNotificationSchedule(remainingSeconds),
+        secondTraySeconds: null,
+      }).catch((error) => {
+        console.warn('Unable to reschedule cooking notifications', error);
+      });
+    }
   };
 
-  const handleCompletionConfirmed = () => {
+  const handleCompletionConfirmed = async () => {
     if (!isCompletionAlertVisible) {
       return;
     }
 
-    stopCompletionAlarm();
-    setIsCompletionConfirmed(true);
+    const defaultFoodName = foods[0]?.name || 'Pizza';
+    const defaultFoodKey = getDatabaseKeyFromFoodName(defaultFoodName);
+    const defaultLowSettings = cookingDatabase[defaultFoodKey]?.temps?.low || {};
+
+    await stopAllAlarms();
+    await stopCompletionAlarm();
+    cancelCookingNotifications();
+    setSelectedFood(defaultFoodName);
+    setSelectedLevel('low');
+    setIsRunning(false);
+    setHasStarted(false);
+    setIsComplete(false);
+    setRemainingSeconds((defaultLowSettings.time ?? 0) * 60);
+    setFinalMinuteAlarmStarted(false);
+    setFinalMinuteAlarmStopped(false);
+    setSelectedSecondTrayFood(null);
+    setIsSecondTrayPhase(false);
+    setIsSecondTrayAdded(false);
+    setIsSecondTrayAlertVisible(false);
+    setHasShownSecondTrayAlert(false);
     setIsCompletionAlertVisible(false);
+    setHasShownCompletionAlert(false);
+    setIsCompletionConfirmed(false);
+    setTimerStartedAt(null);
+    setPausedAt(null);
+    setAccumulatedPausedMs(0);
   };
 
   const handleStart = () => {
+    const isNewSession = !hasStarted || isComplete || !timerStartedAt;
+    const nextRemainingSeconds =
+      isComplete || remainingSeconds <= 0 || !hasStarted ? totalSeconds : remainingSeconds;
+    const isResuming = hasStarted && !isComplete && pausedAt;
+    const nextStartedAt = isNewSession ? Date.now() : timerStartedAt;
+    const nextAccumulatedPausedMs = isResuming ? accumulatedPausedMs + (Date.now() - pausedAt) : accumulatedPausedMs;
+
     setRemainingSeconds((current) => {
       if (isComplete || current <= 0 || !hasStarted) {
         return totalSeconds;
@@ -404,26 +730,58 @@ export default function HomeScreen() {
     });
     setIsComplete(false);
     setFinalMinuteAlarmStopped(false);
+    if (isNewSession) {
+      setFinalMinuteWarningShown(false);
+      setFinalMinuteWarningDismissed(false);
+    }
     setHasStarted(true);
     setIsRunning(true);
+    setTimerStartedAt(nextStartedAt);
+    setPausedAt(null);
+    setAccumulatedPausedMs(nextAccumulatedPausedMs);
+
+    if (isResuming) {
+      console.log('60s warning rescheduled');
+    }
+
+    const finishTimestamp = Date.now() + nextRemainingSeconds * 1000;
+
+    scheduleCookingNotifications({
+      secondTraySeconds:
+        selectedSecondTrayFood && !isSecondTrayAdded && !isSecondTrayPhase ? secondTrayCountdownSeconds : null,
+      totalSeconds: nextRemainingSeconds,
+      warningOverrideSeconds: null,
+      finishTimestamp,
+    }).catch((error) => {
+      console.warn('Unable to schedule cooking notifications', error);
+    });
   };
 
-  const handlePause = () => {
+  const handlePause = async () => {
+    await stopAllAlarms();
+    cancelCookingNotifications();
     setIsRunning(false);
-    stopWarningAlarm();
+    setPausedAt(Date.now());
+    await stopWarningAlarm();
   };
 
-  const handleStopFinalMinuteAlarm = () => {
-    stopWarningAlarm();
+  const handleStopFinalMinuteAlarm = async () => {
+    await stopAllAlarms();
+    await stopWarningAlarm();
     setFinalMinuteAlarmStopped(true);
+    setFinalMinuteWarningDismissed(true);
   };
 
-  const handleRestart = () => {
+  const handleRestart = async () => {
+    await stopAllAlarms();
+    cancelCookingNotifications();
     setIsRunning(false);
     setHasStarted(false);
     setIsComplete(false);
     setFinalMinuteAlarmStarted(false);
     setFinalMinuteAlarmStopped(false);
+    setFinalMinuteWarningShown(false);
+    setFinalMinuteWarningDismissed(false);
     setIsSecondTrayPhase(false);
     setIsSecondTrayAdded(false);
     setIsSecondTrayAlertVisible(false);
@@ -431,9 +789,9 @@ export default function HomeScreen() {
     setIsCompletionAlertVisible(false);
     setHasShownCompletionAlert(false);
     setIsCompletionConfirmed(false);
-    stopWarningAlarm();
-    stopSecondTrayAlarm();
-    stopCompletionAlarm();
+    setTimerStartedAt(null);
+    setPausedAt(null);
+    setAccumulatedPausedMs(0);
     setRemainingSeconds(totalSeconds);
   };
 

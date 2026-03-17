@@ -5,30 +5,17 @@ import { BlurView } from 'expo-blur';
 import { FoodIcon } from './FoodSelector';
 
 const getModeItems = (mode) => {
-  const normalizedMode = String(mode || '').toLowerCase();
+  const normalizedMode = typeof mode === 'string' ? mode.toLowerCase() : '';
   const hasFan = normalizedMode.includes('fan');
   const hasTop = normalizedMode === 'top' || normalizedMode === 'grill' || normalizedMode.includes('top');
   const hasBottom = normalizedMode === 'bottom' || normalizedMode.includes('bottom');
 
-  if (hasFan) {
-    return [
-      {
-        key: normalizedMode || 'fan',
-        icon: 'fan',
-        accent: '#5c5855',
-        topLine: hasTop,
-        bottomLine: hasBottom,
-      },
-    ];
-  }
-
   return [
     {
-      key: normalizedMode || 'heat',
-      icon: 'fire',
-      accent: '#ef7a29',
-      topLine: hasTop,
-      bottomLine: hasBottom,
+      key: normalizedMode || 'mode',
+      hasTop,
+      hasBottom,
+      hasFan,
     },
   ];
 };
@@ -86,13 +73,24 @@ function SecondTraySummary({ option, secondTrayCountdownSeconds, secondTrayStatu
 }
 
 function ModeTile({ item }) {
+  const showHeat = item.hasTop || item.hasBottom || !item.hasFan;
+
   return (
     <View style={styles.modeItem}>
       <GlassCard style={styles.modeIconShellWrap}>
         <View style={styles.modeIconShell}>
-          {item.topLine ? <View style={[styles.heatRail, styles.topRail, item.icon === 'fan' && styles.fanRail]} /> : null}
-          <MaterialCommunityIcons name={item.icon} size={22} color={item.accent} />
-          {item.bottomLine ? <View style={[styles.heatRail, styles.bottomRail, item.icon === 'fan' && styles.fanRail]} /> : null}
+          {showHeat ? (
+            <View style={styles.heatIconWrap}>
+              {item.hasTop ? <View style={[styles.heatRail, styles.topRail]} /> : null}
+              <MaterialCommunityIcons name="fire" size={22} color="#e4522a" />
+              {item.hasBottom ? <View style={[styles.heatRail, styles.bottomRail]} /> : null}
+            </View>
+          ) : null}
+          {item.hasFan ? (
+            <View style={styles.fanIconWrap}>
+              <MaterialCommunityIcons name="fan" size={22} color="#2f2d2b" />
+            </View>
+          ) : null}
         </View>
       </GlassCard>
     </View>
@@ -132,7 +130,8 @@ export default function OvenSettings({
   secondTrayStatus,
   showCompletionSummary,
 }) {
-  const modeItems = getModeItems(settings.mode);
+  const modeItems = getModeItems(settings.displayMode || settings.mode);
+  const safeModeItems = Array.isArray(modeItems) ? modeItems : [];
   const pairWith = Array.isArray(settings.compatibleFoods) ? settings.compatibleFoods : [];
   const [isTrayPickerVisible, setIsTrayPickerVisible] = useState(false);
   const hasCompatibleFoods = pairWith.length > 0;
@@ -141,7 +140,7 @@ export default function OvenSettings({
 
   useEffect(() => {
     setIsTrayPickerVisible(false);
-  }, [foodName, settings.time, settings.temperature, settings.mode, JSON.stringify(pairWith)]);
+  }, [foodName, settings.time, settings.temperature, settings.mode, settings.displayMode, JSON.stringify(pairWith)]);
 
   const handleTrayToggle = () => {
     if (!hasCompatibleFoods) {
@@ -180,7 +179,7 @@ export default function OvenSettings({
       <Text style={styles.modeLabel}>Mode</Text>
       <GlassCard style={styles.modePanelWrap}>
         <View style={styles.modePanel}>
-          {modeItems.map((item) => (
+          {safeModeItems.map((item) => (
             <ModeTile key={item.key} item={item} />
           ))}
         </View>
@@ -321,12 +320,14 @@ const styles = StyleSheet.create({
   modePanel: {
     flexDirection: 'row',
     justifyContent: 'center',
+    alignItems: 'center',
+    flexWrap: 'wrap',
     gap: 8,
     paddingVertical: 8,
     paddingHorizontal: 10,
   },
   modeItem: {
-    minWidth: 52,
+    minWidth: 44,
     alignItems: 'center',
   },
   modeIconShellWrap: {
@@ -335,30 +336,38 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
   },
   modeIconShell: {
-    width: 44,
+    minWidth: 44,
     height: 38,
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: 10,
+  },
+  heatIconWrap: {
+    width: 22,
+    height: 26,
+    alignItems: 'center',
+    justifyContent: 'center',
     position: 'relative',
   },
+  fanIconWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   heatRail: {
+    position: 'absolute',
     width: 16,
     height: 2,
     borderRadius: 999,
+    backgroundColor: '#e4522a',
   },
   topRail: {
-    position: 'absolute',
-    top: 7,
-    backgroundColor: '#ef7a29',
+    top: 0,
   },
   bottomRail: {
-    position: 'absolute',
-    bottom: 7,
-    backgroundColor: '#ef7a29',
-  },
-  fanRail: {
-    backgroundColor: '#8b847d',
+    bottom: 0,
   },
   completeText: {
     marginTop: 6,

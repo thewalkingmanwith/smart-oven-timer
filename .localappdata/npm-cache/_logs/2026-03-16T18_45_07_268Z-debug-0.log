@@ -6,8 +6,8 @@
 5 silly config load:file:C:\Users\G�rkan\AppData\Roaming\npm\etc\npmrc
 6 verbose title npm exec expo export --platform web
 7 verbose argv "exec" "--" "expo" "export" "--platform" "web"
-8 verbose logfile logs-max:10 dir:C:\Users\Gürkan\Desktop\oven-timer\.localappdata\npm-cache\_logs\2026-03-16T09_25_02_366Z-
-9 verbose logfile C:\Users\Gürkan\Desktop\oven-timer\.localappdata\npm-cache\_logs\2026-03-16T09_25_02_366Z-debug-0.log
+8 verbose logfile logs-max:10 dir:C:\Users\Gürkan\Desktop\oven-timer\.localappdata\npm-cache\_logs\2026-03-16T18_45_07_268Z-
+9 verbose logfile C:\Users\Gürkan\Desktop\oven-timer\.localappdata\npm-cache\_logs\2026-03-16T18_45_07_268Z-debug-0.log
 10 silly logfile start cleaning logs, removing 1 files
 11 silly logfile done cleaning log files
 12 verbose cwd C:\Users\Gürkan\Desktop\oven-timer

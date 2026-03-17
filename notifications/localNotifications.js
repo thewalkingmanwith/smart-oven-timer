@@ -1,23 +1,50 @@
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 
 const DEFAULT_ANDROID_CHANNEL_ID = 'timer-alerts';
+const COOKING_NOTIFICATION_IDS = {
+  secondTray: 'cooking-second-tray',
+  finalMinute: 'cooking-final-minute',
+  complete: 'cooking-complete',
+};
+
+const COOKING_NOTIFICATION_TYPES = {
+  secondTray: 'second-tray',
+  finalMinute: 'final-minute',
+  complete: 'complete',
+};
+
+let currentAppState = AppState.currentState;
+let appStateSubscription = null;
+let scheduledNotificationIds = {
+  [COOKING_NOTIFICATION_TYPES.secondTray]: null,
+  [COOKING_NOTIFICATION_TYPES.finalMinute]: null,
+  [COOKING_NOTIFICATION_TYPES.complete]: null,
+};
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
+    shouldShowBanner: currentAppState !== 'active',
+    shouldShowList: currentAppState !== 'active',
+    shouldPlaySound: currentAppState !== 'active',
     shouldSetBadge: false,
   }),
 });
 
 export async function initializeNotifications() {
+  if (!appStateSubscription) {
+    appStateSubscription = AppState.addEventListener('change', (nextAppState) => {
+      currentAppState = nextAppState;
+    });
+  }
+
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(DEFAULT_ANDROID_CHANNEL_ID, {
       name: 'Timer alerts',
       importance: Notifications.AndroidImportance.HIGH,
       sound: 'default',
+      enableVibrate: true,
+      vibrationPattern: [0, 250, 200, 250],
     });
   }
 }
@@ -65,3 +92,177 @@ export async function scheduleLocalNotification({ title, body, seconds }) {
     },
   });
 }
+
+export async function scheduleCookingNotifications({
+  secondTraySeconds,
+  totalSeconds,
+  warningOverrideSeconds,
+  finishTimestamp,
+}) {
+  if (Platform.OS === 'web') {
+    return [];
+  }
+
+  const cookingDurationSeconds = Number(totalSeconds);
+  const secondTrayDelaySeconds =
+    secondTraySeconds === null || secondTraySeconds === undefined ? null : Number(secondTraySeconds);
+  const explicitFinishTimestamp = Number(finishTimestamp);
+
+  if (!Number.isFinite(cookingDurationSeconds) || cookingDurationSeconds <= 0) {
+    throw new Error('scheduleCookingNotifications requires a positive totalSeconds value.');
+  }
+
+  await cancelCookingNotifications();
+
+  const requests = [];
+  const now = Date.now();
+  const resolvedFinishTimestamp =
+    Number.isFinite(explicitFinishTimestamp) && explicitFinishTimestamp > now
+      ? explicitFinishTimestamp
+      : now + cookingDurationSeconds * 1000;
+
+  if (Number.isFinite(secondTrayDelaySeconds) && secondTrayDelaySeconds > 0) {
+    console.log('BACKGROUND notification scheduled with sound', COOKING_NOTIFICATION_TYPES.secondTray);
+    requests.push(
+      Notifications.scheduleNotificationAsync({
+        content: {
+          title: 'Add tray now',
+          body: 'Put the second tray in the oven',
+          sound: 'default',
+          data: {
+            type: COOKING_NOTIFICATION_TYPES.secondTray,
+          },
+        },
+        trigger: {
+          type: Notifications.SchedulableTriggerInputTypes.DATE,
+          date: new Date(now + secondTrayDelaySeconds * 1000),
+          channelId: Platform.OS === 'android' ? DEFAULT_ANDROID_CHANNEL_ID : undefined,
+        },
+      }).then((identifier) => {
+        scheduledNotificationIds[COOKING_NOTIFICATION_TYPES.secondTray] = identifier;
+        return identifier;
+      })
+    );
+  }
+
+  const finalMinuteTimestamp = Number.isFinite(Number(warningOverrideSeconds))
+    ? now + Number(warningOverrideSeconds) * 1000
+    : resolvedFinishTimestamp - 60 * 1000;
+  const finalMinuteDelayMs = finalMinuteTimestamp - now;
+
+  if (finalMinuteDelayMs > 1000) {
+    console.log(`60s warning scheduled at: ${new Date(finalMinuteTimestamp).toISOString()}`);
+    console.log('BACKGROUND notification scheduled with sound', COOKING_NOTIFICATION_TYPES.finalMinute);
+    requests.push(
+      Notifications.scheduleNotificationAsync({
+        content: {
+          title: '1 minute remaining',
+          body: 'Prepare to remove the food',
+          sound: 'default',
+          data: {
+            type: COOKING_NOTIFICATION_TYPES.finalMinute,
+          },
+        },
+        trigger: {
+          type: Notifications.SchedulableTriggerInputTypes.DATE,
+          date: new Date(finalMinuteTimestamp),
+          channelId: Platform.OS === 'android' ? DEFAULT_ANDROID_CHANNEL_ID : undefined,
+        },
+      }).then((identifier) => {
+        scheduledNotificationIds[COOKING_NOTIFICATION_TYPES.finalMinute] = identifier;
+        return identifier;
+      })
+    );
+  } else {
+    console.log('60s warning immediate trigger');
+
+    if (currentAppState !== 'active') {
+      console.log('BACKGROUND notification scheduled with sound', COOKING_NOTIFICATION_TYPES.finalMinute);
+      requests.push(
+        Notifications.scheduleNotificationAsync({
+          content: {
+            title: '1 minute remaining',
+            body: 'Prepare to remove the food',
+            sound: 'default',
+            data: {
+              type: COOKING_NOTIFICATION_TYPES.finalMinute,
+            },
+          },
+          trigger: {
+            type: Notifications.SchedulableTriggerInputTypes.DATE,
+            date: new Date(now + 1000),
+            channelId: Platform.OS === 'android' ? DEFAULT_ANDROID_CHANNEL_ID : undefined,
+          },
+        }).then((identifier) => {
+          scheduledNotificationIds[COOKING_NOTIFICATION_TYPES.finalMinute] = identifier;
+          return identifier;
+        })
+      );
+    }
+  }
+
+  console.log('BACKGROUND notification scheduled with sound', COOKING_NOTIFICATION_TYPES.complete);
+  requests.push(
+    Notifications.scheduleNotificationAsync({
+      content: {
+        title: 'Cooking finished',
+        body: 'Remove the food from the oven',
+        sound: 'default',
+        data: {
+          type: COOKING_NOTIFICATION_TYPES.complete,
+        },
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: new Date(resolvedFinishTimestamp),
+        channelId: Platform.OS === 'android' ? DEFAULT_ANDROID_CHANNEL_ID : undefined,
+      },
+    }).then((identifier) => {
+      scheduledNotificationIds[COOKING_NOTIFICATION_TYPES.complete] = identifier;
+      return identifier;
+    })
+  );
+
+  return Promise.all(requests);
+}
+
+export async function cancelCookingNotifications() {
+  if (Platform.OS === 'web') {
+    return;
+  }
+
+  const cancellationTasks = Object.values(COOKING_NOTIFICATION_TYPES).map(async (type) => {
+    const identifier = scheduledNotificationIds[type];
+
+    if (!identifier) {
+      return;
+    }
+
+    await Notifications.cancelScheduledNotificationAsync(identifier).catch(() => {});
+    scheduledNotificationIds[type] = null;
+
+    if (type === COOKING_NOTIFICATION_TYPES.finalMinute) {
+      console.log('60s warning cancelled');
+    }
+  });
+
+  await Promise.all(cancellationTasks);
+}
+
+export function addNotificationResponseListener(listener) {
+  return Notifications.addNotificationResponseReceivedListener(listener);
+}
+
+export function addNotificationReceivedListener(listener) {
+  return Notifications.addNotificationReceivedListener(listener);
+}
+
+export async function getLastNotificationResponse() {
+  if (Platform.OS === 'web') {
+    return null;
+  }
+
+  return Notifications.getLastNotificationResponseAsync();
+}
+
+export { COOKING_NOTIFICATION_IDS, COOKING_NOTIFICATION_TYPES };
