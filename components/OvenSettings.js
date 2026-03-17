@@ -4,6 +4,20 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import { FoodIcon } from './FoodSelector';
 
+const formatTemperatureByUnit = (temperatureCelsius, temperatureUnit) => {
+  if (temperatureUnit === 'fahrenheit') {
+    return {
+      value: Math.round((temperatureCelsius * 9) / 5 + 32),
+      unitLabel: '°F',
+    };
+  }
+
+  return {
+    value: temperatureCelsius,
+    unitLabel: '°C',
+  };
+};
+
 const getModeItems = (mode) => {
   const normalizedMode = typeof mode === 'string' ? mode.toLowerCase() : '';
   const hasFan = normalizedMode.includes('fan');
@@ -122,6 +136,7 @@ function CompletionSummary({ foodName }) {
 
 export default function OvenSettings({
   settings,
+  temperatureUnit = 'celsius',
   foodName,
   isComplete,
   isLocked = false,
@@ -138,6 +153,7 @@ export default function OvenSettings({
   const hasCompatibleFoods = pairWith.length > 0;
   const showTrayOptions = isTrayPickerVisible && hasCompatibleFoods && !selectedSecondTrayFood;
   const showTrayButton = !selectedSecondTrayFood;
+  const formattedTemperature = formatTemperatureByUnit(settings.temperature, temperatureUnit);
 
   useEffect(() => {
     setIsTrayPickerVisible(false);
@@ -168,8 +184,8 @@ export default function OvenSettings({
           <View style={styles.metric}>
             <Text style={styles.label}>Temperature</Text>
             <Text style={styles.value}>
-              {settings.temperature}
-              {'\u00B0'}C
+              {formattedTemperature.value}
+              {formattedTemperature.unitLabel}
             </Text>
           </View>
         </GlassCard>

@@ -7,7 +7,9 @@ import FoodSelector from '../components/FoodSelector';
 import CookingLevelSelector from '../components/CookingLevelSelector';
 import OvenSettings from '../components/OvenSettings';
 import StartButton from '../components/StartButton';
+import SettingsScreen from './SettingsScreen';
 import { cookingDatabase } from '../data/cookingDatabase';
+import { DEFAULT_APP_SETTINGS, loadAppSettings, saveAppSettings } from '../storage/appSettings';
 import {
   addNotificationReceivedListener,
   addNotificationResponseListener,
@@ -72,6 +74,8 @@ export default function HomeScreen() {
   const [isCompletionAlertVisible, setIsCompletionAlertVisible] = useState(false);
   const [hasShownCompletionAlert, setHasShownCompletionAlert] = useState(false);
   const [isCompletionConfirmed, setIsCompletionConfirmed] = useState(false);
+  const [isSettingsVisible, setIsSettingsVisible] = useState(false);
+  const [appSettings, setAppSettings] = useState(DEFAULT_APP_SETTINGS);
   const [timerStartedAt, setTimerStartedAt] = useState(null);
   const [pausedAt, setPausedAt] = useState(null);
   const [accumulatedPausedMs, setAccumulatedPausedMs] = useState(0);
@@ -369,6 +373,12 @@ export default function HomeScreen() {
       finishTimestamp: Date.now() + nextRemainingSeconds * 1000,
     };
   };
+
+  useEffect(() => {
+    loadAppSettings().then((storedSettings) => {
+      setAppSettings(storedSettings);
+    });
+  }, []);
 
   useEffect(() => {
     Audio.setAudioModeAsync({
@@ -817,15 +827,30 @@ export default function HomeScreen() {
     setRemainingSeconds(totalSeconds);
   };
 
+  const handleUpdateSetting = async (key, value) => {
+    const nextSettings = {
+      ...appSettings,
+      [key]: value,
+    };
+
+    setAppSettings(nextSettings);
+    await saveAppSettings(nextSettings);
+  };
+
   return (
     <View style={styles.content}>
       <View style={styles.topBar}>
         <View style={styles.topIconWrap}>
           <MaterialCommunityIcons name="pot-steam-outline" size={30} color="#3391f0" />
         </View>
-        <View style={styles.topIconWrap}>
+        <TouchableOpacity
+          activeOpacity={isRunning ? 1 : 0.86}
+          disabled={isRunning}
+          onPress={() => setIsSettingsVisible(true)}
+          style={[styles.topIconWrap, isRunning && styles.topIconWrapDisabled]}
+        >
           <Ionicons name="settings-outline" size={20} color="#403e3c" />
-        </View>
+        </TouchableOpacity>
       </View>
 
       <Text style={styles.title}>Oven Timer</Text>
@@ -850,6 +875,7 @@ export default function HomeScreen() {
         <CookingLevelSelector selectedLevel={selectedLevel} onSelect={handleLevelSelect} disabled={isRunning} />
         <OvenSettings
           settings={selectedSettings}
+          temperatureUnit={appSettings.temperatureUnit}
           foodName={selectedFood}
           isComplete={isComplete}
           isLocked={isRunning}
@@ -919,6 +945,13 @@ export default function HomeScreen() {
           </TouchableOpacity>
         ) : null}
       </View>
+
+      <SettingsScreen
+        visible={isSettingsVisible}
+        onClose={() => setIsSettingsVisible(false)}
+        settings={appSettings}
+        onUpdateSetting={handleUpdateSetting}
+      />
     </View>
   );
 }
@@ -951,6 +984,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 12,
     elevation: 2,
+  },
+  topIconWrapDisabled: {
+    opacity: 0.42,
   },
   title: {
     textAlign: 'center',
