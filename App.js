@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView, StyleSheet } from 'react-native';
 import HomeScreen from './screens/HomeScreen';
-import { initializeNotifications, requestNotificationPermissions } from './notifications/localNotifications';
+import { initializeNotifications } from './notifications/localNotifications';
 import { setLanguage } from './locales/i18n';
 import { loadAppSettings } from './storage/appSettings';
 
@@ -15,7 +15,6 @@ export default function App() {
         const storedSettings = await loadAppSettings();
         setLanguage(storedSettings.language || 'en');
         await initializeNotifications();
-        await requestNotificationPermissions();
       } catch (error) {
         console.warn('Unable to initialize notifications', error);
       } finally {
@@ -32,7 +31,7 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" />
+      <StatusBar style="dark" translucent={false} backgroundColor="#f8f4f1" />
       <HomeScreen />
     </SafeAreaView>
   );

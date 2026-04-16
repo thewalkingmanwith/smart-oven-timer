@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/alarm_alert_screen_bg">
+
+  <View
+    android:layout_width="220dp"
+    android:layout_height="220dp"
+    android:layout_gravity="top|end"
+    android:layout_marginTop="-56dp"
+    android:layout_marginEnd="-32dp"
+    android:background="@drawable/alarm_ambient_glow_top" />
+
+  <View
+    android:layout_width="260dp"
+    android:layout_height="260dp"
+    android:layout_gravity="bottom|start"
+    android:layout_marginStart="-72dp"
+    android:layout_marginBottom="-92dp"
+    android:background="@drawable/alarm_ambient_glow_bottom" />
+
+  <ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center"
+      android:orientation="vertical"
+      android:paddingLeft="24dp"
+      android:paddingTop="34dp"
+      android:paddingRight="24dp"
+      android:paddingBottom="24dp">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/alarm_support_chip_bg"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:paddingLeft="14dp"
+        android:paddingTop="7dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="7dp"
+        android:text="@string/alarm_action_now"
+        android:textColor="#FFF8F3"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+      <LinearLayout
+        android:id="@+id/alarmCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/alarm_card_warning_bg"
+        android:elevation="10dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingTop="28dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+          android:id="@+id/alarmBadge"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:background="@drawable/alarm_badge_warning_bg"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center"
+          android:paddingLeft="14dp"
+          android:paddingTop="7dp"
+          android:paddingRight="14dp"
+          android:paddingBottom="7dp"
+          android:text="UYARI"
+          android:textAllCaps="true"
+          android:textColor="#FFF9F5"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+        <TextView
+          android:id="@+id/alarmVisualIcon"
+          android:layout_width="86dp"
+          android:layout_height="86dp"
+          android:layout_marginTop="18dp"
+          android:background="@drawable/alarm_icon_warning_bg"
+          android:fontFamily="sans-serif-black"
+          android:gravity="center"
+          android:text="!"
+          android:textColor="#FFFFFF"
+          android:textSize="36sp" />
+
+        <TextView
+          android:id="@+id/alarmHeadline"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="18dp"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center"
+          android:text="@string/alarm_hint_warning"
+          android:textColor="#6B3924"
+          android:textSize="15sp"
+          android:textStyle="bold" />
+
+        <TextView
+          android:id="@+id/alarmTitle"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="10dp"
+          android:fontFamily="sans-serif-black"
+          android:gravity="center"
+          android:textColor="#2A1C19"
+          android:textSize="34sp"
+          android:textStyle="bold" />
+
+        <TextView
+          android:id="@+id/alarmBody"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:fontFamily="sans-serif"
+          android:gravity="center"
+          android:lineSpacingExtra="4dp"
+          android:textColor="#5F4B46"
+          android:textSize="18sp" />
+
+        <Button
+          android:id="@+id/stopAlarmButton"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="28dp"
+          android:background="@drawable/alarm_primary_warning_bg"
+          android:elevation="0dp"
+          android:fontFamily="sans-serif-medium"
+          android:minHeight="58dp"
+          android:text="@string/alarm_stop"
+          android:textAllCaps="false"
+          android:textColor="#FFF9F4"
+          android:textSize="18sp"
+          android:textStyle="bold" />
+
+        <Button
+          android:id="@+id/openAppButton"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="12dp"
+          android:background="@drawable/alarm_secondary_button_bg"
+          android:elevation="0dp"
+          android:fontFamily="sans-serif-medium"
+          android:minHeight="56dp"
+          android:text="@string/alarm_open_app"
+          android:textAllCaps="false"
+          android:textColor="#C95E2A"
+          android:textSize="17sp" />
+
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+</FrameLayout>

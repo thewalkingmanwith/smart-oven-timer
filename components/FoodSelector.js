@@ -3,10 +3,12 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { BlurView } from 'expo-blur';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { getLocalizedFoodName } from '../locales/i18n';
+import { isAndroid, isCompactHeight, isVeryCompactHeight } from '../design/responsive';
 
-const ICON_SIZE = 38;
+const ICON_SIZE = isVeryCompactHeight ? 30 : isCompactHeight ? 33 : 36;
 const STROKE = 2.2;
 const SELECTED_STROKE = 2.7;
+const blurProps = isAndroid ? { experimentalBlurMethod: 'dimezisBlurView' } : {};
 function IconBase({ children, size = ICON_SIZE }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 30 30" fill="none">
@@ -185,7 +187,7 @@ function FoodOption({ food, isSelected, onSelect, disabled }) {
       <View style={[styles.itemFrame, isSelected ? styles.selectedItemFrame : styles.unselectedItemFrame]}>
         <View style={[styles.item, isSelected && styles.selectedItem, disabled && styles.disabledItem]}>
           <View style={styles.iconWrap}>
-          <FoodIcon name={food.name} color={iconColor} selected={isSelected} />
+            <FoodIcon name={food.name} color={iconColor} selected={isSelected} />
           </View>
           <Text style={[styles.label, isSelected && styles.selectedLabel, disabled && styles.disabledLabel]} numberOfLines={2}>
             {label}
@@ -198,34 +200,40 @@ function FoodOption({ food, isSelected, onSelect, disabled }) {
 
 export default function FoodSelector({ foods, selectedFood, onSelect, disabled = false }) {
   return (
-    <View style={[styles.container, disabled && styles.disabledContainer]}>
-      <BlurView intensity={24} tint="light" style={styles.glass}>
-        <View pointerEvents="none" style={styles.innerGlow} />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-          {foods.map((food) => (
-            <FoodOption
-              key={food.name}
-              food={food}
-              isSelected={food.name === selectedFood}
-              onSelect={onSelect}
-              disabled={disabled}
-            />
-          ))}
-        </ScrollView>
-      </BlurView>
+    <View style={[styles.containerWrap, disabled && styles.disabledContainer]}>
+      <View style={styles.container}>
+        <BlurView intensity={24} tint="light" style={styles.glass} {...blurProps}>
+          <View pointerEvents="none" style={styles.innerGlow} />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+            {foods.map((food) => (
+              <FoodOption
+                key={food.name}
+                food={food}
+                isSelected={food.name === selectedFood}
+                onSelect={onSelect}
+                disabled={disabled}
+              />
+            ))}
+          </ScrollView>
+        </BlurView>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  containerWrap: {
+    width: '100%',
+    shadowColor: '#927f73',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.07,
+    shadowRadius: 14,
+    elevation: 3,
+    borderRadius: 28,
+  },
   container: {
     borderRadius: 28,
     overflow: 'hidden',
-    shadowColor: '#927f73',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    elevation: 4,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.5)',
     backgroundColor: 'rgba(255,255,255,0.12)',
@@ -245,32 +253,33 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.1)',
   },
   scrollContent: {
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    gap: 4,
+    paddingHorizontal: 12,
+    paddingVertical: isVeryCompactHeight ? 7 : 9,
+    gap: 6,
   },
   touchTarget: {
-    width: 78,
+    width: isVeryCompactHeight ? 64 : 72,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   itemFrame: {
     alignItems: 'center',
     justifyContent: 'center',
   },
   selectedItemFrame: {
-    transform: [{ scale: 1.25 }],
+    transform: [{ scale: 1.03 }],
     opacity: 1,
   },
   unselectedItemFrame: {
-    transform: [{ scale: 0.85 }],
-    opacity: 0.62,
+    transform: [{ scale: 0.96 }],
+    opacity: 0.84,
   },
   item: {
-    width: 78,
-    minHeight: 68,
+    width: isVeryCompactHeight ? 64 : 72,
+    minHeight: isVeryCompactHeight ? 56 : 64,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 6,
+    paddingVertical: isVeryCompactHeight ? 6 : 7,
     paddingHorizontal: 4,
     borderRadius: 20,
     borderWidth: 1,
@@ -280,10 +289,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,245,238,0.92)',
     borderColor: 'rgba(255,255,255,0.52)',
     shadowColor: '#ef8a34',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.12,
-    shadowRadius: 16,
-    elevation: 2,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 1,
   },
   disabledItem: {
     shadowOpacity: 0,
@@ -299,12 +308,13 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   label: {
-    marginTop: 3,
-    fontSize: 10,
-    lineHeight: 12,
+    marginTop: isVeryCompactHeight ? 1 : 2,
+    fontSize: isVeryCompactHeight ? 8.5 : 9,
+    lineHeight: isVeryCompactHeight ? 10 : 11,
     textAlign: 'center',
     color: '#8d8a88',
     fontWeight: '600',
+    paddingHorizontal: 2,
   },
   selectedLabel: {
     color: '#e87514',

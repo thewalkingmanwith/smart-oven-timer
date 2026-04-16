@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/notification_live_timer_bg"
+    android:paddingStart="16dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="14dp">
+
+    <View
+        android:id="@+id/notification_accent"
+        android:layout_width="6dp"
+        android:layout_height="match_parent"
+        android:layout_alignParentStart="true"
+        android:background="#FF7A22" />
+
+    <ImageView
+        android:id="@+id/notification_icon"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="18dp"
+        android:src="@mipmap/ic_launcher_round" />
+
+    <TextView
+        android:id="@+id/notification_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/notification_icon"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/notification_status_badge_live"
+        android:paddingStart="10dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="4dp"
+        android:text="Live timer"
+        android:textColor="#FFF7F1"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/notification_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/notification_status"
+        android:layout_toEndOf="@id/notification_icon"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:text="Pizza"
+        android:textColor="#FFF6F0"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <Chronometer
+        android:id="@+id/notification_chronometer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="4dp"
+        android:format="%s"
+        android:textColor="#FFFFFFFF"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/notification_countdown_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@id/notification_chronometer"
+        android:layout_alignParentEnd="true"
+        android:text="14:00"
+        android:textColor="#FFFFFFFF"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/notification_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/notification_title"
+        android:layout_toEndOf="@id/notification_icon"
+        android:layout_toStartOf="@id/notification_chronometer"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="12dp"
+        android:maxLines="2"
+        android:text="Cooking in progress"
+        android:textColor="#EEDFD5"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/notification_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/notification_body"
+        android:layout_toEndOf="@id/notification_icon"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:text="Smart oven timer"
+        android:textColor="#FFF2E6"
+        android:textSize="12sp" />
+
+</RelativeLayout>

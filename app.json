@@ -5,11 +5,35 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+
+    "icon": "./assets/icon.png",
+
+    "android": {
+      "package": "com.oventimer.app",
+      "versionCode": 10,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+
     "plugins": [
-      "expo-notifications"
+      "expo-notifications",
+      "expo-asset",
+      "expo-font"
     ],
     "assetBundlePatterns": [
-      "**/*"
-    ]
+      "*/"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a43923ed-69fd-43c4-a410-ec1821df87af"
+      }
+    }
   }
 }

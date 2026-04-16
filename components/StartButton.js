@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from '../locales/i18n';
+import { androidTextFix, isAndroid, isCompactHeight, isVeryCompactHeight, moderateScale, scale, verticalScale } from '../design/responsive';
 
 function PrimaryButton({ label, icon, onPress }) {
   return (
@@ -13,7 +14,7 @@ function PrimaryButton({ label, icon, onPress }) {
         end={{ x: 1, y: 0.9 }}
         style={styles.primaryButton}
       >
-        <MaterialCommunityIcons name={icon} size={24} color="#fffefc" />
+        <MaterialCommunityIcons name={icon} size={scale(24)} color="#fffefc" />
         <Text style={styles.primaryText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
           {label}
         </Text>
@@ -33,7 +34,7 @@ function SecondaryButton({ label, icon, onPress, kind }) {
         end={{ x: 1, y: 0.95 }}
         style={[styles.secondaryButton, isRestart && styles.restartButton]}
       >
-        <MaterialCommunityIcons name={icon} size={22} color={isRestart ? '#d75d25' : '#4e4b48'} />
+        <MaterialCommunityIcons name={icon} size={scale(22)} color={isRestart ? '#d75d25' : '#4e4b48'} />
         <Text
           style={[styles.secondaryText, isRestart && styles.restartText]}
           numberOfLines={1}
@@ -70,60 +71,69 @@ export default function StartButton({ isRunning, isPaused, onStart, onPause, onR
 
 const styles = StyleSheet.create({
   touchable: {
-    marginTop: 8,
-    marginBottom: 2,
+    width: '100%',
+    marginTop: verticalScale(isVeryCompactHeight ? 5 : isCompactHeight ? 8 : isAndroid ? 14 : 12),
+    marginBottom: verticalScale(isVeryCompactHeight ? 2 : isCompactHeight ? 4 : 6),
   },
   primaryButton: {
-    height: 54,
-    borderRadius: 30,
+    width: '100%',
+    minHeight: verticalScale(isVeryCompactHeight ? 40 : isCompactHeight ? 44 : isAndroid ? 48 : 50),
+    borderRadius: scale(28),
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
-    gap: 8,
+    gap: scale(7),
+    paddingHorizontal: scale(18),
+    paddingVertical: verticalScale(isVeryCompactHeight ? 5 : isCompactHeight ? 7 : isAndroid ? 9 : 10),
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.24)',
     shadowColor: '#ef7b22',
-    shadowOffset: { width: 0, height: 14 },
-    shadowOpacity: 0.18,
-    shadowRadius: 20,
-    elevation: 8,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.16,
+    shadowRadius: 18,
+    elevation: 6,
   },
   primaryText: {
-    fontSize: 26,
-    lineHeight: 30,
+    ...(androidTextFix || {}),
+    fontSize: moderateScale(isVeryCompactHeight ? 18 : isCompactHeight ? 21 : 24, 0.38),
+    lineHeight: moderateScale(isVeryCompactHeight ? 21 : isCompactHeight ? 25 : 28, 0.38),
     fontWeight: '800',
     color: '#fffefc',
     letterSpacing: 0.5,
   },
   controlsRow: {
     flexDirection: 'row',
-    gap: 12,
-    marginTop: 8,
-    marginBottom: 2,
+    width: '100%',
+    gap: scale(12),
+    marginTop: verticalScale(isVeryCompactHeight ? 5 : isCompactHeight ? 8 : isAndroid ? 14 : 12),
+    marginBottom: verticalScale(isVeryCompactHeight ? 2 : isCompactHeight ? 4 : 6),
   },
   secondaryTouchable: {
     flex: 1,
   },
   secondaryButton: {
-    height: 50,
-    borderRadius: 28,
+    minHeight: verticalScale(isVeryCompactHeight ? 38 : isCompactHeight ? 42 : 46),
+    borderRadius: scale(28),
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.5)',
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
-    gap: 8,
+    gap: scale(8),
+    paddingHorizontal: scale(14),
+    paddingVertical: verticalScale(isVeryCompactHeight ? 4 : isCompactHeight ? 6 : 8),
     shadowColor: '#9b887c',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    elevation: 5,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.07,
+    shadowRadius: 14,
+    elevation: 4,
   },
   restartButton: {
     borderColor: 'rgba(255,228,214,0.9)',
   },
   secondaryText: {
-    fontSize: 16,
+    ...(androidTextFix || {}),
+    fontSize: moderateScale(isVeryCompactHeight ? 12 : isCompactHeight ? 14 : 16, 0.45),
     fontWeight: '700',
     color: '#4e4b48',
     letterSpacing: 0.3,

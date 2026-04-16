@@ -1,0 +1,15 @@
+<resources>
+  <string name="app_name">Oven Timer</string>
+  <string name="alarm_stop">Alarmi durdur</string>
+  <string name="alarm_open_app">Uygulamayi ac</string>
+  <string name="alarm_default_message">Mutfaga bakmaniz gerekiyor.</string>
+  <string name="alarm_badge_alarm">ALARM</string>
+  <string name="alarm_badge_warning">UYARI</string>
+  <string name="alarm_action_now">Hemen kontrol et</string>
+  <string name="alarm_hint_complete">Pisirme su an bitti</string>
+  <string name="alarm_hint_warning">Firina bakma zamani</string>
+  <string name="alarm_visual_complete">OK</string>
+  <string name="alarm_visual_warning">!</string>
+  <string name="preview_cooking_active">Pisirme devam ediyor</string>
+  <string name="preview_done">Hazir</string>
+</resources>

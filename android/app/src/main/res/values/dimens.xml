@@ -1,0 +1,3 @@
+<resources>
+  <dimen name="alarm_button_radius">20dp</dimen>
+</resources>

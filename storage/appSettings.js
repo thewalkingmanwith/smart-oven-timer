@@ -10,6 +10,13 @@ export const DEFAULT_APP_SETTINGS = {
   vibration: true,
   temperatureUnit: 'celsius',
   language: 'en',
+  legalAccepted: false,
+  legalAcceptedAt: null,
+  legalAcceptedVersion: null,
+  privacyNoticeSeen: false,
+  privacyNoticeSeenAt: null,
+  privacyNoticeVersion: null,
+  notificationPermissionRequested: false,
 };
 
 export async function loadAppSettings() {

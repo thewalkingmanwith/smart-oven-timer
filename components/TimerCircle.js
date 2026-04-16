@@ -4,18 +4,19 @@ import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { FoodIcon } from './FoodSelector';
 import { getLocalizedFoodName, useTranslation } from '../locales/i18n';
+import { isCompactHeight, isVeryCompactHeight } from '../design/responsive';
 
-const SIZE = 248;
-const STROKE_WIDTH = 16;
+const SIZE = isVeryCompactHeight ? 176 : isCompactHeight ? 196 : 224;
+const STROKE_WIDTH = isVeryCompactHeight ? 11 : isCompactHeight ? 12 : 15;
 const RADIUS = (SIZE - STROKE_WIDTH) / 2;
 const CENTER = SIZE / 2;
-const OUTER_RING_RADIUS = RADIUS + 11;
+const OUTER_RING_RADIUS = RADIUS + (isVeryCompactHeight ? 8 : 10);
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const RING_SEGMENT_COUNT = 240;
-const INNER_CIRCLE_SIZE = SIZE - 54;
-const TIMER_FILL_SIZE = 220;
+const INNER_CIRCLE_SIZE = SIZE - (isVeryCompactHeight ? 38 : 46);
+const TIMER_FILL_SIZE = SIZE - (isVeryCompactHeight ? 34 : 24);
 const TIMER_FILL_CENTER = TIMER_FILL_SIZE / 2;
-const TIMER_FILL_RADIUS = 95;
+const TIMER_FILL_RADIUS = TIMER_FILL_CENTER - (isVeryCompactHeight ? 14 : 12);
 const COLOR_STOPS = [
   { progress: 0, color: '#184c9f' },
   { progress: 0.09, color: '#2867c9' },
@@ -338,23 +339,23 @@ export default function TimerCircle({
 const styles = StyleSheet.create({
   wrapper: {
     alignItems: 'center',
-    marginTop: 2,
-    marginBottom: 4,
+    marginTop: 0,
+    marginBottom: isVeryCompactHeight ? 4 : 6,
   },
   knob: {
     alignItems: 'center',
-    marginBottom: -6,
+    marginBottom: isVeryCompactHeight ? -4 : -7,
     zIndex: 2,
   },
   knobStem: {
-    width: 10,
-    height: 14,
+    width: isVeryCompactHeight ? 8 : 9,
+    height: isVeryCompactHeight ? 10 : 12,
     borderRadius: 6,
     backgroundColor: '#d33a1f',
   },
   knobTop: {
-    width: 34,
-    height: 15,
+    width: isVeryCompactHeight ? 24 : 30,
+    height: isVeryCompactHeight ? 10 : 13,
     borderRadius: 4,
     backgroundColor: '#ef4b23',
     shadowColor: '#c83b1e',
@@ -371,35 +372,34 @@ const styles = StyleSheet.create({
     borderRadius: SIZE / 2,
     backgroundColor: 'rgba(252,250,248,0.86)',
     shadowColor: '#8b786e',
-    shadowOffset: { width: 0, height: 16 },
-    shadowOpacity: 0.12,
-    shadowRadius: 22,
-    elevation: 8,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.1,
+    shadowRadius: 18,
+    elevation: 6,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.7)',
-    overflow: 'hidden',
   },
   svg: {
     position: 'absolute',
   },
   progressMarker: {
     position: 'absolute',
-    width: 18,
-    height: 18,
-    borderRadius: 9,
+    width: isVeryCompactHeight ? 13 : 16,
+    height: isVeryCompactHeight ? 13 : 16,
+    borderRadius: isVeryCompactHeight ? 6.5 : 8,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
     borderColor: '#fffdf9',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.22,
-    shadowRadius: 10,
-    elevation: 6,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 5,
   },
   progressMarkerCore: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
+    width: isVeryCompactHeight ? 4 : 5,
+    height: isVeryCompactHeight ? 4 : 5,
+    borderRadius: isVeryCompactHeight ? 2 : 2.5,
     backgroundColor: '#fffdf9',
   },
   innerCircle: {
@@ -415,7 +415,6 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'hidden',
   },
   completeInnerCircle: {
     borderColor: '#f2d5cd',
@@ -424,19 +423,19 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 18,
-    paddingBottom: 18,
-    paddingHorizontal: 16,
+    paddingTop: isVeryCompactHeight ? 6 : isCompactHeight ? 8 : 10,
+    paddingBottom: isVeryCompactHeight ? 10 : isCompactHeight ? 12 : 14,
+    paddingHorizontal: isVeryCompactHeight ? 10 : 14,
   },
   timerFill: {
     position: 'absolute',
   },
   completeBadge: {
     position: 'absolute',
-    top: 26,
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    top: isVeryCompactHeight ? 14 : 22,
+    width: isVeryCompactHeight ? 24 : 30,
+    height: isVeryCompactHeight ? 24 : 30,
+    borderRadius: isVeryCompactHeight ? 12 : 15,
     backgroundColor: '#e44226',
     alignItems: 'center',
     justifyContent: 'center',
@@ -447,26 +446,27 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   timeText: {
-    fontSize: 44,
-    lineHeight: 48,
+    fontSize: isVeryCompactHeight ? 28 : isCompactHeight ? 32 : 38,
+    lineHeight: isVeryCompactHeight ? 30 : isCompactHeight ? 34 : 40,
     fontWeight: '700',
     color: '#3f403f',
-    letterSpacing: -2.4,
+    letterSpacing: -1.8,
   },
   caption: {
-    marginTop: 8,
-    fontSize: 12,
+    marginTop: isVeryCompactHeight ? 4 : 6,
+    fontSize: isVeryCompactHeight ? 10 : 11,
+    lineHeight: isVeryCompactHeight ? 11 : 13,
     color: '#8c8580',
     textAlign: 'center',
     letterSpacing: 0.2,
-    maxWidth: 132,
+    maxWidth: isVeryCompactHeight ? 120 : 138,
   },
   foodDisplay: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 6,
+    marginTop: isVeryCompactHeight ? 1 : 4,
     marginBottom: 0,
-    minHeight: 74,
+    minHeight: isVeryCompactHeight ? 52 : isCompactHeight ? 58 : 62,
     width: '100%',
   },
   singleFoodWrap: {
@@ -475,41 +475,41 @@ const styles = StyleSheet.create({
   },
   dualFoodRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
-    gap: 6,
+    gap: isVeryCompactHeight ? 4 : 6,
   },
   foodColumn: {
-    width: 58,
+    width: isVeryCompactHeight ? 46 : 56,
     alignItems: 'center',
   },
   foodIconWrap: {
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: 48,
-    minHeight: 48,
+    minWidth: isVeryCompactHeight ? 34 : 42,
+    minHeight: isVeryCompactHeight ? 34 : 42,
   },
   plusText: {
-    marginTop: 8,
-    fontSize: 20,
-    lineHeight: 24,
+    marginTop: 0,
+    fontSize: isVeryCompactHeight ? 14 : 18,
+    lineHeight: isVeryCompactHeight ? 16 : 20,
     fontWeight: '700',
     color: '#8b847d',
     textAlign: 'center',
   },
   foodName: {
-    marginTop: 4,
-    fontSize: 10,
-    lineHeight: 12,
+    marginTop: isVeryCompactHeight ? 1 : 3,
+    fontSize: isVeryCompactHeight ? 8 : 9,
+    lineHeight: isVeryCompactHeight ? 9 : 11,
     fontWeight: '700',
     color: '#6e6761',
     textAlign: 'center',
     letterSpacing: 0.1,
-    maxWidth: 58,
+    maxWidth: isVeryCompactHeight ? 46 : 56,
   },
   chevron: {
     position: 'absolute',
-    top: 4,
+    top: isVeryCompactHeight ? -2 : 2,
   },
 });
